@@ -242,6 +242,10 @@ i.cl{background:rgba(255,255,255,.35)}
 .res-row:has(input:not(:checked)){opacity:.6}
 .res-row:has(input:not(:checked)) .res-label::after{content:"Not passing";color:var(--bad)}
 .res-sum{margin-top:12px;font-size:14px;color:var(--muted)}
+
+.pb-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.pb-picks label{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pb-picks select{margin-top:4px;padding:9px 34px 9px 11px;font-size:13.5px;border-color:rgba(255,107,44,.4);background-color:rgba(255,107,44,.06)}
 .demo-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,178,61,.5);background:rgba(255,178,61,.08);font-size:12.5px;color:#ffd9a0}
 .empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 
@@ -776,6 +780,55 @@ function togglePresent(id,el){
 }
 
 
+/* ---------- CLASSES → APPLE CALENDAR (.ics) ---------- */
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsFold(line){const out=[];let cur='',bytes=0;for(const ch of line){const b=new TextEncoder().encode(ch).length;if(bytes+b>(out.length?74:75)){out.push(cur);cur='';bytes=0}cur+=ch;bytes+=b}out.push(cur);return out.join('\r\n ')}
+function icsStamp(){return new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+const CAL_EXP_KEY='coachingOS_calExport';
+function calExpPrefs(){let p={};try{p=JSON.parse(localStorage.getItem(CAL_EXP_KEY)||'{}')||{}}catch(e){}return {weeks:p.weeks||2,venues:p.venues||[],plans:p.plans!==false,events:p.events!==false}}
+function classExportEvents(o){
+  const ev=[],start=new Date(),V=o.venues.length?new Set(o.venues):null;
+  for(let i=0;i<o.weeks*7;i++){const d=addDays(start,i),ds=iso(d);
+    todaysClasses(d).filter(c=>!V||V.has(c.venueId)).forEach(c=>{
+      const t=x=>ds.replace(/-/g,'')+'T'+x.replace(':','')+'00';
+      let desc=`${classLevelName(c)} · ${venueName(c.venueId)}\n${c.time}–${classEnd(c)}`;
+      if(o.plans){const p=state.plans.find(p=>p.classId===c.id&&p.date===ds)||generatePlan(c.id,ds);
+        if(p){desc+=`\n\nPLAN: ${p.title||''}\n`+planBlocks(p).map(b=>`\n${String(b.h).toUpperCase()}${b.m?' ('+b.m+')':''}\n${b.t}`).join('\n')}}
+      ev.push(['BEGIN:VEVENT',`UID:cos-class-${c.id}-${ds.replace(/-/g,'')}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART:${t(c.time)}`,`DTEND:${t(classEnd(c))}`,
+        `SUMMARY:${icsEsc('🥋 '+c.name+' · '+venueName(c.venueId))}`,`LOCATION:${icsEsc(venueName(c.venueId))}`,`DESCRIPTION:${icsEsc(desc)}`,
+        'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT30M',`DESCRIPTION:${icsEsc(c.name+' in 30 min')}`,'END:VALARM','END:VEVENT']);
+    })}
+  let n=ev.length;
+  if(o.events){const end=iso(addDays(start,o.weeks*7));state.events.filter(e=>e.date>=iso(start)&&e.date<end).forEach(e=>{
+    const ds=e.date.replace(/-/g,''),de=iso(addDays(parseISO(e.endDate||e.date),1)).replace(/-/g,'');
+    ev.push(['BEGIN:VEVENT',`UID:cos-event-${e.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${de}`,
+      `SUMMARY:${icsEsc((e.type==='grading'?'🥋 ':e.type==='competition'?'🏆 ':'⛺ ')+e.title)}`,...(e.location?[`LOCATION:${icsEsc(e.location)}`]:[]),
+      `DESCRIPTION:${icsEsc(`${(TIERS[e.tier]?.n?TIERS[e.tier].n+' ':'')+(EVENT_TYPES[e.type]?.n||'Event')} · ${levelsText(e)}${e.notes?'\n'+e.notes:''}`)}`,'TRANSP:TRANSPARENT','END:VEVENT'])})}
+  return {ev,classes:n,events:ev.length-n};
+}
+function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Apple Calendar</div><h2 style="font-size:26px">Add classes to calendar</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="sub" style="font-size:13px;line-height:1.45">Each class goes in at its start and finish time, with its location and that session's plan in the notes. Each export is a snapshot: if things change, delete the old events and export again.</div>
+  <label style="margin-top:14px">How far ahead<select id="ceWeeks">${[[1,'This week'],[2,'2 weeks'],[4,'4 weeks'],[8,'8 weeks'],[12,'12 weeks']].map(([v,l])=>`<option value="${v}" ${o.weeks===v?'selected':''}>${l}</option>`).join('')}</select></label>
+  <div class="flabel">Locations <span>· none ticked = all</span></div>
+  <div class="chips">${state.venues.map(v=>`<label class="tog" style="padding:9px 12px"><input type="checkbox" class="ceVenue" value="${v.id}" ${o.venues.includes(v.id)?'checked':''}><span>${esc(v.name)}</span></label>`).join('')}</div>
+  <div class="ck-big" style="margin-top:12px"><label class="tog"><input type="checkbox" id="cePlans" ${o.plans?'checked':''}><span>Include class plans in the notes</span></label>
+    <label class="tog"><input type="checkbox" id="ceEvents" ${o.events?'checked':''}><span>Include gradings, camps & competitions</span></label></div>
+  <div class="filter-total" style="margin-top:14px"><div><b>${r.classes}</b> <span>class sessions</span>${r.events?`<div class="ft-parts">+ ${r.events} event${r.events>1?'s':''}</div>`:''}</div></div>
+  <div class="btns"><button type="button" class="btn" data-act="ce-add" ${r.ev.length?'':'disabled style="opacity:.5"'}>Add to Calendar</button><button type="button" class="btn ghost" data-act="ce-download" ${r.ev.length?'':'disabled style="opacity:.5"'}>Download .ics</button></div>
+  <div class="sub" style="font-size:12px;margin-top:10px;line-height:1.45">Tip: make a "Coaching" calendar in the Calendar app and add these to it, so old ones are easy to clear.</div>`}
+function openCalExport(){openSheet(calExportSheet());
+  const upd=()=>{const p={weeks:Number($('#ceWeeks').value),venues:[...document.querySelectorAll('.ceVenue:checked')].map(c=>c.value),plans:$('#cePlans').checked,events:$('#ceEvents').checked};
+    try{localStorage.setItem(CAL_EXP_KEY,JSON.stringify(p))}catch(e){}openCalExport()};
+  $('#ceWeeks').addEventListener('change',upd);document.querySelectorAll('.ceVenue,#cePlans,#ceEvents').forEach(c=>c.addEventListener('change',upd));
+}
+function classIcs(){const {ev}=classExportEvents(calExpPrefs());
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coaching OS//Classes//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Coaching OS',...ev.flat(),'END:VCALENDAR'];
+  return new Blob([lines.map(icsFold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'})}
+function ceDownload(){const url=URL.createObjectURL(classIcs()),a=document.createElement('a');a.href=url;a.download=`Coaching-OS-Classes-${iso()}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Calendar file downloaded')}
+function ceAdd(){const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(iOS){const r=new FileReader();r.onload=()=>{window.location.href=r.result};r.readAsDataURL(classIcs());toast('Opening Calendar… tap "Add All"');return}ceDownload()}
+
 /* ---------- CLASSES ---------- */
 function classSessions(c){return Object.entries(state.attendance).filter(([k])=>k.split('|')[1]===c.id).map(([k,ids])=>({date:k.split('|')[0],n:ids.length})).sort((a,b)=>b.date.localeCompare(a.date))}
 function classAvg(c){const s=classSessions(c).slice(0,8);return s.length?Math.round(s.reduce((a,x)=>a+x.n,0)/s.length):null}
@@ -793,6 +846,7 @@ function viewClasses(){
       <div class="cc-stats"><div><b>${st}</b><span>students</span></div><div><b>${avg??'—'}</b><span>avg</span></div></div></button>`};
   return `<div class="card">
     <div class="head"><div><div class="eyebrow">${state.classes.length} a week · ${totalStu} students</div><h2 style="margin-top:4px">Classes</h2></div><button type="button" class="btn" data-act="new-class">+ Add</button></div>
+    <div class="btns" style="margin-top:10px"><button type="button" class="btn secondary sm" data-act="cal-export">📅 Add classes to calendar</button></div>
     <div class="chips" style="margin-top:12px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([k,l])=>`<button type="button" class="chip ${V===k?'on':''}" data-act="cls-venue" data-v="${k}">${esc(l)}</button>`).join('')}</div>
     ${days.length?days.map(([d,i,l])=>`<div class="sect">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]}${i===todayD?' · today':''}<span>${l.length}</span></div><div class="list">${l.map(card).join('')}</div>`).join('')
       :`<div class="empty">No classes yet. Tap <b>+ Add</b> to build your weekly timetable.</div>`}
@@ -1018,41 +1072,54 @@ function classTargets(c,date){
   return out;
 }
 function daysBetween(a,b){return Math.round((parseISO(b)-parseISO(a))/864e5)}
-function generatePlan(classId,date){
-  const c=classById(classId);if(!c)return null;
-  const w=weekNo(date),lvl=(c.level==='all'||c.level==='custom')?'intermediate':c.level,T=classTargets(c,date),B=[];
+function pick(ov,key,def,len){const v=ov&&ov[key]!=null&&ov[key]!==''?Number(ov[key]):def;return ((v%len)+len)%len}
+const SLOT_OPTS={
+  begWarm:()=>ROT.begWarm, warm:()=>ROT.warm, stretch:()=>ROT.stretch,
+  red:()=>ROT.red.map((r,i)=>`${i+1}. ${r[0]===r[1]?r[0]:r[0]+' / '+r[1]}`),
+  game1:()=>ROT.games.map((g,i)=>`${i+1}. ${g}`), game2:()=>ROT.games.map((g,i)=>`${i+1}. ${g}`), game:()=>ROT.games.map((g,i)=>`${i+1}. ${g}`),
+  struct:()=>['Structure 1 (K1)','Structure 2 (K2)'],
+  k1:()=>ROT.k1.map(([a,b])=>`${a+1}+${b+1}: ${ROT.k[a]} → ${ROT.k[b]}`),
+  k2:()=>ROT.k2, finish:()=>ROT.finish, adv:()=>ROT.adv
+};
+const SLOT_LABEL={begWarm:'Warm-up',warm:'Warm-up',stretch:'Stretch',red:'Red belt rotation',game1:'Game',game2:'If time',game:'Game',struct:'Structure',k1:'K1 pairing',k2:'K2 rotation',finish:'Finish with',adv:'Karate 1 rotation'};
+function generatePlan(classId,date,ov){
+  const c=classById(classId);if(!c)return null;ov=ov||{};
+  const w=weekNo(date),lvl=(c.level==='all'||c.level==='custom')?'intermediate':c.level,T=classTargets(c,date),B=[],used={};
+  const P=(key,def,len)=>{const v=pick(ov,key,def,len);used[key]=v;return v};
   const focus=T.weakest?`\nClass focus: ${T.weakest} (weakest area)`:'';
   let title;
   if(lvl==='beginner'){
-    const red=ROT.red[w%7],g1=ROT.games[(2*w)%13],g2=ROT.games[(2*w+1)%13];
-    title=`Beginners · Red rotation ${w%7+1}`;
-    B.push({h:'Warm-up / stretch / leg swings',m:'',t:`Warm-up: ${ROT.begWarm[w%5]}\nThen stretch + leg swings`});
-    B.push({h:'Karate 1',m:'',t:`White belts: everything, lots of repetition\nRed belts: ${red[0]}${T.grading?'\nGrading soon: syllabus run-through':''}`});
+    const wi=P('begWarm',w%5,5),ri=P('red',w%7,7),gi1=P('game1',(2*w)%13,13),gi2=P('game2',(2*w+1)%13,13),red=ROT.red[ri];
+    title=`Beginners · Red rotation ${ri+1}`;
+    B.push({h:'Warm-up / stretch / leg swings',m:'',slots:['begWarm'],t:`Warm-up: ${ROT.begWarm[wi]}\nThen stretch + leg swings`});
+    B.push({h:'Karate 1',m:'',slots:['red'],t:`White belts: everything, lots of repetition\nRed belts: ${red[0]}${T.grading?'\nGrading soon: syllabus run-through':''}`});
     B.push({h:'Break',m:'',t:'Water break'});
     B.push({h:'Karate 2',m:'',t:`White belts: everything, repetition\nRed belts: ${red[1]}${focus}`});
-    B.push({h:'Game',m:'',t:`${g1}\nIf time: ${g2}`});
+    B.push({h:'Game',m:'',slots:['game1','game2'],t:`${ROT.games[gi1]}\nIf time: ${ROT.games[gi2]}`});
   }else if(lvl==='intermediate'){
-    const s1=w%2===0,hw=Math.floor(w/2);
+    const st=P('struct',w%2,2),s1=st===0,hw=Math.floor(w/2);
     title=`Intermediate · Structure ${s1?1:2}`;
-    B.push({h:'Warm-up',m:'',t:ROT.warm[w%4]});
-    B.push({h:'Stretch',m:'',t:ROT.stretch[w%5]});
-    if(s1){const [a,b]=ROT.k1[hw%5];B.push({h:'Karate (K1)',m:'30 min',t:`10 min: ${ROT.k[a]}\n20 min: ${ROT.k[b]}${focus}`})}
+    B.push({h:'Warm-up',m:'',slots:['warm','struct'],t:ROT.warm[P('warm',w%4,4)]});
+    B.push({h:'Stretch',m:'',slots:['stretch'],t:ROT.stretch[P('stretch',w%5,5)]});
+    if(s1){const [a,b]=ROT.k1[P('k1',hw%5,5)];B.push({h:'Karate (K1)',m:'30 min',slots:['k1'],t:`10 min: ${ROT.k[a]}\n20 min: ${ROT.k[b]}${focus}`})}
     else{const kataDone=T.students.filter(s=>reqsFor(s.belt).items.some(([k])=>k==='kata')&&reqMet(s,'kata')).length;
-      B.push({h:'Karate 2.1',m:'20 min',t:`${ROT.k2[hw%3]}${focus}`});
+      B.push({h:'Karate 2.1',m:'20 min',slots:['k2'],t:`${ROT.k2[P('k2',hw%3,3)]}${focus}`});
       B.push({h:'Karate 2.2',m:'10 min',t:`Kata\nAnyone who already has their kata stripe does fighting stuff${kataDone?` (${kataDone} student${kataDone>1?'s':''})`:''}`});}
-    const fin=T.comp?'Comp practice':ROT.finish[w%3];
-    B.push({h:'Game / sparring / comp practice',m:'',t:fin==='Game'?`Game: ${ROT.games[w%13]}`:fin+(T.comp?` (${T.comp.title} coming up)`:'')});
+    const fi=P('finish',T.comp?2:w%3,3),fin=ROT.finish[fi];
+    const gi=P('game',w%13,13);
+    B.push({h:'Game / sparring / comp practice',m:'',slots:fin==='Game'?['finish','game']:['finish'],t:fin==='Game'?`Game: ${ROT.games[gi]}`:fin+(T.comp&&fin==='Comp practice'?` (${T.comp.title} coming up)`:'')});
   }else{
-    title=`${levelName(lvl)} · ${ROT.adv[w%3]}`;
-    B.push({h:'Warm-up',m:'10 min · 0:10',t:ROT.warm[w%4]});
-    B.push({h:'Stretch',m:'5 min · 0:15',t:ROT.stretch[w%5]});
-    B.push({h:'Karate 1',m:'5 min · 0:20',t:`${ROT.adv[w%3]}${focus}`});
+    const ai=P('adv',w%3,3);
+    title=`${levelName(lvl)} · ${ROT.adv[ai]}`;
+    B.push({h:'Warm-up',m:'10 min · 0:10',slots:['warm'],t:ROT.warm[P('warm',w%4,4)]});
+    B.push({h:'Stretch',m:'5 min · 0:15',slots:['stretch'],t:ROT.stretch[P('stretch',w%5,5)]});
+    B.push({h:'Karate 1',m:'5 min · 0:20',slots:['adv'],t:`${ROT.adv[ai]}${focus}`});
     B.push({h:'Kata',m:'10–15 min · ~0:35',t:'Kata'});
     B.push({h:'Break',m:'2–3 min · ~0:37',t:'Water break'});
     B.push({h:'Fighting stuff',m:'20 min',t:T.comp?`Comp practice for ${T.comp.title}`:'Fighting drills / sparring'});
   }
   if(T.lines.length)B.unshift({h:'Class targets',m:`${T.students.length} students`,t:T.lines.join('\n'),auto:true});
-  return {date,classId,title,blocks:B,notes:'',generated:true,week:w};
+  return {date,classId,title,blocks:B,notes:'',generated:true,week:w,picks:used};
 }
 function planBlocks(p){
   if(p.blocks&&p.blocks.length)return p.blocks;
@@ -1079,7 +1146,7 @@ function viewPlans(){
 function planSheet(p,dupe,genFor){
   const isNew=!p||dupe;let base=p?{...p}:{date:iso(),classId:'',title:'',blocks:[],notes:''};
   if(dupe)base.date=iso();
-  if(genFor){const g=generatePlan(genFor.classId,genFor.date);if(g)base={...base,...g}}
+  if(genFor){const g=generatePlan(genFor.classId,genFor.date,genFor.ov);if(g)base={...base,...g,notes:base.notes||g.notes}}
   const blocks=planBlocks(base);
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'New plan':'Class plan'}${base.week!=null?` · rotation week ${base.week+1}`:''}</div><h2 style="font-size:26px">${isNew&&!genFor?(dupe?'Copy of plan':'Plan a class'):esc(base.title||'Class plan')}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
     <form id="planForm" class="stack" data-id="${isNew?'':base.id}">
@@ -1088,6 +1155,7 @@ function planSheet(p,dupe,genFor){
       <button type="button" class="btn secondary" data-act="plan-gen">${blocks.length?'Regenerate from structure':'Generate from structure'}</button>
       <label>Title<input name="title" value="${esc(base.title||'')}" placeholder="e.g. Kicking combinations" autocomplete="off"></label>
       ${blocks.map((b,i)=>`<div class="pblock ${b.auto?'auto':''}"><div class="pb-head"><b>${esc(b.h)}</b>${b.m?`<span>${esc(b.m)}</span>`:''}</div>
+        ${(b.slots||[]).length&&base.picks?`<div class="pb-picks">${b.slots.map(k=>`<label>${SLOT_LABEL[k]}<select data-slot="${k}">${SLOT_OPTS[k]().map((o,oi)=>`<option value="${oi}" ${Number(base.picks[k])===oi?'selected':''}>${esc(o)}${weekRot(base,k)===oi?' · this week':''}</option>`).join('')}</select></label>`).join('')}</div>`:''}
         <input type="hidden" name="bh_${i}" value="${esc(b.h)}"><input type="hidden" name="bm_${i}" value="${esc(b.m||'')}"><input type="hidden" name="ba_${i}" value="${b.auto?1:''}">
         <textarea name="bt_${i}" style="min-height:${Math.max(56,20*String(b.t||'').split('\n').length+28)}px">${esc(b.t||'')}</textarea></div>`).join('')}
       <input type="hidden" name="bcount" value="${blocks.length}">
@@ -1097,11 +1165,19 @@ function planSheet(p,dupe,genFor){
         ${isNew?'':`<button type="button" class="btn ghost" data-act="dupe-plan" data-id="${base.id}">Duplicate</button><button type="button" class="btn danger" data-act="delete-plan" data-id="${base.id}">Delete</button>`}</div>
     </form>`;
 }
+const _rotCache={};function weekRot(p,k){if(!p.classId||!p.date)return null;const key=p.classId+'|'+p.date;if(!_rotCache[key])_rotCache[key]=generatePlan(p.classId,p.date,{})?.picks||{};return _rotCache[key][k]}
 function readPlanForm(f){const fd=new FormData(f),n=Number(fd.get('bcount'))||0,blocks=[];
   for(let i=0;i<n;i++)blocks.push({h:fd.get('bh_'+i),m:fd.get('bm_'+i)||'',t:String(fd.get('bt_'+i)||''),auto:!!fd.get('ba_'+i)});
-  return {date:fd.get('date')||iso(),classId:fd.get('classId')||'',title:String(fd.get('title')||'').trim(),notes:String(fd.get('notes')||'').trim(),blocks}}
+  const picks={};f.querySelectorAll('select[data-slot]').forEach(s=>picks[s.dataset.slot]=Number(s.value));
+  return {date:fd.get('date')||iso(),classId:fd.get('classId')||'',title:String(fd.get('title')||'').trim(),notes:String(fd.get('notes')||'').trim(),blocks,...(Object.keys(picks).length?{picks}:{})}}
 function openPlan(id,dupe,genFor){openSheet(planSheet(id?state.plans.find(p=>p.id===id):null,dupe,genFor));
   const f=$('#planForm');if(id&&!dupe)f.dataset.id=id;if(dupe)f.dataset.id='';
+  f.querySelectorAll('select[data-slot]').forEach(sel=>sel.addEventListener('change',()=>{
+    const fd=new FormData(f),ov={};f.querySelectorAll('select[data-slot]').forEach(s=>ov[s.dataset.slot]=Number(s.value));
+    const keep=f.dataset.id,notes=String(fd.get('notes')||'');
+    openPlan(keep||null,false,{classId:fd.get('classId'),date:fd.get('date')||iso(),ov});
+    const nf=$('#planForm');if(keep)nf.dataset.id=keep;if(notes)nf.querySelector('textarea[name=notes]').value=notes;
+  }));
   f.addEventListener('submit',e=>{e.preventDefault();const data=readPlanForm(f);
     if(f.dataset.id)Object.assign(state.plans.find(p=>p.id===f.dataset.id),data,{sections:undefined});else state.plans.push({id:uid('p'),...data});
     save();closeSheet();toast('Plan saved');render()});
@@ -1360,6 +1436,9 @@ document.addEventListener('click',async e=>{
     case 'delete-event':if(confirm('Delete this event?')){state.events=state.events.filter(x=>x.id!==id);save();closeSheet();render()}break;
     case 'new-plan':openPlan(null);break;
     case 'new-class':openClass(null);break;
+    case 'cal-export':openCalExport();break;
+    case 'ce-add':ceAdd();break;
+    case 'ce-download':ceDownload();break;
     case 'open-class':openClass(id);break;
     case 'cls-venue':ui.cls.venue=el.dataset.v;render();break;
     case 'goto-grading':closeSheet();go('grading');break;
