@@ -852,6 +852,7 @@ function clearDemo(){
     state.attendance[k]=state.attendance[k].filter(id=>!sids.has(id));if(!state.attendance[k].length)delete state.attendance[k]}
   state.gradings=state.gradings.filter(g=>!g.demo&&!sids.has(g.studentId));state.plans=state.plans.filter(p=>!p.demo);
   state.merch.items=state.merch.items.filter(i=>!i.demo);state.merch.orders=state.merch.orders.filter(o=>!o.demo&&!sids.has(o.studentId));
+  state.settings.demoDismissed=true;
   save();
 }
 function hasDemo(){return state.students.some(s=>s.demo)}
@@ -937,6 +938,7 @@ document.addEventListener('click',async e=>{
   const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('cos_splash')==='1';sessionStorage.setItem('cos_splash','1')}catch(e){}
   if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)sp.remove();
   else{setTimeout(()=>sp.classList.add('out'),1300);setTimeout(()=>sp.remove(),1800);sp.addEventListener('click',()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)})}
+  if(!state.students.length&&!state.settings.demoDismissed){loadDemo();setTimeout(()=>toast('Demo data loaded: 100 made-up students'),1500)}
   render();
   if(needsLock())showLock();
 })();
