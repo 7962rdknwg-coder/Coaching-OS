@@ -246,6 +246,54 @@ i.cl{background:rgba(255,255,255,.35)}
 .pb-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
 .pb-picks label{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .pb-picks select{margin-top:4px;padding:9px 34px 9px 11px;font-size:13.5px;border-color:rgba(255,107,44,.4);background-color:rgba(255,107,44,.06)}
+
+/* readable dropdown lists on Windows/Chrome */
+select{color-scheme:dark}
+select option,select optgroup{background:#1a120d;color:#f8f4f0}
+select option:checked{background:#ff6b2c;color:#1a0c04}
+
+/* Live timer */
+.live-pill{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 13px;border-radius:14px;border:1px solid rgba(94,242,164,.5);background:rgba(94,242,164,.12);color:#c9ffe3;font-weight:900;font-size:12.5px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 10px var(--ok);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.live{position:fixed;inset:0;z-index:150;background:radial-gradient(600px 400px at 50% 0%,rgba(255,107,44,.15),transparent 60%),#060504;display:flex;flex-direction:column;
+  padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.2,1)}
+.live.open{opacity:1;pointer-events:auto;transform:none}
+.live-top{display:flex;justify-content:space-between;align-items:center;max-width:640px;width:100%;margin:0 auto}
+.live-clock{font-family:var(--cond);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted)}
+.live-body{flex:1;overflow-y:auto;max-width:640px;width:100%;margin:0 auto;padding:12px 2px 20px;display:grid;gap:14px;align-content:start}
+.lv-class,.lv-round{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px}
+.lv-class .eyebrow{display:flex;align-items:center;gap:8px;color:var(--ok)}
+.lv-name{font-family:var(--cond);font-style:italic;font-weight:900;font-size:36px;line-height:.95;text-transform:uppercase;margin-top:6px}
+.lv-big{font-family:var(--cond);font-weight:900;font-size:76px;line-height:1;margin-top:12px;font-variant-numeric:tabular-nums}
+.lv-lbl{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lv-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px}
+.lv-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:8px;transition:width .3s linear}
+.lv-secs{display:grid;gap:6px;margin-top:14px}
+.lv-sec{padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.lv-sec b{font-size:13.5px}.lv-sec span{font-size:11px;font-weight:800;color:var(--muted)}
+.lv-sec div{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.lv-sec.on{border-color:var(--acc);background:rgba(255,107,44,.12);box-shadow:0 0 18px -6px rgba(255,107,44,.6)}
+.lv-sec.on span{color:var(--acc)}
+.lv-sec.done{opacity:.45}
+.lv-round{text-align:center}
+.rt-big{font-family:var(--cond);font-weight:900;font-size:clamp(88px,26vw,130px);line-height:1;margin-top:6px;font-variant-numeric:tabular-nums;transition:color .2s}
+.rt-big.warn{color:var(--warn)}
+.lv-round.over .rt-big{color:var(--bad);animation:blink .6s infinite}
+.lv-round.run{border-color:rgba(255,107,44,.5)}
+.rt-presets{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.rt-btns{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}
+.rt-go{height:58px;font-size:16px}
+@media(max-width:820px){.live-pill{max-width:120px;padding:0 10px;font-size:11.5px}}
+
+.ics-help{display:none;margin-top:14px;padding:14px;border-radius:16px;background:rgba(94,242,164,.07);border:1px solid rgba(94,242,164,.35);font-size:13.5px;line-height:1.5}
+.ics-help b{color:#fff}.ics-help ol{margin:6px 0 0;padding-left:20px;color:#e8e0da}
+
+.hclock{height:42px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:#fff;font-family:var(--cond);font-size:22px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.brandwrap{min-width:0;overflow:hidden}.brandwrap>div:last-child{min-width:0}.brand{overflow:hidden;text-overflow:clip}
+.hclock:hover{border-color:rgba(255,107,44,.4)}
+@media(max-width:820px){.hclock{font-size:19px;padding:0 9px}.brand{font-size:20px}.top-right{gap:6px}.iconbtn{width:38px;height:38px}}
+@media(max-width:420px){.live-pill:not([style*="none"])+.hclock{display:none}.brand{font-size:18px}}
 .demo-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,178,61,.5);background:rgba(255,178,61,.08);font-size:12.5px;color:#ffd9a0}
 .empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 
@@ -378,6 +426,8 @@ i.cl{background:rgba(255,255,255,.35)}
     </div>
     <div class="top-right">
       <div class="datebox"><b id="todayDate">—</b><span id="todayDay">—</span></div>
+      <button type="button" class="live-pill" id="livePill" data-act="open-live" style="display:none"></button>
+      <button type="button" class="hclock" id="hClock" data-act="open-live" title="Live clock · tap for class & round timer">--:--</button>
       <button type="button" class="iconbtn" id="lockBtn" aria-label="Lock" title="Lock now"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
       <button type="button" class="iconbtn" id="settingsBtn" aria-label="Settings" title="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
@@ -388,6 +438,10 @@ i.cl{background:rgba(255,255,255,.35)}
 <div class="bottom" id="bottomNav"></div>
 <div class="sheet" id="sheet"><div class="sheet-card" id="sheetBody"></div></div>
 <div class="toast" id="toast"></div>
+<div id="live" class="live" aria-hidden="true">
+  <div class="live-top"><button type="button" class="close" data-act="close-live" aria-label="Close">✕</button><div class="live-clock" id="liveClock">--:--</div><span style="width:38px"></span></div>
+  <div class="live-body" id="liveBody"></div>
+</div>
 
 <script>
 /* =========================================================
@@ -595,11 +649,15 @@ function toMin(t){const [a,b]=String(t||'0:0').split(':').map(Number);return (a|
 function fromMin(m){m=((m%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`}
 function classEnd(c){return c.end||fromMin(toMin(c.time)+(Number(c.duration)||60))}
 function classTimes(c){return `${esc(c.time)}–${esc(classEnd(c))}`}
-function classLevelName(c){return c.level==='custom'?(c.customLevel||'Custom'):levelName(c.level)}
+function classLevels(c){if(!c||c.level==='custom')return [];if(c.levels&&c.levels.length)return c.levels;if(LEVELS.some(l=>l.k===c.level))return [c.level];return LEVELS.map(l=>l.k)}
+function levelsLabel(ls){return ls.length>=LEVELS.length?'All levels':LEVELS.filter(l=>ls.includes(l.k)).map(l=>l.n).join(' + ')}
+function classAutoName(c){if(c.level==='custom')return c.customLevel||'Custom';const ls=classLevels(c);return levelsLabel(ls)+(ls.length===1&&ls[0]==='elite'?' squad':'')}
+function classLevelName(c){return c.level==='custom'?(c.customLevel||'Custom'):levelsLabel(classLevels(c))}
 function levelTag(k){if(!k||k==='all')return '';const l=LEVELS.find(x=>x.k===k);return `<span class="lvl" style="--lc:${l.c}">${l.n}</span>`}
 function classLevelTag(c){if(c.level==='custom'){const n=c.customLevel||'Custom';return String(c.name)===n?'':`<span class="lvl" style="--lc:#c9b8ff">${esc(n)}</span>`}
-  return c.level&&c.level!=='all'&&!String(c.name).startsWith(levelName(c.level))?levelTag(c.level):''}
-function studentFitsClass(s,c){if(!c||!c.level||c.level==='all')return true;if(c.level==='custom'){const b=s.belt|0;return b>=(c.beltMin??0)&&b<=(c.beltMax??BELTS.length-1)}return levelOf(s.belt).k===c.level}
+  const ls=classLevels(c);if(ls.length>=LEVELS.length)return String(c.name)==='All levels'?'':'<span class="lvl" style="--lc:#a3958a">All levels</span>';
+  if(String(c.name).startsWith(levelsLabel(ls)))return '';return ls.map(levelTag).join('')}
+function studentFitsClass(s,c){if(!c)return true;if(c.level==='custom'){const b=s.belt|0;return b>=(c.beltMin??0)&&b<=(c.beltMax??BELTS.length-1)}const ls=classLevels(c);return ls.length>=LEVELS.length||ls.includes(levelOf(s.belt).k)}
 function todaysClasses(date=new Date()){return state.classes.filter(c=>Number(c.day)===dow(date)).sort((a,b)=>a.time.localeCompare(b.time))}
 function nextClass(){
   for(let i=1;i<8;i++){const d=addDays(new Date(),i),c=todaysClasses(d)[0];if(c)return {c,d}}return null;
@@ -636,7 +694,7 @@ function viewHome(){
     <div class="list">${away.sort((a,b)=>lastAttended(a).localeCompare(lastAttended(b))).slice(0,6).map(s=>studentRow(s,`Last seen ${fmt(lastAttended(s))}`)).join('')}</div></div>`:''}
   ${!state.students.length?`<div class="card" style="margin-top:14px"><div class="eyebrow">Getting started</div><h3 style="margin:4px 0 8px">Welcome to Coaching OS</h3>
     <div class="sub" style="line-height:1.5">1. Add your weekly classes in <b style="color:#fff">Settings</b>.<br>2. Add students in <b style="color:#fff">Students</b>, or straight from a register.<br>3. Set a <b style="color:#fff">PIN</b> in Settings to lock the app.<br><br>Everything stays on this device. Export a backup regularly from Settings.</div>
-    <div class="btns"><button type="button" class="btn" data-act="new-student">Add first student</button><button type="button" class="btn secondary" data-act="load-demo">Try with demo data</button><button type="button" class="btn ghost" data-act="open-settings">Settings</button></div></div>`:''}`;
+    <div class="btns"><button type="button" class="btn" data-act="new-student">Add first student</button><button type="button" class="btn ghost" data-act="open-settings">Settings</button></div></div>`:''}`;
 }
 
 /* ---------- STUDENTS ---------- */
@@ -748,7 +806,7 @@ function registerListHtml(){
   const row=s=>`<div class="row reg-row ${present.has(s.id)?'on':''}" data-act="toggle-present" data-id="${s.id}" role="button" tabindex="0">${avatar(s)}
       <div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)}${isReady(s)?'<span class="badge ready">Ready</span>':''}</div></div><span class="tick"></span></div>`;
   const showOthers=ui.reg.others||q;
-  return `${main.length?main.map(row).join(''):`<div class="empty">${state.students.length?(cls&&cls.level!=='all'?`No ${esc(levelName(cls.level)).toLowerCase()} students at this venue yet.`:'No students linked to this venue yet.'):'No students yet.'}</div>`}
+  return `${main.length?main.map(row).join(''):`<div class="empty">${state.students.length?(cls&&cls.level!=='all'?`No ${esc(classLevelName(cls)).toLowerCase()} students at this venue yet.`:'No students linked to this venue yet.'):'No students yet.'}</div>`}
     ${others.length?`<div class="sect"><span style="color:var(--acc);letter-spacing:.18em">Other ${cls&&cls.level!=='all'?'levels & ':''}venues</span><button type="button" class="linkbtn" data-act="reg-others">${showOthers?'Hide':`Show ${others.length}`}</button></div>${showOthers?others.map(row).join(''):''}`:''}
     <button type="button" class="btn ghost" style="width:100%;margin-top:12px" data-act="reg-add">+ New student (marks them present)</button>`;
 }
@@ -816,6 +874,12 @@ function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
     <label class="tog"><input type="checkbox" id="ceEvents" ${o.events?'checked':''}><span>Include gradings, camps & competitions</span></label></div>
   <div class="filter-total" style="margin-top:14px"><div><b>${r.classes}</b> <span>class sessions</span>${r.events?`<div class="ft-parts">+ ${r.events} event${r.events>1?'s':''}</div>`:''}</div></div>
   <div class="btns"><button type="button" class="btn" data-act="ce-add" ${r.ev.length?'':'disabled style="opacity:.5"'}>Add to Calendar</button><button type="button" class="btn ghost" data-act="ce-download" ${r.ev.length?'':'disabled style="opacity:.5"'}>Download .ics</button></div>
+  <div id="ceHelp" class="ics-help">
+    <b>On iPhone, finish it off like this:</b>
+    <ol><li>In the share sheet, tap <b>Save to Files</b> and save it (e.g. iCloud Drive).</li>
+      <li>Open the <b>Files</b> app and tap the <b>Coaching-OS-Classes</b> file.</li>
+      <li>Tap <b>Add All</b>, then choose which calendar.</li></ol>
+  </div>
   <div class="sub" style="font-size:12px;margin-top:10px;line-height:1.45">Tip: make a "Coaching" calendar in the Calendar app and add these to it, so old ones are easy to clear.</div>`}
 function openCalExport(){openSheet(calExportSheet());
   const upd=()=>{const p={weeks:Number($('#ceWeeks').value),venues:[...document.querySelectorAll('.ceVenue:checked')].map(c=>c.value),plans:$('#cePlans').checked,events:$('#ceEvents').checked};
@@ -826,8 +890,16 @@ function classIcs(){const {ev}=classExportEvents(calExpPrefs());
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coaching OS//Classes//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Coaching OS',...ev.flat(),'END:VCALENDAR'];
   return new Blob([lines.map(icsFold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'})}
 function ceDownload(){const url=URL.createObjectURL(classIcs()),a=document.createElement('a');a.href=url;a.download=`Coaching-OS-Classes-${iso()}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Calendar file downloaded')}
-function ceAdd(){const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(iOS){const r=new FileReader();r.onload=()=>{window.location.href=r.result};r.readAsDataURL(classIcs());toast('Opening Calendar… tap "Add All"');return}ceDownload()}
+async function ceAdd(){
+  const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const file=new File([classIcs()],`Coaching-OS-Classes-${iso()}.ics`,{type:'text/calendar'});
+  if(iOS&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'Coaching OS classes'});showIcsHelp();return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  ceDownload();if(iOS)showIcsHelp();
+}
+function showIcsHelp(){const box=$('#ceHelp');if(box)box.style.display='block'}
 
 /* ---------- CLASSES ---------- */
 function classSessions(c){return Object.entries(state.attendance).filter(([k])=>k.split('|')[1]===c.id).map(([k,ids])=>({date:k.split('|')[0],n:ids.length})).sort((a,b)=>b.date.localeCompare(a.date))}
@@ -839,7 +911,7 @@ function viewClasses(){
   const todayD=dow(new Date()),totalStu=new Set(cls.flatMap(c=>classStudents(c).map(s=>s.id))).size;
   const days=DAYS.map((d,i)=>[d,i,cls.filter(c=>Number(c.day)===i)]).filter(([, ,l])=>l.length);
   const card=c=>{const st=classStudents(c).length,avg=classAvg(c),next=nextDateFor(c),plan=state.plans.find(p=>p.classId===c.id&&p.date===next);
-    return `<button type="button" class="row class-card" data-act="open-class" data-id="${c.id}" style="--lc:${c.level==='custom'?'#c9b8ff':c.level&&c.level!=='all'?LEVELS.find(l=>l.k===c.level).c:'#a3958a'}">
+    return `<button type="button" class="row class-card" data-act="open-class" data-id="${c.id}" style="--lc:${c.level==='custom'?'#c9b8ff':classLevels(c).length===1?LEVELS.find(l=>l.k===classLevels(c)[0]).c:'#a3958a'}">
       <div class="cc-time"><b>${esc(c.time)}</b><span>to ${esc(classEnd(c))}</span></div>
       <div class="rmain"><div class="rname">${esc(c.name)}</div><div class="rmeta">${classLevelTag(c)}<span>${esc(venueName(c.venueId))}</span></div>
         <div class="rmeta" style="margin-top:5px">${plan?`<span class="badge ready" style="background:rgba(94,242,164,.15);color:var(--ok)">Planned</span>`:'<span class="badge inactive">No plan yet</span>'}</div></div>
@@ -864,7 +936,10 @@ function classSheet(c){
   <form id="classForm" class="stack" style="margin-top:16px" data-id="${isNew?'':c.id}">
     <label>Location<select name="venueId" id="cfVenue">${state.venues.map(v=>`<option value="${v.id}" ${c.venueId===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}<option value="__new">+ New location…</option></select></label>
     <label id="cfNewVenueWrap" style="display:none">New location name<input name="newVenue" placeholder="e.g. Ilford Leisure Centre" autocomplete="off"></label>
-    <label>Level<select name="level" id="cfLevel">${LEVELS.map(l=>`<option value="${l.k}" ${c.level===l.k?'selected':''}>${l.n} (${levelRange(l)})</option>`).join('')}<option value="all" ${c.level==='all'?'selected':''}>All levels</option><option value="custom" ${c.level==='custom'?'selected':''}>Custom…</option></select></label>
+    <div><div class="sub" style="font-size:12px;font-weight:700">Levels <span class="muted" style="font-weight:600">· tick more than one if levels share this class</span></div>
+      <div class="ck-big" id="cfLevels">${LEVELS.map(l=>`<label class="tog"><input type="checkbox" name="levels" value="${l.k}" ${c.level!=='custom'&&classLevels(c).includes(l.k)?'checked':''}><span>${l.n} <span class="muted" style="font-weight:600">· ${levelRange(l)}</span></span></label>`).join('')}
+        <label class="tog"><input type="checkbox" name="isCustom" id="cfIsCustom" ${c.level==='custom'?'checked':''}><span>Custom level…</span></label></div></div>
+    <label id="cfPlanWrap" style="display:none">Plan structure to use<select name="planLevel" id="cfPlan"></select></label>
     <div id="cfCustom" class="stack" style="display:${c.level==='custom'?'grid':'none'}">
       <label>Custom level name<input name="customLevel" value="${esc(c.customLevel||'')}" placeholder="e.g. Little Dragons, Squad, Kata team" autocomplete="off"></label>
       <div class="grid2"><label>From belt<select name="beltMin">${BELTS.map((b,i)=>`<option value="${i}" ${(c.beltMin??0)===i?'selected':''}>${esc(b.n)}</option>`).join('')}</select></label>
@@ -882,8 +957,18 @@ function classSheet(c){
 function openClass(id){openSheet(classSheet(id?classById(id):null));
   const f=$('#classForm');
   $('#cfVenue').addEventListener('change',e=>{$('#cfNewVenueWrap').style.display=e.target.value==='__new'?'block':'none';if(e.target.value==='__new')f.newVenue.focus()});
-  $('#cfLevel').addEventListener('change',e=>{$('#cfCustom').style.display=e.target.value==='custom'?'grid':'none'});
-  f.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(f),level=fd.get('level');
+  const lvBoxes=[...f.querySelectorAll('input[name=levels]')],cust=$('#cfIsCustom'),cur=id?classById(id):null;
+  const syncLv=(src)=>{if(src===cust&&cust.checked)lvBoxes.forEach(b=>b.checked=false);if(src&&src!==cust&&src.checked)cust.checked=false;
+    $('#cfCustom').style.display=cust.checked?'grid':'none';
+    const ticked=lvBoxes.filter(b=>b.checked).map(b=>b.value);
+    $('#cfPlanWrap').style.display=ticked.length>1?'block':'none';
+    const prev=$('#cfPlan').value||cur?.planLevel||ticked[0];
+    $('#cfPlan').innerHTML=ticked.map(k=>`<option value="${k}" ${k===prev?'selected':''}>${levelName(k)} structure</option>`).join('')};
+  [...lvBoxes,cust].forEach(b=>b.addEventListener('change',()=>syncLv(b)));syncLv(null);
+  f.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(f),levels=fd.getAll('levels'),isCustom=!!fd.get('isCustom');
+    if(!isCustom&&!levels.length){toast('Tick at least one level');return}
+    const planLevel=levels.length>1?(fd.get('planLevel')||levels[0]):levels[0]||'';
+    const level=isCustom?'custom':levels.length>=LEVELS.length?'all':planLevel;
     let venueId=fd.get('venueId');
     if(venueId==='__new'){const n=String(fd.get('newVenue')||'').trim();if(!n){toast('Name the new location');return}venueId=uid('v');state.venues.push({id:venueId,name:n})}
     const time=fd.get('time')||'17:00',end=fd.get('end')||fromMin(toMin(time)+60);
@@ -891,10 +976,10 @@ function openClass(id){openSheet(classSheet(id?classById(id):null));
     const customLevel=String(fd.get('customLevel')||'').trim();
     if(level==='custom'&&!customLevel){toast('Name your custom level');return}
     let bMin=Number(fd.get('beltMin'))||0,bMax=Number(fd.get('beltMax'));if(!Number.isFinite(bMax))bMax=BELTS.length-1;if(bMax<bMin)[bMin,bMax]=[bMax,bMin];
-    const autoName=level==='custom'?customLevel:levelName(level)+(level==='elite'?' squad':'');
-    const old=f.dataset.id?classById(f.dataset.id):null,oldAuto=old?(old.level==='custom'?old.customLevel:levelName(old.level)+(old.level==='elite'?' squad':'')):null;
+    const autoName=isCustom?customLevel:classAutoName({level,levels});
+    const old=f.dataset.id?classById(f.dataset.id):null,oldAuto=old?classAutoName(old):null;
     let typed=String(fd.get('name')||'').trim();if(old&&typed===oldAuto)typed='';
-    const data={level,customLevel:level==='custom'?customLevel:'',beltMin:level==='custom'?bMin:undefined,beltMax:level==='custom'?bMax:undefined,
+    const data={level,levels:isCustom?[]:levels,planLevel:isCustom?'':planLevel,customLevel:level==='custom'?customLevel:'',beltMin:level==='custom'?bMin:undefined,beltMax:level==='custom'?bMax:undefined,
       name:typed||autoName,venueId,day:Number(fd.get('day')),time,end,duration:toMin(end)-toMin(time)};
     if(f.dataset.id)Object.assign(classById(f.dataset.id),data);else state.classes.push({id:uid('c'),...data});
     save();closeSheet();render();toast(f.dataset.id?'Class saved':'Class added')});
@@ -1065,7 +1150,7 @@ function classTargets(c,date){
   out.weakest=ts[0]?.l||null;
   ts.slice(0,3).forEach(t=>out.lines.push(t.rating?`${t.l}: average ${(t.sum/t.n).toFixed(1)}/5 · ${t.need} of ${t.n} below ${passMark()}`:`${t.l}: ${t.need} of ${t.n} still to tick`));
   const ready=st.filter(isReady).length;if(ready)out.lines.push(`${ready} ready to grade`);
-  const lvl=(c.level==='all'||c.level==='custom')?null:c.level,soon=state.events.filter(e=>e.date>=date&&daysBetween(date,e.date)<=28&&(!lvl||!e.levels?.length||e.levels.includes(lvl))).sort((a,b)=>a.date.localeCompare(b.date));
+  const cls_=classLevels(c),soon=state.events.filter(e=>e.date>=date&&daysBetween(date,e.date)<=28&&(!cls_.length||cls_.length>=LEVELS.length||!e.levels?.length||e.levels.some(x=>cls_.includes(x)))).sort((a,b)=>a.date.localeCompare(b.date));
   out.comp=soon.find(e=>e.type==='competition');out.grading=soon.find(e=>e.type==='grading');
   if(out.comp)out.lines.push(`${out.comp.title} in ${daysBetween(date,out.comp.date)} days · build in comp practice`);
   if(out.grading)out.lines.push(`${out.grading.title} in ${daysBetween(date,out.grading.date)} days · run the grading syllabus`);
@@ -1084,7 +1169,7 @@ const SLOT_OPTS={
 const SLOT_LABEL={begWarm:'Warm-up',warm:'Warm-up',stretch:'Stretch',red:'Red belt rotation',game1:'Game',game2:'If time',game:'Game',struct:'Structure',k1:'K1 pairing',k2:'K2 rotation',finish:'Finish with',adv:'Karate 1 rotation'};
 function generatePlan(classId,date,ov){
   const c=classById(classId);if(!c)return null;ov=ov||{};
-  const w=weekNo(date),lvl=(c.level==='all'||c.level==='custom')?'intermediate':c.level,T=classTargets(c,date),B=[],used={};
+  const w=weekNo(date),lvl=(c.planLevel&&LEVELS.some(l=>l.k===c.planLevel))?c.planLevel:(c.level==='all'||c.level==='custom')?'intermediate':c.level,T=classTargets(c,date),B=[],used={};
   const P=(key,def,len)=>{const v=pick(ov,key,def,len);used[key]=v;return v};
   const focus=T.weakest?`\nClass focus: ${T.weakest} (weakest area)`:'';
   let title;
@@ -1264,10 +1349,10 @@ function settingsSheet(){
   <input type="file" id="backupFile" accept=".json,application/json" style="display:none">
   <div class="sub" style="font-size:12px;margin-top:8px;line-height:1.45">Everything is stored only on this device. Save backups somewhere private, such as your own iCloud Drive. To use the app on another device, restore a backup there.</div>
 
-  <div class="eyebrow" style="margin-top:24px">Demo data</div>
-  <div class="sub" style="font-size:12px;margin-top:6px;line-height:1.45">${hasDemo()?'Demo data is loaded. Clearing it removes only the made-up students, classes, registers, plans and merch. Anything you added yourself stays.':'Fill the app with about 100 made-up students, a timetable, 10 weeks of registers, gradings, plans and merch to try things out.'}</div>
-  <div class="btns">${hasDemo()?'<button type="button" class="btn danger" data-act="clear-demo">Clear demo data</button>':'<button type="button" class="btn secondary" data-act="load-demo">Load demo data</button>'}</div>
-
+  ${hasDemo()?`<div class="eyebrow" style="margin-top:24px">Demo data</div>
+  <div class="sub" style="font-size:12px;margin-top:6px;line-height:1.45">Some demo data is still on this device. Clearing it removes only the made-up entries.</div>
+  <div class="btns"><button type="button" class="btn danger" data-act="clear-demo">Clear demo data</button></div>
+`:''}
   <div class="eyebrow" style="margin-top:24px;color:var(--bad)">Danger zone</div>
   <div class="btns"><button type="button" class="btn danger" data-act="wipe">Delete all data</button></div>`;
 }
@@ -1393,8 +1478,15 @@ document.addEventListener('click',async e=>{
   const a=el.dataset.act,id=el.dataset.id;
   switch(a){
     case 'close-sheet':closeSheet();break;
+    case 'open-live':closeSheet();openLive();break;
+    case 'close-live':closeLive();break;
+    case 'rt-set':RT.running=false;RT.len=RT.left=Number(el.dataset.s);renderLive();break;
+    case 'rt-custom':{const v=prompt('Round length (minutes, e.g. 1.5)', String(RT.len/60));const s=Math.round(Number(v)*60);if(s>0){RT.running=false;RT.len=RT.left=s;renderLive()}break}
+    case 'rt-toggle':{try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume&&audioCtx.resume()}catch(e){}
+      if(RT.running){RT.left=rtLeft();RT.running=false}else{if(RT.left<=0)RT.left=RT.len;RT.endAt=Date.now()+RT.left*1000;RT.running=true}renderLive();break}
+    case 'rt-reset':RT.running=false;RT.left=RT.len;RT.rounds=0;renderLive();break;
     case 'open-settings':openSettings();break;
-    case 'open-register':closeSheet();ui.reg.session=el.dataset.session;ui.reg.date=el.dataset.date;ui.reg.q='';go('register');break;
+    case 'open-register':closeLive();closeSheet();ui.reg.session=el.dataset.session;ui.reg.date=el.dataset.date;ui.reg.q='';go('register');break;
     case 'new-student':openStudent(null);break;
     case 'open-student':openStudent(id);break;
     case 'stu-venue':{const v=el.dataset.v;if(v==='all')ui.stu.venues.clear();else ui.stu.venues.has(v)?ui.stu.venues.delete(v):ui.stu.venues.add(v);render();break}
@@ -1448,7 +1540,7 @@ document.addEventListener('click',async e=>{
       const keepId=f.dataset.id;const old=keepId?state.plans.find(p=>p.id===keepId):null;openPlan(keepId||null,false,{classId:cid,date});const nf=$('#planForm');if(keepId)nf.dataset.id=keepId;break}
     case 'gen-plan':{const ex=state.plans.find(p=>p.date===el.dataset.date&&p.classId===el.dataset.session);if(ex){openPlan(ex.id);break}
       const g=generatePlan(el.dataset.session,el.dataset.date);if(g){const p={id:uid('p'),...g};state.plans.push(p);save();openPlan(p.id);render()}break}
-    case 'open-plan':openPlan(id);break;
+    case 'open-plan':closeLive();openPlan(id);break;
     case 'dupe-plan':openPlan(id,true);break;
     case 'delete-plan':if(confirm('Delete this plan?')){state.plans=state.plans.filter(p=>p.id!==id);save();closeSheet();render()}break;
     case 'plans-show':ui.plans.show=el.dataset.v;render();break;
@@ -1478,19 +1570,72 @@ document.addEventListener('click',async e=>{
     case 'remove-pin':if(confirm('Remove the PIN lock?')){state.settings.pinHash=null;state.settings.pinSalt=null;save();openSettings();toast('PIN removed')}break;
     case 'export':exportBackup();break;
     case 'import':$('#backupFile').click();break;
-    case 'load-demo':if(hasDemo())return;loadDemo();closeSheet();render();toast('Demo data loaded: 100 made-up students');break;
     case 'clear-demo':if(confirm('Remove all demo data? Anything you added yourself is kept.')){clearDemo();closeSheet();render();toast('Demo data cleared')}break;
     case 'wipe':if(confirm('Delete ALL Coaching OS data on this device? Export a backup first if you might need it.')&&prompt('Type DELETE to confirm')==='DELETE'){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}break;
   }
 });
+
+
+/* ---------- LIVE TIMER ---------- */
+const RT={len:120,left:120,running:false,endAt:0,rounds:0};let liveTick=null,liveOpen=false,audioCtx=null;
+function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60}
+function liveClass(){const n=nowMin();return todaysClasses().find(c=>n>=toMin(c.time)&&n<toMin(classEnd(c)))||null}
+function soonClass(){const n=nowMin();return todaysClasses().find(c=>toMin(c.time)>n&&toMin(c.time)-n<=15)||null}
+function mmss(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+function blockMins(b){const m=String(b.m||'').match(/(\d+)\s*(?:–\d+\s*)?min/);return m?Number(m[1]):null}
+function beep(n=3){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=i===n-1?1320:880;o.connect(g);g.connect(audioCtx.destination);const t=audioCtx.currentTime+i*.35;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.start(t);o.stop(t+.3)}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200,100,400])}catch(e){}}
+function rtLeft(){return RT.running?Math.max(0,(RT.endAt-Date.now())/1000):RT.left}
+function liveHtml(){
+  const c=liveClass(),soon=!c&&soonClass();let classPart='';
+  if(c){const st=toMin(c.time),en=toMin(classEnd(c)),n=nowMin(),el=(n-st)*60,rem=(en-n)*60,pct=Math.min(100,(n-st)/(en-st)*100);
+    const today=iso(),p=state.plans.find(p=>p.classId===c.id&&p.date===today)||generatePlan(c.id,today);
+    const bl=p?planBlocks(p).filter(b=>!b.auto):[];let acc=0,cur=-1;const timed=bl.some(b=>blockMins(b));
+    const rows=bl.map((b,i)=>{const m=blockMins(b),from=acc;if(m)acc+=m;const on=timed&&m&&(n-st)>=from&&(n-st)<from+m;if(on)cur=i;
+      return `<div class="lv-sec ${on?'on':''} ${timed&&m&&(n-st)>=from+m?'done':''}"><b>${esc(b.h)}</b><span>${m?`${from}–${from+m} min`:''}</span><div>${esc(String(b.t||'').split('\n')[0])}</div></div>`}).join('');
+    classPart=`<div class="lv-class"><div class="eyebrow"><span class="dot"></span> Live now · ${esc(venueName(c.venueId))}</div>
+      <div class="lv-name">${esc(c.name)}</div><div class="sub">${classTimes(c)}${p?' · '+esc(p.title||''):''}</div>
+      <div class="lv-big" id="lvRem">${mmss(rem)}</div><div class="lv-lbl">left · <span id="lvEl">${mmss(el)}</span> gone</div>
+      <div class="lv-bar"><span id="lvBar" style="width:${pct}%"></span></div>
+      ${rows?`<div class="lv-secs">${rows}</div>`:''}
+      <div class="btns"><button type="button" class="btn secondary sm" data-act="open-register" data-session="${c.id}" data-date="${today}">Register</button>${p&&p.id?`<button type="button" class="btn ghost sm" data-act="open-plan" data-id="${p.id}">Full plan</button>`:''}</div></div>`}
+  else classPart=`<div class="lv-class"><div class="eyebrow">${soon?'Starting soon':'No class on right now'}</div>${soon?`<div class="lv-name">${esc(soon.name)}</div><div class="sub">${classTimes(soon)} · ${esc(venueName(soon.venueId))} · starts in ${Math.ceil(toMin(soon.time)-nowMin())} min</div>`:'<div class="sub" style="margin-top:4px">The class countdown appears here automatically while a class is on. The round timer works any time.</div>'}</div>`;
+  const left=rtLeft();
+  return `${classPart}
+  <div class="lv-round ${RT.running?'run':''} ${left<=0?'over':''}">
+    <div class="eyebrow">Round timer · round <span id="rtRound">${RT.rounds+(RT.running||RT.left<RT.len?1:0)||1}</span></div>
+    <div class="rt-big" id="rtBig">${mmss(left)}</div>
+    <div class="lv-bar"><span id="rtBar" style="width:${(1-left/RT.len)*100}%"></span></div>
+    <div class="rt-presets">${[[30,'30s'],[60,'1 min'],[90,'1:30'],[120,'2 min'],[180,'3 min']].map(([s,l])=>`<button type="button" class="chip ${RT.len===s?'on':''}" data-act="rt-set" data-s="${s}">${l}</button>`).join('')}<button type="button" class="chip" data-act="rt-custom">Custom</button></div>
+    <div class="rt-btns"><button type="button" class="btn ghost" data-act="rt-reset">Reset</button><button type="button" class="btn rt-go" data-act="rt-toggle">${RT.running?'Pause':left<=0?'Next round':'Start'}</button></div>
+    <div class="sub" style="font-size:11.5px;margin-top:8px;text-align:center">Beeps${navigator.vibrate?' and vibrates':''} when time's up. Keep your volume on.</div>
+  </div>`;
+}
+function renderLive(){$('#liveBody').innerHTML=liveHtml()}
+function liveUpdate(){
+  const d=new Date();{const hc=$('#hClock');if(hc){const t=d.toLocaleTimeString('en-GB',innerWidth<=480?{hour:'2-digit',minute:'2-digit'}:{hour:'2-digit',minute:'2-digit',second:'2-digit'});if(hc.textContent!==t)hc.textContent=t}}$('#liveClock')&&($('#liveClock').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+  // header pill
+  const c=liveClass(),pill=$('#livePill');
+  if(c){pill.style.display='';pill.innerHTML=`<span class="dot"></span>${esc(c.name)} · ${mmss((toMin(classEnd(c))-nowMin())*60)}`}
+  else if(RT.running){pill.style.display='';pill.innerHTML=`⏱ ${mmss(rtLeft())}`}else pill.style.display='none';
+  // round timer
+  if(RT.running&&rtLeft()<=0){RT.running=false;RT.left=0;RT.rounds++;beep(3);toast(`Time! Round ${RT.rounds} done`);if(liveOpen)renderLive()}
+  if(!liveOpen)return;
+  if(c){const st=toMin(c.time),en=toMin(classEnd(c)),n=nowMin();const r=$('#lvRem');if(!r){renderLive();return}
+    r.textContent=mmss((en-n)*60);$('#lvEl').textContent=mmss((n-st)*60);$('#lvBar').style.width=Math.min(100,(n-st)/(en-st)*100)+'%';
+    if(Math.floor(d.getSeconds())===0)renderLive()}
+  else if($('#lvRem'))renderLive();
+  const left=rtLeft();const b=$('#rtBig');if(b){b.textContent=mmss(left);$('#rtBar').style.width=(1-left/RT.len)*100+'%';b.classList.toggle('warn',RT.running&&left<=10)}
+}
+function openLive(){liveOpen=true;renderLive();$('#live').classList.add('open');document.body.style.overflow='hidden';try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume&&audioCtx.resume()}catch(e){}}
+function closeLive(){liveOpen=false;$('#live').classList.remove('open');document.body.style.overflow=''}
+liveTick=setInterval(liveUpdate,250);
 
 /* ---------- boot ---------- */
 (function boot(){
   const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('cos_splash')==='1';sessionStorage.setItem('cos_splash','1')}catch(e){}
   if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)sp.remove();
   else{setTimeout(()=>sp.classList.add('out'),1300);setTimeout(()=>sp.remove(),1800);sp.addEventListener('click',()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)})}
-  upgradeDemo();
-  if(!state.students.length&&!state.settings.demoDismissed){loadDemo();setTimeout(()=>toast('Demo data loaded: 100 made-up students'),1500)}
   render();
   if(needsLock())showLock();
 })();
