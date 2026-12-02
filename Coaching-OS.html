@@ -147,6 +147,7 @@ button.stat{text-align:left;color:#fff;font:inherit}
 .badge.inactive{background:rgba(255,255,255,.06);color:var(--muted)}
 .sect{margin-top:18px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);padding:0 2px 8px;border-bottom:1px solid var(--line)}
 .sect span{color:var(--muted);letter-spacing:.05em}
+.demo-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,178,61,.5);background:rgba(255,178,61,.08);font-size:12.5px;color:#ffd9a0}
 .empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 
 /* Register */
@@ -478,7 +479,7 @@ function viewHome(){
       ${n?`<span class="count">${n}</span>`:''}<button type="button" class="btn sm" data-act="open-register" data-session="${c.id}" data-date="${today}">${n?'Edit':'Register'}</button></div>`}).join('')
     :`<div class="sub" style="margin-top:8px">${state.classes.length?`No classes today.${nc?` Next: <b style="color:#fff">${esc(nc.c.name)}</b>, ${nc.d.toLocaleDateString('en-GB',{weekday:'long'})} at ${esc(nc.c.time)} (${esc(venueName(nc.c.venueId))}).`:''}`:'Add your weekly class timetable in Settings and today\'s classes will show here.'}</div>
       ${state.classes.length?'':'<div class="btns"><button type="button" class="btn" data-act="open-settings">Set up classes</button></div>'}`;
-  return `
+  return `${hasDemo()?'<div class="demo-banner"><span><b>Demo mode</b> · made-up students for trying things out</span><button type="button" class="linkbtn" data-act="clear-demo">Clear</button></div>':''}
   <div class="hero">
     <div class="eyebrow">Today · ${new Date().toLocaleDateString('en-GB',{weekday:'long'})}</div>
     <div class="hero-title">${cls.length?`${cls.length} class${cls.length>1?'es':''}`:'No classes'}</div>
@@ -496,7 +497,7 @@ function viewHome(){
     <div class="list">${away.sort((a,b)=>lastAttended(a).localeCompare(lastAttended(b))).slice(0,6).map(s=>studentRow(s,`Last seen ${fmt(lastAttended(s))}`)).join('')}</div></div>`:''}
   ${!state.students.length?`<div class="card" style="margin-top:14px"><div class="eyebrow">Getting started</div><h3 style="margin:4px 0 8px">Welcome to Coaching OS</h3>
     <div class="sub" style="line-height:1.5">1. Add your weekly classes in <b style="color:#fff">Settings</b>.<br>2. Add students in <b style="color:#fff">Students</b>, or straight from a register.<br>3. Set a <b style="color:#fff">PIN</b> in Settings to lock the app.<br><br>Everything stays on this device. Export a backup regularly from Settings.</div>
-    <div class="btns"><button type="button" class="btn" data-act="new-student">Add first student</button><button type="button" class="btn ghost" data-act="open-settings">Settings</button></div></div>`:''}`;
+    <div class="btns"><button type="button" class="btn" data-act="new-student">Add first student</button><button type="button" class="btn secondary" data-act="load-demo">Try with demo data</button><button type="button" class="btn ghost" data-act="open-settings">Settings</button></div></div>`:''}`;
 }
 
 /* ---------- STUDENTS ---------- */
@@ -762,6 +763,10 @@ function settingsSheet(){
   <input type="file" id="backupFile" accept=".json,application/json" style="display:none">
   <div class="sub" style="font-size:12px;margin-top:8px;line-height:1.45">Everything is stored only on this device. Save backups somewhere private, such as your own iCloud Drive. To use the app on another device, restore a backup there.</div>
 
+  <div class="eyebrow" style="margin-top:24px">Demo data</div>
+  <div class="sub" style="font-size:12px;margin-top:6px;line-height:1.45">${hasDemo()?'Demo data is loaded. Clearing it removes only the made-up students, classes, registers, plans and merch. Anything you added yourself stays.':'Fill the app with about 100 made-up students, a timetable, 10 weeks of registers, gradings, plans and merch to try things out.'}</div>
+  <div class="btns">${hasDemo()?'<button type="button" class="btn danger" data-act="clear-demo">Clear demo data</button>':'<button type="button" class="btn secondary" data-act="load-demo">Load demo data</button>'}</div>
+
   <div class="eyebrow" style="margin-top:24px;color:var(--bad)">Danger zone</div>
   <div class="btns"><button type="button" class="btn danger" data-act="wipe">Delete all data</button></div>`;
 }
@@ -781,6 +786,75 @@ function restoreBackup(file){
     if(!confirm('Restore this backup? Everything currently in Coaching OS on this device will be replaced.'))return;
     state=normalise(p.appData);save();sessionStorage.setItem(UNLOCK_KEY,String(Date.now()));location.reload()}catch(e){toast('Not a valid Coaching OS backup')}};r.readAsText(file);
 }
+
+
+/* ---------- DEMO DATA (made-up people, tagged demo:true so it can be cleared) ---------- */
+function loadDemo(){
+  let seed=20261202;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  const first=['Oliver','Amelia','Noah','Isla','Leo','Ava','Arthur','Mia','Muhammad','Ivy','Harry','Freya','Oscar','Lily','George','Florence','Theo','Willow','Jack','Grace','Freddie','Sophia','Archie','Ella','Henry','Evie','Alfie','Aria','Charlie','Daisy','Jacob','Sienna','Ethan','Poppy','Zayn','Hannah','Rohan','Priya','Kai','Amara','Lucas','Zara','Mason','Layla','Reuben','Nia','Tobi','Maya','Ibrahim','Chloe','Dylan','Ruby','Finley','Aisha','Sami','Elsie','Jude','Matilda','Ezra','Ayla'];
+  const last=['Smith','Jones','Taylor','Brown','Williams','Wilson','Johnson','Davies','Patel','Robinson','Wright','Thompson','Evans','Walker','White','Roberts','Green','Hall','Wood','Jackson','Clarke','Khan','Ali','Hughes','Edwards','Turner','Martin','Cooper','Hill','Ward','Morris','Moore','Clark','Lee','King','Baker','Harrison','Morgan','Allen','James','Scott','Phillips','Watson','Davis','Parker','Price','Bennett','Young','Griffiths','Mitchell','Kelly','Cook','Carter','Richardson','Bailey','Collins','Bell','Shah','Begum','Murphy'];
+  const vids=['v_np','v_sj','v_gh'],vn={v_np:'Newbury Park',v_sj:'St Johns',v_gh:'Gants Hill'};
+  vids.forEach(id=>{if(!state.venues.find(v=>v.id===id))state.venues.push({id,name:vn[id]})});
+  const classes=[
+    ['Kids (5–7)','v_np',0,'16:30',45],['Juniors','v_np',0,'17:30',60],['Seniors','v_np',0,'18:45',75],
+    ['Kids (5–7)','v_sj',2,'16:00',45],['Juniors','v_sj',2,'17:00',60],
+    ['Juniors','v_gh',3,'17:00',60],['Seniors','v_gh',3,'18:15',75],
+    ['Squad / Kumite','v_np',5,'10:00',90]
+  ].map(([name,venueId,day,time,duration],i)=>({id:'c_demo'+i,name,venueId,day,time,duration,demo:true}));
+  state.classes.push(...classes);
+  const used=new Set(),students=[];
+  for(let i=0;i<100;i++){
+    let n;do{n=pick(first)+' '+pick(last)}while(used.has(n));used.add(n);
+    const home=vids[Math.floor(rnd()*3)],venueIds=[home];
+    if(rnd()<.18)venueIds.push(pick(vids.filter(v=>v!==home)));if(rnd()<.05)venueIds.push(...vids.filter(v=>!venueIds.includes(v)));
+    const r=rnd(),belt=r<.22?0:r<.38?1:r<.52?2:r<.64?3:r<.74?4:r<.83?5:r<.89?6:r<.93?7:r<.96?8:9;
+    const joined=iso(addDays(new Date(),-Math.floor(60+rnd()*900)));
+    const checks={};const lvl=rnd();CHECKS.forEach(([k],j)=>{if(lvl>.88||rnd()<lvl*.8)checks[k]=true});
+    students.push({id:'s_demo'+i,name:n,belt,venueIds:[...new Set(venueIds)],guardian:belt<6&&rnd()<.7?'Parent of '+n.split(' ')[0]:'',phone:'',notes:rnd()<.12?pick(['Prefers left stance','Working on confidence in kumite','Squad trialist','Needs reminders about guard','Strong kata, nervous at gradings']):'',
+      joined,active:rnd()>.06,checks:belt===9?{}:checks,lastGrading:null,demo:true,attendRate:.45+rnd()*.5,away:rnd()<.1});
+  }
+  state.students.push(...students);
+  // 10 weeks of registers
+  const today=new Date();
+  for(let d=70;d>=0;d--){
+    const date=addDays(today,-d),ds=iso(date);
+    classes.filter(c=>c.day===dow(date)).forEach(c=>{
+      if(d===0){const [h,m]=c.time.split(':').map(Number);if(today.getHours()*60+today.getMinutes()<h*60+m)return}
+      const ids=students.filter(s=>s.active&&s.venueIds.includes(c.venueId)&&!(s.away&&d<24)&&rnd()<s.attendRate*(c.name.startsWith('Squad')?(s.belt>=5?.9:.08):c.name.startsWith('Kids')?(s.belt<=2?1:.05):c.name==='Seniors'?(s.belt>=4?1:.15):(s.belt<=6?1:.3))).map(s=>s.id);
+      if(ids.length)state.attendance[regKey(ds,c.id)]=[...new Set([...(state.attendance[regKey(ds,c.id)]||[]),...ids])];
+    });
+  }
+  // past gradings 8 weeks ago for ~30 students
+  const gDate=iso(addDays(today,-56));
+  students.filter(s=>s.belt>0&&rnd()<.35).forEach(s=>{state.gradings.push({id:uid('g'),date:gDate,studentId:s.id,from:s.belt-1,to:s.belt,demo:true});s.lastGrading=gDate});
+  students.filter(s=>s.belt>1&&!s.lastGrading&&rnd()<.3).forEach(s=>{const dd=iso(addDays(today,-Math.floor(120+rnd()*120)));state.gradings.push({id:uid('g'),date:dd,studentId:s.id,from:s.belt-1,to:s.belt,demo:true});s.lastGrading=dd});
+  students.forEach(s=>{delete s.attendRate;delete s.away});
+  // plans
+  const themes=[['Front kick drills','Skipping, leg swings','Mae geri x20 each leg','Mae geri / gyaku zuki','Partner pad work','Heian Shodan','Point sparring, head guards on','Dodgeball'],
+    ['Blocking basics','Animal walks','Age uke, soto uke, uchi uke','Block + counter','Kihon ippon kumite','Taikyoku Shodan','Light touch','Sharks & minnows'],
+    ['Kumite footwork','Ladder drills','Stance switching','Kizami / gyaku combo','Reaction drills','—','3 x 2 min rounds','Stretching'],
+    ['Grading prep','Jog + dynamic','Full syllabus run-through','Grading combinations','Pair technique syllabus','Grading kata x3','Grading kumite','Feedback circle']];
+  const pc=[classes[1],classes[4],classes[7],classes[5],classes[0],classes[6],classes[2]];
+  [-14,-7,-3,1,3,6,9].forEach((off,i)=>{const t=themes[i%themes.length],c=pc[i];let date=addDays(today,off);while(dow(date)!==c.day)date=addDays(date,1);
+    state.plans.push({id:uid('p'),date:iso(date),classId:c.id,title:t[0],sections:{warmup:t[1],basics:t[2],combinations:t[3],pair:t[4],kata:t[5],fighting:t[6],cooldown:t[7]},notes:'',demo:true})});
+  // merch
+  const items=[['Club gi',['110','120','130','140','150','160','170']],['Coloured belt',['Red','Yellow','Orange','Green','Blue','Brown']],['Club T-shirt',['XS','S','M','L','XL']],['Sparring mitts',['S','M','L']],['Gum shield',['Junior','Adult']]]
+    .map(([name,sizes],i)=>({id:'m_demo'+i,name,stock:Object.fromEntries(sizes.map(s=>[s,Math.floor(rnd()*7)])),demo:true}));
+  state.merch.items.push(...items);
+  for(let i=0;i<10;i++){const it=pick(items),s=pick(students);state.merch.orders.push({id:uid('o'),studentId:s.id,itemId:it.id,size:pick(Object.keys(it.stock)),qty:1,status:i<6?'ordered':'given',date:iso(addDays(today,-Math.floor(rnd()*20))),demo:true})}
+  save();
+}
+function clearDemo(){
+  const sids=new Set(state.students.filter(s=>s.demo).map(s=>s.id)),cids=new Set(state.classes.filter(c=>c.demo).map(c=>c.id));
+  state.students=state.students.filter(s=>!s.demo);state.classes=state.classes.filter(c=>!c.demo);
+  for(const k of Object.keys(state.attendance)){const sid=k.split('|')[1];if(cids.has(sid)){delete state.attendance[k];continue}
+    state.attendance[k]=state.attendance[k].filter(id=>!sids.has(id));if(!state.attendance[k].length)delete state.attendance[k]}
+  state.gradings=state.gradings.filter(g=>!g.demo&&!sids.has(g.studentId));state.plans=state.plans.filter(p=>!p.demo);
+  state.merch.items=state.merch.items.filter(i=>!i.demo);state.merch.orders=state.merch.orders.filter(o=>!o.demo&&!sids.has(o.studentId));
+  save();
+}
+function hasDemo(){return state.students.some(s=>s.demo)}
 
 /* ---------- sheet ---------- */
 function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').classList.add('open');document.body.style.overflow='hidden'}
@@ -852,6 +926,8 @@ document.addEventListener('click',async e=>{
     case 'remove-pin':if(confirm('Remove the PIN lock?')){state.settings.pinHash=null;state.settings.pinSalt=null;save();openSettings();toast('PIN removed')}break;
     case 'export':exportBackup();break;
     case 'import':$('#backupFile').click();break;
+    case 'load-demo':if(hasDemo())return;loadDemo();closeSheet();render();toast('Demo data loaded: 100 made-up students');break;
+    case 'clear-demo':if(confirm('Remove all demo data? Anything you added yourself is kept.')){clearDemo();closeSheet();render();toast('Demo data cleared')}break;
     case 'wipe':if(confirm('Delete ALL Coaching OS data on this device? Export a backup first if you might need it.')&&prompt('Type DELETE to confirm')==='DELETE'){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}break;
   }
 });
