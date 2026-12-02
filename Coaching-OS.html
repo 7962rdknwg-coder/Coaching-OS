@@ -61,7 +61,8 @@ h3{font-family:var(--cond);font-weight:800;font-size:21px;text-transform:upperca
 .nav button.active,.bottom button.active{background:rgba(255,107,44,.13);border-color:rgba(255,107,44,.4);color:var(--acc);box-shadow:0 0 24px -6px rgba(255,107,44,.45)}
 .bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:none;gap:2px;z-index:50;padding:6px;border-radius:24px;
   background:rgba(16,12,10,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--lineStrong);box-shadow:0 20px 40px -10px rgba(0,0,0,.8)}
-.bottom button{font-size:9.5px;padding:8px 5px;flex-direction:column;gap:4px;min-width:46px;border-radius:16px}
+.bottom{max-width:calc(100% - 12px);overflow-x:auto;scrollbar-width:none}.bottom::-webkit-scrollbar{display:none}
+.bottom button{font-size:9px;padding:8px 3px;flex-direction:column;gap:4px;min-width:42px;border-radius:15px;flex:1 0 auto}
 .bottom .ic{width:20px;height:20px}
 
 /* Cards */
@@ -176,6 +177,71 @@ i.cl{background:rgba(255,255,255,.35)}
 .etype{color:var(--ec);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
 .elig{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 .elig summary{cursor:pointer;font-weight:850;font-size:14px}
+
+/* v4 */
+.ck.rate b{font-family:var(--cond);font-size:13px;margin-left:2px}
+.ck.part{background:rgba(255,178,61,.16);border-color:rgba(255,178,61,.45);color:#ffcf7a}
+.ck.goal{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0;font-weight:800}
+.prog i.part{background:#ffb23d}
+.rate-row{gap:10px}
+.rate-set{display:flex;gap:4px}
+.rate-set button{width:34px;height:34px;border-radius:10px;border:1px solid var(--lineStrong);background:transparent;color:var(--muted);font-family:var(--cond);font-size:18px;font-weight:800;padding:0}
+.rate-set button.on{background:var(--ok);border-color:var(--ok);color:#042014}
+.rate-set button.part{background:rgba(255,178,61,.2);border-color:rgba(255,178,61,.5);color:#ffcf7a}
+.req-key{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.req-key summary{cursor:pointer;color:var(--acc);font-weight:800}
+.req-key div{margin-top:4px}.req-key b{color:#fff}
+.flabel{margin:12px 0 6px;font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.flabel span{letter-spacing:0;text-transform:none;font-weight:600}
+.belt-chips{gap:5px}
+.bchip{display:inline-flex;align-items:center;gap:5px;padding:7px 10px}
+.bchip.on{background:rgba(255,107,44,.16);color:#fff;border-color:var(--acc)}
+.filter-total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(255,107,44,.08);border:1px solid rgba(255,107,44,.3);margin-bottom:4px}
+.filter-total b{font-family:var(--cond);font-size:30px;font-weight:900;line-height:1;color:var(--acc)}
+.filter-total span{font-size:12px;font-weight:800;color:#f0e8e2;text-transform:uppercase;letter-spacing:.1em}
+.ft-parts{font-size:12px;color:var(--muted);margin-top:3px}
+.pblock{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--panel2)}
+.pblock.auto{border-color:rgba(94,242,164,.35);background:rgba(94,242,164,.05)}
+.pb-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pb-head b{font-family:var(--cond);font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.pblock.auto .pb-head b{color:var(--ok)}
+.pb-head span{font-size:11px;font-weight:800;color:var(--acc);white-space:nowrap}
+.pblock textarea{margin-top:6px;font-size:14px;line-height:1.45}
+/* calendar sizing */
+.cgrid{max-width:520px;margin:0 auto}
+.cd{aspect-ratio:auto;height:48px;border-radius:10px}
+.cdn{font-size:16px}
+.cal-nav{max-width:520px;margin:12px auto}
+.cal-legend{max-width:520px;margin:12px auto 0}
+@media(min-width:900px){
+  .cal-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:start}
+  .cal-layout .card+.card{margin-top:0}
+  .cd{height:52px}
+}
+@media(max-width:420px){.cd{height:42px}.rate-set button{width:30px;height:30px}}
+
+.class-card{border-left:4px solid var(--lc);align-items:center}
+.cc-time{min-width:58px;text-align:center}
+.cc-time b{display:block;font-family:var(--cond);font-size:24px;font-weight:900;color:var(--acc);line-height:1}
+.cc-time span{font-size:10px;color:var(--muted);font-weight:800}
+.cc-stats{display:flex;gap:10px;text-align:center}
+.cc-stats b{display:block;font-family:var(--cond);font-size:22px;font-weight:800;line-height:1}
+.cc-stats span{font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.reg-hist{width:100%;background:none;border:none;border-top:1px solid var(--line);cursor:pointer;font:inherit;text-align:left}
+
+.grading-next{border-color:rgba(94,242,164,.35);box-shadow:0 20px 50px -25px rgba(94,242,164,.35)}
+.entry-count{display:flex;align-items:center;gap:8px;margin-top:14px}
+.entry-count b{font-family:var(--cond);font-size:36px;font-weight:900;color:var(--ok);line-height:1}
+.entry-count span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+.enter-btn{border:1px solid rgba(94,242,164,.45);background:transparent;color:var(--ok);border-radius:10px;padding:5px 10px;font-size:11px;font-weight:900;white-space:nowrap}
+.enter-btn.on{background:var(--ok);color:#042014}
+.g-row.sel{border-color:rgba(94,242,164,.5);box-shadow:none;background:rgba(94,242,164,.05)}
+.res-row{cursor:pointer}
+.res-row input{width:24px;height:24px;margin:0;accent-color:#5ef2a4;flex:0 0 auto}
+.res-row .res-label::after{content:"Pass";font-size:11px;font-weight:900;color:var(--ok);text-transform:uppercase;letter-spacing:.08em}
+.res-row:has(input:not(:checked)){opacity:.6}
+.res-row:has(input:not(:checked)) .res-label::after{content:"Not passing";color:var(--bad)}
+.res-sum{margin-top:12px;font-size:14px;color:var(--muted)}
 .demo-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,178,61,.5);background:rgba(255,178,61,.08);font-size:12.5px;color:#ffd9a0}
 .empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 
@@ -329,13 +395,23 @@ const BELTS=[
   {n:'White',c:'#f4f1ee'},{n:'Red',c:'#e5383b'},{n:'Yellow',c:'#ffd23f'},{n:'Orange',c:'#ff8c2b'},{n:'Green',c:'#2fb36b'},{n:'Blue',c:'#2f7ff0'},
   {n:'Brown · 1 stripe',c:'#7a4a2c',s:1},{n:'Brown · 2 stripes',c:'#7a4a2c',s:2},{n:'Brown · 3 stripes',c:'#7a4a2c',s:3},{n:'Black',c:'#0b0b0b',black:true}
 ];
-const CHECKS=[['basics','Basics','B'],['combinations','Combinations','C'],['pair','Pair technique','P'],['kata','Kata','K'],['fighting','Fighting','F']];
+const REQS={
+  white:{type:'rating',items:[['stances','Stances','St'],['blocks','Blocks','Bl'],['punches','Punches','Pu'],['kicks','Kicks','Ki']]},
+  red:{type:'tick',items:[['bpunch','Basic punches','BP'],['bkick','Basic kicks','BK'],['combinations','Combinations','C'],['blockpunch','Block punches','BlP']]},
+  std:{type:'tick',items:[['basics','Basics','B'],['combinations','Combinations','C'],['pair','Pair techniques','PT'],['kata','Kata','K']]},
+  black:{type:'goals',items:[]}
+};
+function reqsFor(belt){belt=belt|0;return belt===0?REQS.white:belt===1?REQS.red:belt>=9?REQS.black:REQS.std}
+function passMark(){return Number(state.settings.whitePass)||4}
+function reqMet(s,k){return reqsFor(s.belt).type==='rating'?(Number(s.checks?.[k])||0)>=passMark():!!s.checks?.[k]}
+function reqTotal(s){const r=reqsFor(s.belt);return r.type==='goals'?(s.goals||[]).length:r.items.length}
 const PLAN_SECTIONS=[['warmup','Warm-up'],['basics','Basics'],['combinations','Combinations'],['pair','Pair technique'],['kata','Kata'],['fighting','Fighting'],['cooldown','Games / cool-down']];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const LEVELS=[{k:'beginner',n:'Beginners',min:0,max:1,c:'#f4f1ee'},{k:'intermediate',n:'Intermediate',min:2,max:4,c:'#ffd23f'},{k:'advanced',n:'Advanced',min:5,max:7,c:'#2f7ff0'},{k:'elite',n:'Elite',min:8,max:9,c:'#ff6b2c'}];
 function levelOf(belt){belt=belt|0;return LEVELS.find(l=>belt>=l.min&&belt<=l.max)||LEVELS[0]}
 function levelName(k){return k==='all'||!k?'All levels':LEVELS.find(l=>l.k===k)?.n||k}
 function levelRange(l){return `${BELTS[l.min].n.split(' ·')[0]}${l.max!==l.min?' – '+BELTS[l.max].n:''}`}
+const TIERS={interclub:{n:'Interclub',levels:['intermediate','advanced']},regional:{n:'Regional',levels:['advanced','elite']},national:{n:'National',levels:['advanced','elite']},european:{n:'European',levels:['elite']},world:{n:'World',levels:['elite']}};
 const EVENT_TYPES={grading:{n:'Grading',c:'#5ef2a4'},competition:{n:'Competition',c:'#ff5d6c'},camp:{n:'Camp',c:'#ffb23d'},other:{n:'Other',c:'#7ab8ff'}};
 
 const defaultState=()=>({
@@ -350,7 +426,7 @@ try{state=JSON.parse(localStorage.getItem(KEY))||defaultState()}catch(e){state=d
 function normalise(s){
   const d=defaultState();
   for(const k of Object.keys(d))if(s[k]==null)s[k]=d[k];
-  s.events=s.events||[];s.classes.forEach(c=>{if(!c.level)c.level='all'});
+  s.events=s.events||[];s.classes.forEach(c=>{if(!c.level)c.level='all';if(!c.end)c.end=fromMin(toMin(c.time)+(Number(c.duration)||60))});
   s.merch.items=s.merch.items||[];s.merch.orders=s.merch.orders||[];
   s.settings={...d.settings,...s.settings};
   s.students.forEach(st=>{st.checks=st.checks||{};st.venueIds=st.venueIds||[];if(st.active==null)st.active=true});
@@ -396,8 +472,16 @@ function attendanceFor(studentId){
 }
 function classesSince(s){const since=s.lastGrading||'0000';return attendanceFor(s.id).filter(d=>d>since).length}
 function lastAttended(s){const a=attendanceFor(s.id);return a[a.length-1]||null}
-function checksDone(s){return CHECKS.filter(([k])=>s.checks?.[k]).length}
-function isReady(s){return checksDone(s)===CHECKS.length&&(s.belt|0)<BELTS.length-1}
+function checksDone(s){const r=reqsFor(s.belt);return r.type==='goals'?(s.goals||[]).filter(g=>g.done).length:r.items.filter(([k])=>reqMet(s,k)).length}
+function isReady(s){return (s.belt|0)<BELTS.length-1&&checksDone(s)===reqTotal(s)}
+function progDots(s){const r=reqsFor(s.belt);
+  if(r.type==='goals')return (s.goals||[]).length?`<div class="prog">${s.goals.slice(0,6).map(g=>`<i class="${g.done?'on':''}"></i>`).join('')}</div>`:'<span class="muted" style="font-size:11px">No goals set</span>';
+  return `<div class="prog">${r.items.map(([k])=>`<i class="${reqMet(s,k)?'on':(r.type==='rating'&&Number(s.checks?.[k])>0?'part':'')}"></i>`).join('')}</div>`}
+function reqChips(s){const r=reqsFor(s.belt);
+  if(r.type==='goals')return (s.goals||[]).length?s.goals.map(g=>`<button type="button" class="ck goal ${g.done?'on':''}" data-act="goal-toggle" data-id="${s.id}" data-g="${g.id}">${esc(g.t)}</button>`).join(''):`<button type="button" class="ck" data-act="open-student" data-id="${s.id}">+ Set goals</button>`;
+  return r.items.map(([k,l,a])=>{if(r.type==='rating'){const v=Number(s.checks?.[k])||0;
+    return `<button type="button" class="ck rate ${v>=passMark()?'on':v?'part':''}" data-act="rate" data-id="${s.id}" data-k="${k}" title="${l}: tap to score 1–5">${a} <b>${v||'–'}</b></button>`}
+    return `<button type="button" class="ck ${s.checks?.[k]?'on':''}" data-act="check" data-id="${s.id}" data-k="${k}" title="${l}">${a}</button>`}).join('')}
 
 /* ---------- PIN lock ---------- */
 async function hashPin(pin,salt){
@@ -471,12 +555,13 @@ const TABS=[
   ['home','Home','<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>'],
   ['register','Register','<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'],
   ['students','Students','<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1"/><path d="M17 4a4 4 0 0 1 0 8M22 21v-1a7 7 0 0 0-4-6.3"/>'],
+  ['classes','Classes','<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/>'],
   ['grading','Grading','<path d="M2 12h20"/><path d="M8 12l-3 8M16 12l3 8"/><rect x="9" y="9" width="6" height="6" rx="1"/>'],
   ['calendar','Calendar','<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>'],
   ['plans','Plans','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],
   ['merch','Merch','<path d="M6 3l-4 4 3 3 2-1v12h10V9l2 1 3-3-4-4h-3a3 3 0 0 1-6 0z"/>']
 ];
-const ui={tab:'home',reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venue:'all',show:'active',level:'all',belt:'any'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
+const ui={tab:'home',cls:{venue:'all'},reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venues:new Set(),levels:new Set(),belts:new Set(),show:'active'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
 function navHtml(){return TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span></button>`).join('')}
 function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml()}
 function go(tab){ui.tab=tab;if(tab!=='grading'){ui.grade.select=false;ui.grade.sel.clear()}render();window.scrollTo({top:0,behavior:'smooth'})}
@@ -484,7 +569,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(
 function render(){
   renderNav();
   const d=new Date();$('#todayDate').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});$('#todayDay').textContent=d.toLocaleDateString('en-GB',{weekday:'long'});
-  const v={home:viewHome,register:viewRegister,students:viewStudents,grading:viewGrading,calendar:viewCalendar,plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
+  const v={home:viewHome,register:viewRegister,students:viewStudents,classes:viewClasses,grading:viewGrading,calendar:viewCalendar,plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
   $('#view').innerHTML=`<div class="screen">${v()}</div>`;
   afterRender();
   document.querySelector('.actionbar')?.remove();
@@ -502,9 +587,15 @@ function afterRender(){
 }
 
 /* ---------- HOME ---------- */
+function toMin(t){const [a,b]=String(t||'0:0').split(':').map(Number);return (a||0)*60+(b||0)}
+function fromMin(m){m=((m%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`}
+function classEnd(c){return c.end||fromMin(toMin(c.time)+(Number(c.duration)||60))}
+function classTimes(c){return `${esc(c.time)}–${esc(classEnd(c))}`}
+function classLevelName(c){return c.level==='custom'?(c.customLevel||'Custom'):levelName(c.level)}
 function levelTag(k){if(!k||k==='all')return '';const l=LEVELS.find(x=>x.k===k);return `<span class="lvl" style="--lc:${l.c}">${l.n}</span>`}
-function classLevelTag(c){return c.level&&c.level!=='all'&&!String(c.name).startsWith(levelName(c.level))?levelTag(c.level):''}
-function studentFitsClass(s,c){return !c||!c.level||c.level==='all'||levelOf(s.belt).k===c.level}
+function classLevelTag(c){if(c.level==='custom'){const n=c.customLevel||'Custom';return String(c.name)===n?'':`<span class="lvl" style="--lc:#c9b8ff">${esc(n)}</span>`}
+  return c.level&&c.level!=='all'&&!String(c.name).startsWith(levelName(c.level))?levelTag(c.level):''}
+function studentFitsClass(s,c){if(!c||!c.level||c.level==='all')return true;if(c.level==='custom'){const b=s.belt|0;return b>=(c.beltMin??0)&&b<=(c.beltMax??BELTS.length-1)}return levelOf(s.belt).k===c.level}
 function todaysClasses(date=new Date()){return state.classes.filter(c=>Number(c.day)===dow(date)).sort((a,b)=>a.time.localeCompare(b.time))}
 function nextClass(){
   for(let i=1;i<8;i++){const d=addDays(new Date(),i),c=todaysClasses(d)[0];if(c)return {c,d}}return null;
@@ -518,10 +609,10 @@ function viewHome(){
   const todaysPlans=state.plans.filter(p=>p.date===today);
   const nc=nextClass();
   const classRows=cls.length?cls.map(c=>{const n=(state.attendance[regKey(today,c.id)]||[]).length,plan=todaysPlans.find(p=>p.classId===c.id);
-    return `<div class="classrow"><div class="ctime">${esc(c.time)}</div><div class="cmain"><b>${esc(c.name)}</b><span>${classLevelTag(c)} ${esc(venueName(c.venueId))}${plan?` · Plan: ${esc(plan.title||'ready')}`:''}</span></div>
-      ${n?`<span class="count">${n}</span>`:''}<button type="button" class="btn sm" data-act="open-register" data-session="${c.id}" data-date="${today}">${n?'Edit':'Register'}</button></div>`}).join('')
-    :`<div class="sub" style="margin-top:8px">${state.classes.length?`No classes today.${nc?` Next: <b style="color:#fff">${esc(nc.c.name)}</b>, ${nc.d.toLocaleDateString('en-GB',{weekday:'long'})} at ${esc(nc.c.time)} (${esc(venueName(nc.c.venueId))}).`:''}`:'Add your weekly class timetable in Settings and today\'s classes will show here.'}</div>
-      ${state.classes.length?'':'<div class="btns"><button type="button" class="btn" data-act="open-settings">Set up classes</button></div>'}`;
+    return `<div class="classrow"><div class="ctime">${esc(c.time)}</div><div class="cmain"><b>${esc(c.name)}</b><span>${esc(c.time)}–${esc(classEnd(c))} · ${classLevelTag(c)} ${esc(venueName(c.venueId))}${plan?` · Plan: ${esc(plan.title||'ready')}`:''}</span></div>
+      ${n?`<span class="count">${n}</span>`:''}<button type="button" class="btn ghost sm" data-act="gen-plan" data-session="${c.id}" data-date="${today}">Plan</button><button type="button" class="btn sm" data-act="open-register" data-session="${c.id}" data-date="${today}">${n?'Edit':'Register'}</button></div>`}).join('')
+    :`<div class="sub" style="margin-top:8px">${state.classes.length?`No classes today.${nc?` Next: <b style="color:#fff">${esc(nc.c.name)}</b>, ${nc.d.toLocaleDateString('en-GB',{weekday:'long'})} at ${esc(nc.c.time)} (${esc(venueName(nc.c.venueId))}).`:''}`:'Add your weekly classes on the Classes page and today\'s classes will show here.'}</div>
+      ${state.classes.length?'':'<div class="btns"><button type="button" class="btn" data-act="goto-classes">Set up classes</button></div>'}`;
   return `${hasDemo()?'<div class="demo-banner"><span><b>Demo mode</b> · made-up students for trying things out</span><button type="button" class="linkbtn" data-act="clear-demo">Clear</button></div>':''}
   <div class="hero">
     <div class="eyebrow">Today · ${new Date().toLocaleDateString('en-GB',{weekday:'long'})}</div>
@@ -550,17 +641,20 @@ function studentRow(s,side){
   return `<button type="button" class="row" data-act="open-student" data-id="${s.id}">${avatar(s)}
     <div class="rmain"><div class="rname">${esc(s.name)}</div>
       <div class="rmeta">${beltHtml(s.belt)}<span>${s.venueIds.map(venueName).map(esc).join(' · ')||'No venue'}</span></div></div>
-    <div class="rside">${!s.active?'<span class="badge inactive">Inactive</span>':ready?'<span class="badge ready">Ready</span>':`<div class="prog">${CHECKS.map(([k])=>`<i class="${s.checks[k]?'on':''}"></i>`).join('')}</div>`}
+    <div class="rside">${!s.active?'<span class="badge inactive">Inactive</span>':ready?'<span class="badge ready">Ready</span>':progDots(s)}
       <div style="margin-top:5px">${side||(l?`Seen ${fmt(l)}`:'Not seen yet')}</div></div></button>`;
 }
 function filteredStudents(){
   const q=ui.stu.q.trim().toLowerCase();
-  return state.students.filter(s=>(ui.stu.show==='all'||(ui.stu.show==='active'?s.active:!s.active))&&(ui.stu.venue==='all'||s.venueIds.includes(ui.stu.venue))&&(!q||s.name.toLowerCase().includes(q))
-      &&(ui.stu.level==='all'||levelOf(s.belt).k===ui.stu.level)&&(ui.stu.belt==='any'||(s.belt|0)===Number(ui.stu.belt)))
+  const V=ui.stu.venues,L=ui.stu.levels,B=ui.stu.belts;
+  return state.students.filter(s=>(ui.stu.show==='all'||(ui.stu.show==='active'?s.active:!s.active))&&(!V.size||s.venueIds.some(v=>V.has(v)))&&(!q||s.name.toLowerCase().includes(q))
+      &&((!L.size&&!B.size)||L.has(levelOf(s.belt).k)||B.has(s.belt|0)))
     .sort((a,b)=>(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name));
 }
-function studentListHtml(){const l=filteredStudents();if(!l.length)return studentListEmpty();
-  let out='',curLevel=null,curBelt=null;
+function filterSummary(n){const u=ui.stu,parts=[...[...u.venues].map(venueName),...[...u.levels].map(levelName),...[...u.belts].sort((a,b)=>a-b).map(b=>BELTS[b].n)];
+  return `<div class="filter-total"><div><b>${n}</b> <span>${n===1?'student':'students'}${u.show!=='all'?' · '+u.show:''}</span>${parts.length?`<div class="ft-parts">${parts.map(esc).join(' · ')}</div>`:''}</div>${parts.length||u.q?'<button type="button" class="linkbtn" data-act="stu-clear">Clear filters</button>':''}</div>`}
+function studentListHtml(){const l=filteredStudents();if(!l.length)return filterSummary(0)+studentListEmpty();
+  let out=filterSummary(l.length),curLevel=null,curBelt=null;
   l.forEach(s=>{const lv=levelOf(s.belt);
     if(lv.k!==curLevel){curLevel=lv.k;out+=`<div class="lvl-head" style="--lc:${lv.c}"><b>${lv.n}</b><span>${levelRange(lv)} · ${l.filter(x=>levelOf(x.belt).k===lv.k).length}</span></div>`}
     if((s.belt|0)!==curBelt){curBelt=s.belt|0;out+=`<div class="belt-head">${beltHtml(curBelt)}<span>${l.filter(x=>(x.belt|0)===curBelt).length}</span></div>`}
@@ -571,22 +665,25 @@ function viewStudents(){
   return `<div class="card">
     <div class="head"><div><div class="eyebrow">${state.students.filter(s=>s.active).length} active</div><h2 style="margin-top:4px">Students</h2></div><button type="button" class="btn" data-act="new-student">+ Add</button></div>
     <div class="search" style="margin-top:14px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="stuSearch" type="search" placeholder="Search students" value="${esc(ui.stu.q)}" autocomplete="off"></div>
-    <div class="chips" style="margin-top:10px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([k,l])=>`<button type="button" class="chip ${ui.stu.venue===k?'on':''}" data-act="stu-venue" data-v="${k}">${esc(l)}</button>`).join('')}</div>
-    <div class="chips" style="margin-top:6px">${[['all','All levels'],...LEVELS.map(l=>[l.k,l.n])].map(([k,l])=>`<button type="button" class="chip ${ui.stu.level===k?'on':''}" data-act="stu-level" data-v="${k}">${esc(l)}</button>`).join('')}</div>
-    <div class="grid2" style="margin-top:8px"><label>Belt<select id="stuBelt"><option value="any">Any belt</option>${BELTS.map((b,i)=>`<option value="${i}" ${String(ui.stu.belt)===String(i)?'selected':''}>${esc(b.n)}</option>`).join('')}</select></label>
-      <label>Show<select id="stuShow">${[['active','Active'],['inactive','Inactive'],['all','Everyone']].map(([k,l])=>`<option value="${k}" ${ui.stu.show===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
+    <div class="flabel">Venue <span>· tap more than one</span></div>
+    <div class="chips">${[['all','All'],...state.venues.map(v=>[v.id,v.name])].map(([k,l])=>`<button type="button" class="chip ${k==='all'?(!ui.stu.venues.size?'on':''):(ui.stu.venues.has(k)?'on':'')}" data-act="stu-venue" data-v="${k}">${esc(l)}</button>`).join('')}</div>
+    <div class="flabel">Level</div>
+    <div class="chips">${[['all','All'],...LEVELS.map(l=>[l.k,l.n])].map(([k,l])=>`<button type="button" class="chip ${k==='all'?(!ui.stu.levels.size&&!ui.stu.belts.size?'on':''):(ui.stu.levels.has(k)?'on':'')}" data-act="stu-level" data-v="${k}">${esc(l)}</button>`).join('')}</div>
+    <div class="flabel">Belt</div>
+    <div class="chips belt-chips">${BELTS.map((b,i)=>`<button type="button" class="chip bchip ${ui.stu.belts.has(i)?'on':''}" data-act="stu-belt" data-v="${i}" title="${esc(b.n)}">${beltHtml(i,false)}<span>${esc(b.n.replace('Brown · ','Brown ').replace(' stripes','').replace(' stripe',''))}</span></button>`).join('')}</div>
+    <div class="grid2" style="margin-top:8px"><label>Show<select id="stuShow">${[['active','Active'],['inactive','Inactive'],['all','Everyone']].map(([k,l])=>`<option value="${k}" ${ui.stu.show===k?'selected':''}>${l}</option>`).join('')}</select></label><span></span></div>
     <div class="chips" style="display:none">${[['active','Active'],['inactive','Inactive'],['all','Everyone']].map(([k,l])=>`<button type="button" class="chip ${ui.stu.show===k?'on':''}" data-act="stu-show" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="list" id="stuList">${studentListHtml()}</div></div>`;
 }
 function studentForm(s){
-  const isNew=!s;s=s||{name:'',belt:0,venueIds:ui.stu.venue!=='all'?[ui.stu.venue]:[],guardian:'',phone:'',notes:'',joined:iso(),active:true,checks:{}};
+  const isNew=!s;s=s||{name:'',belt:0,venueIds:ui.stu.venues.size===1?[...ui.stu.venues]:[],guardian:'',phone:'',notes:'',joined:iso(),active:true,checks:{}};
   const att=isNew?[]:attendanceFor(s.id),hist=isNew?[]:state.gradings.filter(g=>g.studentId===s.id).sort((a,b)=>b.date.localeCompare(a.date));
   return `<div class="grab"></div>
   <div class="sheet-head"><div style="display:flex;gap:12px;align-items:center;min-width:0">${isNew?'':avatar(s)}<div style="min-width:0"><div class="eyebrow">${isNew?'New student':'Student'}</div><h2 style="font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isNew?'Add student':esc(s.name)}</h2></div></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
-  ${isNew?'':`<div class="pstats"><div><b>${att.length}</b><span>Classes</span></div><div><b>${classesSince(s)}</b><span>Since grading</span></div><div><b>${lastAttended(s)?fmt(lastAttended(s)):'—'}</b><span>Last seen</span></div></div>
-  <div class="eyebrow" style="margin-top:6px">Next grade · ${esc(BELTS[Math.min((s.belt|0)+1,BELTS.length-1)].n)}</div>
-  <div class="ck-big">${CHECKS.map(([k,l])=>`<label class="tog"><input type="checkbox" data-act="profile-check" data-id="${s.id}" data-k="${k}" ${s.checks[k]?'checked':''}><span>${l}</span></label>`).join('')}</div>
-  ${isReady(s)?`<div class="btns"><button type="button" class="btn" data-act="promote-one" data-id="${s.id}">Grade to ${esc(BELTS[(s.belt|0)+1].n)}</button></div>`:''}`}
+  ${isNew?'':`<div class="pstats"><div><b>${att.length}</b><span>Classes attended</span></div><div><b>${classesSince(s)}</b><span>Classes since grading</span></div><div><b>${lastAttended(s)?fmt(lastAttended(s)):'—'}</b><span>Last seen</span></div></div>
+  ${profileReqs(s)}
+  ${(s.belt|0)<BELTS.length-1?`<div class="btns"><button type="button" class="btn ${isEntered(s)?'ghost':'secondary'}" data-act="enter-profile" data-id="${s.id}">${isEntered(s)?'Entered for next grading ✓':'Enter for next grading'}</button></div>`:''}
+  ${isReady(s)&&false?`<div class="btns"><button type="button" class="btn" data-act="promote-one" data-id="${s.id}">Grade to ${esc(BELTS[(s.belt|0)+1].n)}</button></div>`:''}`}
   <form id="stuForm" class="stack" style="margin-top:18px" data-id="${isNew?'':s.id}">
     <label>Name<input name="name" required value="${esc(s.name)}" autocomplete="off"></label>
     <div class="grid2"><label>Belt<select name="belt">${BELTS.map((b,i)=>`<option value="${i}" ${i===(s.belt|0)?'selected':''}>${esc(b.n)}</option>`).join('')}</select></label>
@@ -601,6 +698,15 @@ function studentForm(s){
   ${hist.length?`<div class="eyebrow" style="margin-top:22px">Grading history</div>${hist.map(g=>`<div class="hist"><span>${beltHtml(g.from,false)} → ${beltHtml(g.to)}</span><span>${fmt(g.date,{day:'numeric',month:'short',year:'numeric'})}</span></div>`).join('')}`:''}
   ${att.length?`<div class="eyebrow" style="margin-top:22px">Recent attendance</div>${att.slice(-8).reverse().map(d=>`<div class="hist"><span>${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</span></div>`).join('')}`:''}`;
 }
+function profileReqs(s){const r=reqsFor(s.belt);
+  if(r.type==='goals')return `<div class="eyebrow" style="margin-top:6px">Black belt · individual goals</div>
+    <div class="ck-big">${(s.goals||[]).map(g=>`<div class="tog" style="justify-content:space-between"><label style="display:flex;gap:10px;align-items:center;color:#fff;font-size:14px;cursor:pointer"><input type="checkbox" data-act="goal-check" data-id="${s.id}" data-g="${g.id}" ${g.done?'checked':''}><span>${esc(g.t)}</span></label><button type="button" class="close" style="width:30px;height:30px;font-size:11px" data-act="goal-del" data-id="${s.id}" data-g="${g.id}">✕</button></div>`).join('')||'<div class="sub" style="font-size:13px">No goals yet.</div>'}</div>
+    <div style="display:flex;gap:8px;margin-top:8px"><input id="goalText" placeholder="e.g. Learn Bassai Dai, compete at nationals" style="margin:0" autocomplete="off"><button type="button" class="btn secondary" data-act="goal-add" data-id="${s.id}">Add</button></div>`;
+  return `<div class="eyebrow" style="margin-top:6px">Requirements · ${esc(BELTS[s.belt|0].n)} → ${esc(BELTS[(s.belt|0)+1].n)}</div>
+    ${r.type==='rating'?`<div class="sub" style="font-size:12px;margin-top:4px">Score each 1–5. Ready at ${passMark()}+ in all four.</div>`:''}
+    <div class="ck-big">${r.items.map(([k,l])=>r.type==='rating'
+      ?`<div class="tog rate-row"><span style="flex:1">${l}</span><span class="rate-set">${[1,2,3,4,5].map(v=>`<button type="button" class="${(Number(s.checks?.[k])||0)>=v?(v>=passMark()||(Number(s.checks?.[k])||0)>=passMark()?'on':'part'):''}" data-act="rate-set" data-id="${s.id}" data-k="${k}" data-v="${v}">${v}</button>`).join('')}</span></div>`
+      :`<label class="tog"><input type="checkbox" data-act="profile-check" data-id="${s.id}" data-k="${k}" ${s.checks?.[k]?'checked':''}><span>${l}</span></label>`).join('')}</div>`}
 function openStudent(id){openSheet(studentForm(id?studentById(id):null));bindStudentForm()}
 function bindStudentForm(){
   const f=$('#stuForm');if(!f)return;
@@ -646,7 +752,7 @@ function viewRegister(){
   if(!ui.reg.session||(!String(ui.reg.session).startsWith('venue:')&&!classById(ui.reg.session)))ui.reg.session=defaultSession(ui.reg.date);
   if(!state.venues.length)return `<div class="card"><h2>Register</h2><div class="empty">Add a venue in Settings first.</div><div class="btns"><button type="button" class="btn" data-act="open-settings">Settings</button></div></div>`;
   const {todays,others}=sessionOptions(ui.reg.date),present=(state.attendance[regKey(ui.reg.date,ui.reg.session)]||[]).length;
-  const opt=c=>`<option value="${c.id}" ${ui.reg.session===c.id?'selected':''}>${esc(c.time)} · ${esc(c.name)}${c.level&&c.level!=='all'&&c.name!==levelName(c.level)?' ('+esc(levelName(c.level))+')':''} · ${esc(venueName(c.venueId))}${todays.includes(c)?'':' ('+DAYS[c.day]+')'}</option>`;
+  const opt=c=>`<option value="${c.id}" ${ui.reg.session===c.id?'selected':''}>${esc(c.time)} · ${esc(c.name)}${c.level&&c.level!=='all'&&c.name!==classLevelName(c)?' ('+esc(classLevelName(c))+')':''} · ${esc(venueName(c.venueId))}${todays.includes(c)?'':' ('+DAYS[c.day]+')'}</option>`;
   return `<div class="card">
     <div class="head"><div><div class="eyebrow">${fmt(ui.reg.date,{weekday:'long',day:'numeric',month:'long'})}</div><h2 style="margin-top:4px">Register</h2></div></div>
     <div class="grid2 reg-pick" style="margin-top:12px">
@@ -669,22 +775,128 @@ function togglePresent(id,el){
   $('#regCount').textContent=(state.attendance[k]||[]).length;
 }
 
+
+/* ---------- CLASSES ---------- */
+function classSessions(c){return Object.entries(state.attendance).filter(([k])=>k.split('|')[1]===c.id).map(([k,ids])=>({date:k.split('|')[0],n:ids.length})).sort((a,b)=>b.date.localeCompare(a.date))}
+function classAvg(c){const s=classSessions(c).slice(0,8);return s.length?Math.round(s.reduce((a,x)=>a+x.n,0)/s.length):null}
+function nextDateFor(c,from=new Date()){for(let i=0;i<7;i++){const d=addDays(from,i);if(dow(d)===Number(c.day))return iso(d)}return iso(from)}
+function lastDateFor(c){for(let i=0;i<7;i++){const d=addDays(new Date(),-i);if(dow(d)===Number(c.day))return iso(d)}return iso()}
+function viewClasses(){
+  const V=ui.cls.venue,cls=state.classes.filter(c=>V==='all'||c.venueId===V).sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time));
+  const todayD=dow(new Date()),totalStu=new Set(cls.flatMap(c=>classStudents(c).map(s=>s.id))).size;
+  const days=DAYS.map((d,i)=>[d,i,cls.filter(c=>Number(c.day)===i)]).filter(([, ,l])=>l.length);
+  const card=c=>{const st=classStudents(c).length,avg=classAvg(c),next=nextDateFor(c),plan=state.plans.find(p=>p.classId===c.id&&p.date===next);
+    return `<button type="button" class="row class-card" data-act="open-class" data-id="${c.id}" style="--lc:${c.level==='custom'?'#c9b8ff':c.level&&c.level!=='all'?LEVELS.find(l=>l.k===c.level).c:'#a3958a'}">
+      <div class="cc-time"><b>${esc(c.time)}</b><span>to ${esc(classEnd(c))}</span></div>
+      <div class="rmain"><div class="rname">${esc(c.name)}</div><div class="rmeta">${classLevelTag(c)}<span>${esc(venueName(c.venueId))}</span></div>
+        <div class="rmeta" style="margin-top:5px">${plan?`<span class="badge ready" style="background:rgba(94,242,164,.15);color:var(--ok)">Planned</span>`:'<span class="badge inactive">No plan yet</span>'}</div></div>
+      <div class="cc-stats"><div><b>${st}</b><span>students</span></div><div><b>${avg??'—'}</b><span>avg</span></div></div></button>`};
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">${state.classes.length} a week · ${totalStu} students</div><h2 style="margin-top:4px">Classes</h2></div><button type="button" class="btn" data-act="new-class">+ Add</button></div>
+    <div class="chips" style="margin-top:12px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([k,l])=>`<button type="button" class="chip ${V===k?'on':''}" data-act="cls-venue" data-v="${k}">${esc(l)}</button>`).join('')}</div>
+    ${days.length?days.map(([d,i,l])=>`<div class="sect">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]}${i===todayD?' · today':''}<span>${l.length}</span></div><div class="list">${l.map(card).join('')}</div>`).join('')
+      :`<div class="empty">No classes yet. Tap <b>+ Add</b> to build your weekly timetable.</div>`}
+  </div>`;
+}
+function classSheet(c){
+  const isNew=!c;c=c||{name:'',level:'beginner',venueId:ui.cls.venue!=='all'?ui.cls.venue:state.venues[0]?.id,day:dow(new Date()),time:'17:00',end:'18:00',duration:60};
+  const st=isNew?[]:classStudents(c).sort((a,b)=>(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name)),sess=isNew?[]:classSessions(c),avg=isNew?null:classAvg(c);
+  const next=isNew?null:nextDateFor(c),last=isNew?null:lastDateFor(c),plans=isNew?[]:state.plans.filter(p=>p.classId===c.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  const T=isNew?null:classTargets(c,next);
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'New class':`${DAYS[c.day]} ${classTimes(c)} · ${esc(venueName(c.venueId))}`}</div><h2 style="font-size:26px">${isNew?'Add class':esc(c.name)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  ${isNew?'':`<div class="pstats"><div><b>${st.length}</b><span>Students</span></div><div><b>${avg??'—'}</b><span>Avg attendance</span></div><div><b>${sess[0]?sess[0].n:'—'}</b><span>Last session</span></div></div>
+  <div class="btns" style="margin-top:0"><button type="button" class="btn" data-act="open-register" data-session="${c.id}" data-date="${last}">Register · ${fmt(last,{weekday:'short',day:'numeric',month:'short'})}</button><button type="button" class="btn secondary" data-act="gen-plan" data-session="${c.id}" data-date="${next}">Plan · ${fmt(next,{weekday:'short',day:'numeric',month:'short'})}</button></div>
+  ${T&&T.lines.length?`<div class="pblock auto" style="margin-top:14px"><div class="pb-head"><b>Class targets</b><span>${T.students.length} students</span></div><div style="font-size:13.5px;line-height:1.5;margin-top:6px;white-space:pre-line">${esc(T.lines.join('\n'))}</div></div>`:''}`}
+  <form id="classForm" class="stack" style="margin-top:16px" data-id="${isNew?'':c.id}">
+    <label>Location<select name="venueId" id="cfVenue">${state.venues.map(v=>`<option value="${v.id}" ${c.venueId===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}<option value="__new">+ New location…</option></select></label>
+    <label id="cfNewVenueWrap" style="display:none">New location name<input name="newVenue" placeholder="e.g. Ilford Leisure Centre" autocomplete="off"></label>
+    <label>Level<select name="level" id="cfLevel">${LEVELS.map(l=>`<option value="${l.k}" ${c.level===l.k?'selected':''}>${l.n} (${levelRange(l)})</option>`).join('')}<option value="all" ${c.level==='all'?'selected':''}>All levels</option><option value="custom" ${c.level==='custom'?'selected':''}>Custom…</option></select></label>
+    <div id="cfCustom" class="stack" style="display:${c.level==='custom'?'grid':'none'}">
+      <label>Custom level name<input name="customLevel" value="${esc(c.customLevel||'')}" placeholder="e.g. Little Dragons, Squad, Kata team" autocomplete="off"></label>
+      <div class="grid2"><label>From belt<select name="beltMin">${BELTS.map((b,i)=>`<option value="${i}" ${(c.beltMin??0)===i?'selected':''}>${esc(b.n)}</option>`).join('')}</select></label>
+        <label>To belt<select name="beltMax">${BELTS.map((b,i)=>`<option value="${i}" ${(c.beltMax??BELTS.length-1)===i?'selected':''}>${esc(b.n)}</option>`).join('')}</select></label></div>
+    </div>
+    <label>Day<select name="day">${DAYS.map((d,i)=>`<option value="${i}" ${Number(c.day)===i?'selected':''}>${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]}</option>`).join('')}</select></label>
+    <div class="grid2"><label>Start time<input type="time" name="time" value="${esc(c.time)}" required></label><label>Finish time<input type="time" name="end" value="${esc(classEnd(c))}" required></label></div>
+    <label>Class name <span class="muted">(optional)</span><input name="name" value="${esc(c.name)}" placeholder="Uses the level name" autocomplete="off"></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Add class':'Save changes'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="delete-class" data-id="${c.id}">Delete class</button>`}</div>
+  </form>
+  ${sess.length?`<div class="eyebrow" style="margin-top:22px">Recent registers</div>${sess.slice(0,8).map(x=>`<button type="button" class="hist reg-hist" data-act="open-register" data-session="${c.id}" data-date="${x.date}"><span style="color:#fff">${fmt(x.date,{weekday:'short',day:'numeric',month:'short'})}</span><span><b style="color:var(--ok)">${x.n}</b> present ›</span></button>`).join('')}`:''}
+  ${plans.length?`<div class="eyebrow" style="margin-top:22px">Plans</div>${plans.map(p=>`<button type="button" class="hist reg-hist" data-act="open-plan" data-id="${p.id}"><span style="color:#fff">${esc(p.title||'Class plan')}</span><span>${fmt(p.date)} ›</span></button>`).join('')}`:''}
+  ${st.length?`<details class="elig"><summary>Students in this class · ${st.length}</summary><div class="list">${st.map(s=>studentRow(s)).join('')}</div></details>`:''}`;
+}
+function openClass(id){openSheet(classSheet(id?classById(id):null));
+  const f=$('#classForm');
+  $('#cfVenue').addEventListener('change',e=>{$('#cfNewVenueWrap').style.display=e.target.value==='__new'?'block':'none';if(e.target.value==='__new')f.newVenue.focus()});
+  $('#cfLevel').addEventListener('change',e=>{$('#cfCustom').style.display=e.target.value==='custom'?'grid':'none'});
+  f.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(f),level=fd.get('level');
+    let venueId=fd.get('venueId');
+    if(venueId==='__new'){const n=String(fd.get('newVenue')||'').trim();if(!n){toast('Name the new location');return}venueId=uid('v');state.venues.push({id:venueId,name:n})}
+    const time=fd.get('time')||'17:00',end=fd.get('end')||fromMin(toMin(time)+60);
+    if(toMin(end)<=toMin(time)){toast('Finish time must be after the start time');return}
+    const customLevel=String(fd.get('customLevel')||'').trim();
+    if(level==='custom'&&!customLevel){toast('Name your custom level');return}
+    let bMin=Number(fd.get('beltMin'))||0,bMax=Number(fd.get('beltMax'));if(!Number.isFinite(bMax))bMax=BELTS.length-1;if(bMax<bMin)[bMin,bMax]=[bMax,bMin];
+    const autoName=level==='custom'?customLevel:levelName(level)+(level==='elite'?' squad':'');
+    const old=f.dataset.id?classById(f.dataset.id):null,oldAuto=old?(old.level==='custom'?old.customLevel:levelName(old.level)+(old.level==='elite'?' squad':'')):null;
+    let typed=String(fd.get('name')||'').trim();if(old&&typed===oldAuto)typed='';
+    const data={level,customLevel:level==='custom'?customLevel:'',beltMin:level==='custom'?bMin:undefined,beltMax:level==='custom'?bMax:undefined,
+      name:typed||autoName,venueId,day:Number(fd.get('day')),time,end,duration:toMin(end)-toMin(time)};
+    if(f.dataset.id)Object.assign(classById(f.dataset.id),data);else state.classes.push({id:uid('c'),...data});
+    save();closeSheet();render();toast(f.dataset.id?'Class saved':'Class added')});
+}
+
 /* ---------- GRADING ---------- */
+function nextGrading(){const from=iso(addDays(new Date(),-14));return state.events.filter(e=>e.type==='grading'&&(e.endDate||e.date)>=from).sort((a,b)=>a.date.localeCompare(b.date))[0]||null}
+function entryKey(){return nextGrading()?.id||'next'}
+function entered(){const k=entryKey();return state.students.filter(s=>s.enteredFor===k&&(s.belt|0)<BELTS.length-1)}
+function isEntered(s){return s.enteredFor&&s.enteredFor===entryKey()}
+function gradingPanel(){
+  const g=nextGrading(),ent=entered().sort((a,b)=>(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name)),today=iso();
+  const readyNotIn=state.students.filter(s=>s.active&&isReady(s)&&!isEntered(s)&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue)));
+  const when=g?(g.date>today?`in ${daysBetween(today,g.date)} days`:g.date===today?'today':`${daysBetween(g.date,today)} days ago`):'';
+  return `<div class="card grading-next">
+    <div class="head"><div><div class="eyebrow">Next grading</div><h3 style="margin-top:4px">${g?esc(g.title):'No grading in the calendar'}</h3>
+      <div class="sub" style="font-size:13px;margin-top:3px">${g?`${fmt(g.date,{weekday:'short',day:'numeric',month:'long'})} · ${when}${g.location?' · '+esc(g.location):''}`:'Add one so entries are linked to its date.'}</div></div>
+      ${g?`<button type="button" class="btn ghost sm" data-act="open-event" data-id="${g.id}">Details</button>`:`<button type="button" class="btn secondary sm" data-act="new-grading-event">+ Add grading</button>`}</div>
+    <div class="entry-count"><b>${ent.length}</b><span>entered</span>${readyNotIn.length?`<button type="button" class="btn secondary sm" data-act="enter-ready">Enter all ready (${readyNotIn.length})</button>`:''}</div>
+    ${ent.length?`<div class="list">${ent.map(s=>`<div class="row">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)} → ${beltHtml((s.belt|0)+1)}${isReady(s)?'':'<span class="badge near">Not all ticked</span>'}</div></div><button type="button" class="close" style="width:32px;height:32px;font-size:12px" data-act="enter" data-id="${s.id}" aria-label="Remove from grading">✕</button></div>`).join('')}</div>
+      <div class="btns"><button type="button" class="btn" data-act="confirm-results">Confirm results ›</button></div>`
+      :'<div class="sub" style="font-size:13px;margin-top:10px">Tap <b>Enter</b> on a student below, or enter everyone who is ready.</div>'}
+  </div>`;
+}
+function resultsSheet(){
+  const g=nextGrading(),ent=entered().sort((a,b)=>(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name));
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Confirm results</div><h2 style="font-size:26px">${g?esc(g.title):'Grading'}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+    <label>Grading date<input type="date" id="gradeDate" value="${g?g.date:iso()}"></label>
+    <div class="sub" style="font-size:12.5px;margin-top:10px">Everyone below is ticked as <b style="color:var(--ok)">passed</b>. Untick anyone who didn't pass; they stay on their belt and keep their progress.</div>
+    <div class="list" id="resultsList">${ent.map(s=>`<label class="row res-row"><input type="checkbox" class="res-pass" value="${s.id}" checked>${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)} → ${beltHtml((s.belt|0)+1)}</div></div><span class="res-label"></span></label>`).join('')}</div>
+    <div class="res-sum" id="resSum"></div>
+    <div class="btns"><button type="button" class="btn" data-act="results-do">Confirm & upgrade belts</button></div>`;
+}
+function updateResSum(){const all=[...document.querySelectorAll('.res-pass')],p=all.filter(c=>c.checked).length;$('#resSum').innerHTML=`<b style="color:var(--ok)">${p}</b> passing · <b style="color:var(--bad)">${all.length-p}</b> not passing`}
 function viewGrading(){
-  const list=state.students.filter(s=>s.active&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue))&&(s.belt|0)<BELTS.length-1);
-  const groups=[['Ready to grade',list.filter(isReady)],['Nearly there',list.filter(s=>!isReady(s)&&checksDone(s)>=3)],['Working on it',list.filter(s=>checksDone(s)<3)]];
+  const all=state.students.filter(s=>s.active&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue))).sort((a,b)=>(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name));
+  const list=all.filter(s=>(s.belt|0)<BELTS.length-1),blacks=all.filter(s=>(s.belt|0)>=BELTS.length-1);
+  const groups=[['Ready to grade',list.filter(isReady)],['Nearly there',list.filter(s=>!isReady(s)&&checksDone(s)>=reqTotal(s)-1)],['Working on it',list.filter(s=>checksDone(s)<reqTotal(s)-1)],['Black belt goals',blacks]];
   const recent=state.gradings.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
   const row=s=>{const sel=ui.grade.sel.has(s.id);
-    return `<div class="g-row ${sel?'sel':''}">${ui.grade.select?`<button type="button" class="selbox" data-act="grade-sel" data-id="${s.id}" aria-label="Select"></button>`:avatar(s)}
-      <div style="min-width:0"><div class="g-top"><b data-act="open-student" data-id="${s.id}">${esc(s.name)}</b><span class="muted" style="font-size:12px;white-space:nowrap">${classesSince(s)} class${classesSince(s)===1?'':'es'} since grading</span></div>
-        <div class="g-belts">${beltHtml(s.belt)}<span>→</span>${beltHtml((s.belt|0)+1)}</div>
-        <div class="checks">${CHECKS.map(([k,l,a])=>`<button type="button" class="ck ${s.checks[k]?'on':''}" data-act="check" data-id="${s.id}" data-k="${k}" title="${l}">${a}</button>`).join('')}</div></div></div>`};
-  return `<div class="card">
-    <div class="head"><div><div class="eyebrow">B · C · P · K · F</div><h2 style="margin-top:4px">Grading</h2></div>
-      <button type="button" class="btn sm ${ui.grade.select?'ghost':''}" style="white-space:nowrap" data-act="grade-mode">${ui.grade.select?'Cancel':'Record grading'}</button></div>
-    <div class="sub" style="font-size:12.5px;margin-top:8px">Basics · Combinations · Pair technique · Kata · Fighting. Tap a letter to tick it. All five ticked = ready.</div>
+    const canEnter=(s.belt|0)<BELTS.length-1,inn=isEntered(s);
+    return `<div class="g-row ${inn?'sel':''}">${avatar(s)}
+      <div style="min-width:0"><div class="g-top"><b data-act="open-student" data-id="${s.id}">${esc(s.name)}</b>${canEnter?`<button type="button" class="enter-btn ${inn?'on':''}" data-act="enter" data-id="${s.id}">${inn?'Entered ✓':'Enter'}</button>`:''}</div>
+        <div class="muted" style="font-size:11.5px;margin-top:2px">${classesSince(s)} class${classesSince(s)===1?'':'es'} since grading</div>
+        <div class="g-belts">${beltHtml(s.belt)}${(s.belt|0)<BELTS.length-1?`<span>→</span>${beltHtml((s.belt|0)+1)}`:`<span>· ${checksDone(s)}/${reqTotal(s)} goals</span>`}</div>
+        <div class="checks">${reqChips(s)}</div></div></div>`};
+  return `${gradingPanel()}<div class="card">
+    <div class="head"><div><div class="eyebrow">Belt requirements</div><h2 style="margin-top:4px">Grading</h2></div>
+</div>
+    <details class="req-key"><summary>What each belt needs</summary>
+      <div><b>White</b> · Stances (St), Blocks (Bl), Punches (Pu), Kicks (Ki), each scored 1–5. Tap to score; ready at ${passMark()}+.</div>
+      <div><b>Red</b> · Basic punches (BP), Basic kicks (BK), Combinations (C), Block punches (BlP)</div>
+      <div><b>Yellow → Brown</b> · Basics (B), Combinations (C), Pair techniques (PT), Kata (K)</div>
+      <div><b>Black</b> · Individual goals, set on each student's profile</div></details>
     <div class="chips" style="margin-top:12px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([k,l])=>`<button type="button" class="chip ${ui.grade.venue===k?'on':''}" data-act="grade-venue" data-v="${k}">${esc(l)}</button>`).join('')}</div>
-    ${list.length?groups.map(([t,g])=>g.length?`<div class="sect">${t}<span>${g.length}</span></div><div class="list">${g.map(row).join('')}</div>`:'').join(''):'<div class="empty">No students to show.</div>'}
+    ${all.length?groups.map(([t,g])=>g.length?`<div class="sect">${t}<span>${g.length}</span></div><div class="list">${g.map(row).join('')}</div>`:'').join(''):'<div class="empty">No students to show.</div>'}
   </div>
   ${recent.length?`<div class="card"><div class="eyebrow">History</div><h3 style="margin:4px 0 6px">Recent gradings</h3>${recent.map(g=>{const s=studentById(g.studentId);return `<div class="hist"><span style="color:#fff">${esc(s?.name||'Removed student')}</span><span>${beltHtml(g.to)} · ${fmt(g.date)}</span></div>`}).join('')}</div>`:''}`;
 }
@@ -703,7 +915,7 @@ function gradingSheet(){
 }
 function promote(ids,date){
   ids.forEach(id=>{const s=studentById(id);if(!s||(s.belt|0)>=BELTS.length-1)return;
-    state.gradings.push({id:uid('g'),date,studentId:id,from:s.belt|0,to:(s.belt|0)+1});s.belt=(s.belt|0)+1;s.checks={};s.lastGrading=date});
+    state.gradings.push({id:uid('g'),date,studentId:id,from:s.belt|0,to:(s.belt|0)+1});s.belt=(s.belt|0)+1;s.checks={};s.lastGrading=date;s.enteredFor=''});
   save();
 }
 
@@ -723,87 +935,182 @@ function viewCalendar(){
       <span class="cdn">${d}</span><span class="cdots">${ev.slice(0,3).map(e=>`<i style="background:${EVENT_TYPES[e.type]?.c}"></i>`).join('')}${nc&&!ev.length?'<i class="cl"></i>':''}</span></button>`)}
   const sel=ui.cal.sel,sd=parseISO(sel),selEv=eventsOn(sel),selCls=todaysClasses(sd),selPlans=state.plans.filter(p=>p.date===sel);
   const upcoming=state.events.filter(e=>(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,12);
-  return `<div class="card">
+  return `<div class="cal-layout"><div class="card cal-card">
     <div class="head"><div><div class="eyebrow">Calendar</div><h2 style="margin-top:4px">${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2></div><button type="button" class="btn sm" data-act="new-event" data-d="${sel}">+ Event</button></div>
     <div class="cal-nav"><button type="button" class="btn ghost sm" id="calPrev">‹ Prev</button><button type="button" class="btn ghost sm" data-act="cal-today">Today</button><button type="button" class="btn ghost sm" id="calNext">Next ›</button></div>
     <div class="cgrid">${['M','T','W','T','F','S','S'].map(d=>`<div class="cdow">${d}</div>`).join('')}${cells.join('')}</div>
     <div class="cal-legend">${Object.values(EVENT_TYPES).map(t=>`<span><i style="background:${t.c}"></i>${t.n}</span>`).join('')}<span><i class="cl"></i>Classes</span></div>
   </div>
-  <div class="card">
+  <div class="card day-card">
     <div class="eyebrow">${sel===today?'Today':sd.toLocaleDateString('en-GB',{weekday:'long'})}</div><h3 style="margin:4px 0 8px">${sd.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</h3>
     ${selEv.map(eventRow).join('')}
-    ${selCls.length?`<div class="sect">Classes<span>${selCls.length}</span></div>${selCls.map(c=>{const n=(state.attendance[regKey(sel,c.id)]||[]).length;return `<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px">${esc(c.time)}</div><div class="cmain"><b>${esc(c.name)}</b><span>${classLevelTag(c)} ${esc(venueName(c.venueId))}</span></div>${n?`<span class="count">${n}</span>`:''}${sel<=today?`<button type="button" class="btn ghost sm" data-act="open-register" data-session="${c.id}" data-date="${sel}">${n?'Edit':'Register'}</button>`:''}</div>`}).join('')}`:''}
+    ${selCls.length?`<div class="sect">Classes<span>${selCls.length}</span></div>${selCls.map(c=>{const n=(state.attendance[regKey(sel,c.id)]||[]).length;return `<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px">${esc(c.time)}</div><div class="cmain"><b>${esc(c.name)}</b><span>${esc(c.time)}–${esc(classEnd(c))} · ${classLevelTag(c)} ${esc(venueName(c.venueId))}</span></div>${n?`<span class="count">${n}</span>`:''}${sel<=today?`<button type="button" class="btn ghost sm" data-act="open-register" data-session="${c.id}" data-date="${sel}">${n?'Edit':'Register'}</button>`:''}</div>`}).join('')}`:''}
     ${selPlans.length?`<div class="sect">Plans<span>${selPlans.length}</span></div>${selPlans.map(p=>`<button type="button" class="row" data-act="open-plan" data-id="${p.id}" style="margin-top:8px"><div class="rmain"><div class="rname">${esc(p.title||'Class plan')}</div><div class="rmeta">${p.classId?esc(sessionLabel(p.classId)):'Any class'}</div></div></button>`).join('')}`:''}
     ${!selEv.length&&!selCls.length&&!selPlans.length?'<div class="sub" style="font-size:13px">Nothing on this day.</div>':''}
     <div class="btns"><button type="button" class="btn secondary sm" data-act="new-event" data-d="${sel}">+ Event on this day</button></div>
-  </div>
+  </div></div>
   <div class="card"><div class="eyebrow">Coming up</div><h3 style="margin:4px 0 4px">Events</h3>
     ${upcoming.length?upcoming.map(eventRow).join(''):'<div class="empty" style="padding:14px">No upcoming events. Add gradings, camps and competitions with <b>+ Event</b>.</div>'}</div>`;
 }
 function eventRow(e){const t=EVENT_TYPES[e.type]||EVENT_TYPES.other,elig=eligibleFor(e).length;
   return `<button type="button" class="row ev-row" data-act="open-event" data-id="${e.id}" style="--ec:${t.c}">
     <div class="ev-date"><b>${parseISO(e.date).getDate()}</b><span>${parseISO(e.date).toLocaleDateString('en-GB',{month:'short'})}</span></div>
-    <div class="rmain"><div class="rname">${esc(e.title)}</div><div class="rmeta"><span class="etype">${t.n}</span><span>${esc(levelsText(e))}</span>${e.endDate&&e.endDate!==e.date?`<span>to ${fmt(e.endDate)}</span>`:''}${e.location?`<span>${esc(e.location)}</span>`:''}</div></div>
+    <div class="rmain"><div class="rname">${esc(e.title)}</div><div class="rmeta"><span class="etype">${e.tier&&TIERS[e.tier]?TIERS[e.tier].n+' ':''}${t.n}</span><span>${esc(levelsText(e))}</span>${e.endDate&&e.endDate!==e.date?`<span>to ${fmt(e.endDate)}</span>`:''}${e.location?`<span>${esc(e.location)}</span>`:''}</div></div>
     <div class="rside"><b style="font-family:var(--cond);font-size:22px;color:#fff">${elig}</b><div>eligible</div></div></button>`}
 function eventSheet(e,dateDefault){
   const isNew=!e;e=e||{title:'',type:'competition',date:dateDefault||iso(),endDate:'',location:'',levels:[],notes:''};
   const elig=isNew?[]:eligibleFor(e).sort((a,b)=>(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name));
   const ready=!isNew&&e.type==='grading'?elig.filter(isReady):[];
+  const entN=!isNew&&e.type==='grading'?state.students.filter(s=>s.enteredFor===e.id).length:0;
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'New event':EVENT_TYPES[e.type]?.n||'Event'}</div><h2 style="font-size:26px">${isNew?'Add event':esc(e.title)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
   ${isNew?'':`<div class="pstats"><div><b>${elig.length}</b><span>Eligible</span></div><div><b>${fmt(e.date)}</b><span>${e.endDate&&e.endDate!==e.date?'to '+fmt(e.endDate):'Date'}</span></div><div><b>${Math.max(0,daysAgo(e.date)*-1)}</b><span>Days to go</span></div></div>`}
   <form id="eventForm" class="stack" data-id="${isNew?'':e.id}">
     <label>Title<input name="title" required value="${esc(e.title)}" placeholder="e.g. Regional Open, Christmas camp, Club grading" autocomplete="off"></label>
     <div><div class="sub" style="font-size:12px;font-weight:700">Type</div><div class="chips" style="margin-top:7px">${Object.entries(EVENT_TYPES).map(([k,t])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="type" value="${k}" ${e.type===k?'checked':''}><span>${t.n}</span></label>`).join('')}</div></div>
     <div class="grid2"><label>Date<input type="date" name="date" value="${e.date}" required></label><label>End date <span class="muted">(optional)</span><input type="date" name="endDate" value="${e.endDate||''}"></label></div>
+    <label>Competition tier <span class="muted">(sets who it suits)</span><select name="tier" id="evTier"><option value="">No tier / custom</option>${Object.entries(TIERS).map(([k,t])=>`<option value="${k}" ${e.tier===k?'selected':''}>${t.n} · ${t.levels.map(levelName).join(' + ')}</option>`).join('')}</select></label>
     <label>Location <span class="muted">(optional)</span><input name="location" value="${esc(e.location||'')}" autocomplete="off"></label>
     <div><div class="sub" style="font-size:12px;font-weight:700">Suitable for <span class="muted">(leave all unticked for all levels)</span></div><div class="ck-big">${LEVELS.map(l=>`<label class="tog"><input type="checkbox" name="levels" value="${l.k}" ${(e.levels||[]).includes(l.k)?'checked':''}><span>${l.n} <span class="muted" style="font-weight:600">· ${levelRange(l)}</span></span></label>`).join('')}</div></div>
     <label>Notes<textarea name="notes" placeholder="Entry deadline, cost, kit list…">${esc(e.notes||'')}</textarea></label>
     <div class="btns"><button type="submit" class="btn">${isNew?'Add event':'Save changes'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="delete-event" data-id="${e.id}">Delete</button>`}</div>
   </form>
+  ${entN?`<div class="row" style="margin-top:18px"><div class="rmain"><div class="rname">${entN} entered for this grading</div><div class="rmeta">Manage entries and confirm results on the Grading page</div></div><button type="button" class="btn secondary sm" data-act="goto-grading">Open</button></div>`:''}
   ${ready.length?`<div class="eyebrow" style="margin-top:22px">Ready to grade · ${ready.length}</div><div class="list">${ready.map(s=>studentRow(s)).join('')}</div>`:''}
   ${elig.length?`<details class="elig"><summary>Eligible students · ${elig.length}</summary><div class="list">${elig.map(s=>studentRow(s)).join('')}</div></details>`:''}`;
 }
 function openEvent(id,date){openSheet(eventSheet(id?state.events.find(x=>x.id===id):null,date));
+  $('#evTier')?.addEventListener('change',ev=>{const t=TIERS[ev.target.value];if(!t)return;document.querySelectorAll('#eventForm input[name=levels]').forEach(c=>c.checked=t.levels.includes(c.value));const ty=document.querySelector('#eventForm input[name=type][value=competition]');if(ty)ty.checked=true});
   $('#eventForm').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,fd=new FormData(f),title=String(fd.get('title')||'').trim();if(!title){toast('Add a title');return}
     const date=fd.get('date')||iso();let endDate=fd.get('endDate')||'';if(endDate&&endDate<date)endDate='';
-    const data={title,type:fd.get('type')||'other',date,endDate,location:String(fd.get('location')||'').trim(),levels:fd.getAll('levels'),notes:String(fd.get('notes')||'').trim()};
+    const data={title,tier:fd.get('tier')||'',type:fd.get('type')||'other',date,endDate,location:String(fd.get('location')||'').trim(),levels:fd.getAll('levels'),notes:String(fd.get('notes')||'').trim()};
     if(f.dataset.id)Object.assign(state.events.find(x=>x.id===f.dataset.id),data);else state.events.push({id:uid('e'),...data});
     save();closeSheet();ui.cal.sel=date;ui.cal.month=iso(new Date(parseISO(date).getFullYear(),parseISO(date).getMonth(),1,12));render();toast('Event saved')});
+}
+
+/* ---------- PLAN GENERATOR (your structures + weekly rotations) ---------- */
+const PLAN_EPOCH='2026-01-05';
+const ROT={
+  begWarm:['On the spot','Running round','Partner','2 lines','SAQ'],
+  red:[['Stepping','Punches'],['Punches','Kicks'],['Kicks','Combinations'],['Combinations','Block punches'],['Everything','Everything'],['Everything again','Everything again'],['Wrestling','Sparring']],
+  games:['Sensei says','Block duck jump','Fastest punch','Jumping kicks','Sharks','Tap tap game','Hook splits','Snatch','Wrestling','Bulldog','Hand wrestling','Dodgeball','Pick up wrestling'],
+  warm:['Partner','Running round','2 lines','On the spot'],
+  stretch:['On own (normal)','Seated','Partner','Leg swings','Chair stretching'],
+  k:['Basic punches + basic kicks','Combinations','Pair techniques (block punches for yellow)','Kata','Fighting drills'],
+  k1:[[0,1],[1,2],[2,3],[3,4],[0,4]],
+  k2:['Basic punches + kicks','Combinations','Pair techniques (yellow belts: block punches)'],
+  finish:['Game','Sparring','Comp practice'],
+  adv:['Basic punches + kicks','Combinations','Pair techniques']
+};
+function weekNo(date){const n=Math.round((weekStart(parseISO(date))-parseISO(PLAN_EPOCH))/(7*864e5));return ((n%1000)+1000)%1000}
+function classStudents(c){return state.students.filter(s=>s.active&&s.venueIds.includes(c.venueId)&&studentFitsClass(s,c))}
+function classTargets(c,date){
+  const st=classStudents(c),out={students:st,lines:[],weakest:null,comp:null,grading:null};
+  const tally={};
+  st.forEach(s=>{const r=reqsFor(s.belt);if(r.type==='goals')return;r.items.forEach(([k,l])=>{const t=tally[l]=tally[l]||{l,need:0,n:0,sum:0,rating:r.type==='rating'};t.n++;if(!reqMet(s,k))t.need++;if(t.rating)t.sum+=Number(s.checks?.[k])||0})});
+  const ts=Object.values(tally).filter(t=>t.need).sort((a,b)=>b.need/b.n-a.need/a.n);
+  out.weakest=ts[0]?.l||null;
+  ts.slice(0,3).forEach(t=>out.lines.push(t.rating?`${t.l}: average ${(t.sum/t.n).toFixed(1)}/5 · ${t.need} of ${t.n} below ${passMark()}`:`${t.l}: ${t.need} of ${t.n} still to tick`));
+  const ready=st.filter(isReady).length;if(ready)out.lines.push(`${ready} ready to grade`);
+  const lvl=(c.level==='all'||c.level==='custom')?null:c.level,soon=state.events.filter(e=>e.date>=date&&daysBetween(date,e.date)<=28&&(!lvl||!e.levels?.length||e.levels.includes(lvl))).sort((a,b)=>a.date.localeCompare(b.date));
+  out.comp=soon.find(e=>e.type==='competition');out.grading=soon.find(e=>e.type==='grading');
+  if(out.comp)out.lines.push(`${out.comp.title} in ${daysBetween(date,out.comp.date)} days · build in comp practice`);
+  if(out.grading)out.lines.push(`${out.grading.title} in ${daysBetween(date,out.grading.date)} days · run the grading syllabus`);
+  return out;
+}
+function daysBetween(a,b){return Math.round((parseISO(b)-parseISO(a))/864e5)}
+function generatePlan(classId,date){
+  const c=classById(classId);if(!c)return null;
+  const w=weekNo(date),lvl=(c.level==='all'||c.level==='custom')?'intermediate':c.level,T=classTargets(c,date),B=[];
+  const focus=T.weakest?`\nClass focus: ${T.weakest} (weakest area)`:'';
+  let title;
+  if(lvl==='beginner'){
+    const red=ROT.red[w%7],g1=ROT.games[(2*w)%13],g2=ROT.games[(2*w+1)%13];
+    title=`Beginners · Red rotation ${w%7+1}`;
+    B.push({h:'Warm-up / stretch / leg swings',m:'',t:`Warm-up: ${ROT.begWarm[w%5]}\nThen stretch + leg swings`});
+    B.push({h:'Karate 1',m:'',t:`White belts: everything, lots of repetition\nRed belts: ${red[0]}${T.grading?'\nGrading soon: syllabus run-through':''}`});
+    B.push({h:'Break',m:'',t:'Water break'});
+    B.push({h:'Karate 2',m:'',t:`White belts: everything, repetition\nRed belts: ${red[1]}${focus}`});
+    B.push({h:'Game',m:'',t:`${g1}\nIf time: ${g2}`});
+  }else if(lvl==='intermediate'){
+    const s1=w%2===0,hw=Math.floor(w/2);
+    title=`Intermediate · Structure ${s1?1:2}`;
+    B.push({h:'Warm-up',m:'',t:ROT.warm[w%4]});
+    B.push({h:'Stretch',m:'',t:ROT.stretch[w%5]});
+    if(s1){const [a,b]=ROT.k1[hw%5];B.push({h:'Karate (K1)',m:'30 min',t:`10 min: ${ROT.k[a]}\n20 min: ${ROT.k[b]}${focus}`})}
+    else{const kataDone=T.students.filter(s=>reqsFor(s.belt).items.some(([k])=>k==='kata')&&reqMet(s,'kata')).length;
+      B.push({h:'Karate 2.1',m:'20 min',t:`${ROT.k2[hw%3]}${focus}`});
+      B.push({h:'Karate 2.2',m:'10 min',t:`Kata\nAnyone who already has their kata stripe does fighting stuff${kataDone?` (${kataDone} student${kataDone>1?'s':''})`:''}`});}
+    const fin=T.comp?'Comp practice':ROT.finish[w%3];
+    B.push({h:'Game / sparring / comp practice',m:'',t:fin==='Game'?`Game: ${ROT.games[w%13]}`:fin+(T.comp?` (${T.comp.title} coming up)`:'')});
+  }else{
+    title=`${levelName(lvl)} · ${ROT.adv[w%3]}`;
+    B.push({h:'Warm-up',m:'10 min · 0:10',t:ROT.warm[w%4]});
+    B.push({h:'Stretch',m:'5 min · 0:15',t:ROT.stretch[w%5]});
+    B.push({h:'Karate 1',m:'5 min · 0:20',t:`${ROT.adv[w%3]}${focus}`});
+    B.push({h:'Kata',m:'10–15 min · ~0:35',t:'Kata'});
+    B.push({h:'Break',m:'2–3 min · ~0:37',t:'Water break'});
+    B.push({h:'Fighting stuff',m:'20 min',t:T.comp?`Comp practice for ${T.comp.title}`:'Fighting drills / sparring'});
+  }
+  if(T.lines.length)B.unshift({h:'Class targets',m:`${T.students.length} students`,t:T.lines.join('\n'),auto:true});
+  return {date,classId,title,blocks:B,notes:'',generated:true,week:w};
+}
+function planBlocks(p){
+  if(p.blocks&&p.blocks.length)return p.blocks;
+  const old=[['warmup','Warm-up'],['basics','Basics'],['combinations','Combinations'],['pair','Pair technique'],['kata','Kata'],['fighting','Fighting'],['cooldown','Games / cool-down']];
+  return old.filter(([k])=>p.sections?.[k]).map(([k,h])=>({h,m:'',t:p.sections[k]}));
 }
 
 /* ---------- PLANS ---------- */
 function viewPlans(){
   const today=iso(),up=state.plans.filter(p=>p.date>=today).sort((a,b)=>a.date.localeCompare(b.date)),past=state.plans.filter(p=>p.date<today).sort((a,b)=>b.date.localeCompare(a.date));
   const list=ui.plans.show==='upcoming'?up:past;
-  const card=p=>{const filled=PLAN_SECTIONS.filter(([k])=>p.sections?.[k]);
+  const card=p=>{const filled=planBlocks(p).filter(b=>!b.auto).map(b=>[0,b.h]);
     return `<button type="button" class="row" data-act="open-plan" data-id="${p.id}" style="align-items:flex-start">
       <div style="text-align:center;min-width:48px"><div class="ctime" style="font-size:28px;min-width:0;line-height:1">${parseISO(p.date).getDate()}</div><div class="muted" style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">${parseISO(p.date).toLocaleDateString('en-GB',{month:'short'})}</div></div>
       <div class="rmain"><div class="rname">${esc(p.title||'Class plan')}</div><div class="rmeta"><span>${p.classId?esc(sessionLabel(p.classId)):'Any class'}</span></div>
         <div class="rmeta" style="margin-top:6px">${filled.map(([,l])=>`<span class="badge inactive">${l}</span>`).join('')||'<span>Empty plan</span>'}</div></div></button>`};
   return `<div class="card">
     <div class="head"><div><div class="eyebrow">Class planning</div><h2 style="margin-top:4px">Plans</h2></div><button type="button" class="btn" data-act="new-plan">+ New</button></div>
+    <div class="sub" style="font-size:12.5px;margin-top:8px;line-height:1.45">Plans follow your Beginners, Intermediate and Advanced structures and rotate each week. Each one also looks at that class's students and adds their weakest areas, plus any gradings or competitions coming up.</div>
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn secondary sm" data-act="plan-week">Plan the rest of this week</button></div>
     <div class="chips" style="margin-top:12px">${[['upcoming',`Upcoming (${up.length})`],['past',`Past (${past.length})`]].map(([k,l])=>`<button type="button" class="chip ${ui.plans.show===k?'on':''}" data-act="plans-show" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="list">${list.length?list.map(card).join(''):`<div class="empty">${ui.plans.show==='upcoming'?'No upcoming plans. Tap <b>New</b> to plan a class.':'No past plans yet.'}</div>`}</div></div>`;
 }
-function planSheet(p,dupe){
-  const isNew=!p||dupe;const base=p||{date:iso(),classId:'',title:'',sections:{},notes:''};
-  const date=dupe?iso():base.date;
-  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'New plan':'Class plan'}</div><h2 style="font-size:26px">${isNew?(dupe?'Copy of plan':'Plan a class'):esc(base.title||'Class plan')}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+function planSheet(p,dupe,genFor){
+  const isNew=!p||dupe;let base=p?{...p}:{date:iso(),classId:'',title:'',blocks:[],notes:''};
+  if(dupe)base.date=iso();
+  if(genFor){const g=generatePlan(genFor.classId,genFor.date);if(g)base={...base,...g}}
+  const blocks=planBlocks(base);
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'New plan':'Class plan'}${base.week!=null?` · rotation week ${base.week+1}`:''}</div><h2 style="font-size:26px">${isNew&&!genFor?(dupe?'Copy of plan':'Plan a class'):esc(base.title||'Class plan')}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
     <form id="planForm" class="stack" data-id="${isNew?'':base.id}">
-      <div class="grid2"><label>Date<input type="date" name="date" value="${date}" required></label>
-        <label>Class<select name="classId"><option value="">Any class</option>${state.classes.map(c=>`<option value="${c.id}" ${base.classId===c.id?'selected':''}>${esc(DAYS[c.day])} ${esc(c.time)} · ${esc(c.name)} · ${esc(venueName(c.venueId))}</option>`).join('')}</select></label></div>
-      <label>Theme / title<input name="title" value="${esc(base.title)}" placeholder="e.g. Kicking combinations, Heian Shodan" autocomplete="off"></label>
-      ${PLAN_SECTIONS.map(([k,l])=>`<label>${l}<textarea name="s_${k}" placeholder="${l}…" style="min-height:64px">${esc(base.sections?.[k]||'')}</textarea></label>`).join('')}
+      <div class="grid2"><label>Date<input type="date" name="date" value="${base.date}" required></label>
+        <label>Class<select name="classId"><option value="">Any class</option>${state.classes.slice().sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time)).map(c=>`<option value="${c.id}" ${base.classId===c.id?'selected':''}>${esc(DAYS[c.day])} ${esc(c.time)} · ${esc(c.name)} · ${esc(venueName(c.venueId))}</option>`).join('')}</select></label></div>
+      <button type="button" class="btn secondary" data-act="plan-gen">${blocks.length?'Regenerate from structure':'Generate from structure'}</button>
+      <label>Title<input name="title" value="${esc(base.title||'')}" placeholder="e.g. Kicking combinations" autocomplete="off"></label>
+      ${blocks.map((b,i)=>`<div class="pblock ${b.auto?'auto':''}"><div class="pb-head"><b>${esc(b.h)}</b>${b.m?`<span>${esc(b.m)}</span>`:''}</div>
+        <input type="hidden" name="bh_${i}" value="${esc(b.h)}"><input type="hidden" name="bm_${i}" value="${esc(b.m||'')}"><input type="hidden" name="ba_${i}" value="${b.auto?1:''}">
+        <textarea name="bt_${i}" style="min-height:${Math.max(56,20*String(b.t||'').split('\n').length+28)}px">${esc(b.t||'')}</textarea></div>`).join('')}
+      <input type="hidden" name="bcount" value="${blocks.length}">
+      ${blocks.length?'':'<div class="sub" style="font-size:13px">Pick a class, then tap <b>Generate from structure</b>. Or just use the notes below.</div>'}
       <label>Notes<textarea name="notes">${esc(base.notes||'')}</textarea></label>
       <div class="btns"><button type="submit" class="btn">${isNew?'Save plan':'Save changes'}</button>
         ${isNew?'':`<button type="button" class="btn ghost" data-act="dupe-plan" data-id="${base.id}">Duplicate</button><button type="button" class="btn danger" data-act="delete-plan" data-id="${base.id}">Delete</button>`}</div>
     </form>`;
 }
-function openPlan(id,dupe){openSheet(planSheet(id?state.plans.find(p=>p.id===id):null,dupe));
-  $('#planForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
-    const data={date:fd.get('date')||iso(),classId:fd.get('classId')||'',title:String(fd.get('title')||'').trim(),notes:String(fd.get('notes')||'').trim(),sections:Object.fromEntries(PLAN_SECTIONS.map(([k])=>[k,String(fd.get('s_'+k)||'').trim()]))};
-    if(f.dataset.id)Object.assign(state.plans.find(p=>p.id===f.dataset.id),data);else state.plans.push({id:uid('p'),...data});
+function readPlanForm(f){const fd=new FormData(f),n=Number(fd.get('bcount'))||0,blocks=[];
+  for(let i=0;i<n;i++)blocks.push({h:fd.get('bh_'+i),m:fd.get('bm_'+i)||'',t:String(fd.get('bt_'+i)||''),auto:!!fd.get('ba_'+i)});
+  return {date:fd.get('date')||iso(),classId:fd.get('classId')||'',title:String(fd.get('title')||'').trim(),notes:String(fd.get('notes')||'').trim(),blocks}}
+function openPlan(id,dupe,genFor){openSheet(planSheet(id?state.plans.find(p=>p.id===id):null,dupe,genFor));
+  const f=$('#planForm');if(id&&!dupe)f.dataset.id=id;if(dupe)f.dataset.id='';
+  f.addEventListener('submit',e=>{e.preventDefault();const data=readPlanForm(f);
+    if(f.dataset.id)Object.assign(state.plans.find(p=>p.id===f.dataset.id),data,{sections:undefined});else state.plans.push({id:uid('p'),...data});
     save();closeSheet();toast('Plan saved');render()});
+}
+function planWeek(){
+  const ws=weekStart(),today=iso();let made=0;
+  for(let i=0;i<7;i++){const d=addDays(ws,i),ds=iso(d);if(ds<today)continue;
+    todaysClasses(d).forEach(c=>{if(state.plans.some(p=>p.date===ds&&p.classId===c.id))return;const g=generatePlan(c.id,ds);if(g){state.plans.push({id:uid('p'),...g});made++}})}
+  save();render();toast(made?`${made} plan${made>1?'s':''} created`:'This week is already planned');
 }
 
 /* ---------- MERCH ---------- */
@@ -860,13 +1167,7 @@ function settingsSheet(){
   <div style="display:flex;gap:8px;margin-top:10px"><input id="newVenue" placeholder="New venue name" style="margin:0" autocomplete="off"><button type="button" class="btn secondary" data-act="add-venue">Add</button></div>
 
   <div class="eyebrow" style="margin-top:24px">Weekly timetable</div>
-  <div class="list">${cls.length?cls.map(c=>`<div class="row"><div class="ctime" style="font-size:20px;min-width:52px">${esc(c.time)}</div><div class="rmain"><div class="rname">${esc(c.name)}</div><div class="rmeta">${classLevelTag(c)} ${DAYS[c.day]} · ${esc(venueName(c.venueId))} · ${Number(c.duration)||60} min</div></div><button type="button" class="btn danger sm" data-act="delete-class" data-id="${c.id}">✕</button></div>`).join(''):'<div class="sub" style="font-size:13px">No classes yet.</div>'}</div>
-  <div class="card" style="margin-top:10px;padding:14px">
-    <div class="grid2"><label>Level<select id="ncLevel">${LEVELS.map(l=>`<option value="${l.k}">${l.n} (${levelRange(l)})</option>`).join('')}<option value="all">All levels</option></select></label><label>Name <span class="muted">(optional)</span><input id="ncName" placeholder="Uses the level name" autocomplete="off"></label></div>
-    <div class="grid2" style="margin-top:10px"><label>Venue<select id="ncVenue">${state.venues.map(v=>`<option value="${v.id}">${esc(v.name)}</option>`).join('')}</select></label><span></span></div>
-    <div class="grid3" style="margin-top:10px"><label>Day<select id="ncDay">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></label><label>Start<input type="time" id="ncTime" value="18:00"></label><label>Minutes<input type="number" id="ncDur" value="60" min="15" step="15"></label></div>
-    <div class="btns" style="margin-top:12px"><button type="button" class="btn secondary" data-act="add-class">Add class</button></div>
-  </div>
+  <div class="row" style="margin-top:8px"><div class="rmain"><div class="rname">${state.classes.length} class${state.classes.length===1?'':'es'} a week</div><div class="rmeta">Add and edit classes on the Classes page</div></div><button type="button" class="btn secondary sm" data-act="goto-classes">Open Classes</button></div>
 
   <div class="eyebrow" style="margin-top:24px">Security</div>
   <div class="list">
@@ -878,6 +1179,8 @@ function settingsSheet(){
 
   <div class="eyebrow" style="margin-top:24px">Check-in reminder</div>
   <label class="row" style="display:flex">Flag students not seen for<select id="readyDays" style="width:auto;margin:0 0 0 auto">${[7,14,21,28].map(d=>`<option value="${d}" ${state.settings.readyDays===d?'selected':''}>${d} days</option>`).join('')}</select></label>
+
+  <label class="row" style="display:flex;margin-top:8px">White belt pass mark (1–5)<select id="whitePass" style="width:auto;margin:0 0 0 auto">${[3,4,5].map(d=>`<option value="${d}" ${passMark()===d?'selected':''}>${d}+</option>`).join('')}</select></label>
 
   <div class="eyebrow" style="margin-top:24px">Data backup</div>
   <div class="row" style="${due?'border-color:rgba(255,178,61,.5);background:rgba(255,178,61,.08)':''}"><div class="rmain"><div class="rname">${due?'Backup due':'Last backup'}</div><div class="rmeta">${last?last.toLocaleDateString('en-GB'):'Never'} · monthly on the 8th</div></div></div>
@@ -894,6 +1197,7 @@ function settingsSheet(){
 }
 function openSettings(){openSheet(settingsSheet());
   $('#autoLock')?.addEventListener('change',e=>{state.settings.autoLockMin=Number(e.target.value);save();toast('Saved')});
+  $('#whitePass')?.addEventListener('change',e=>{state.settings.whitePass=Number(e.target.value);save();toast('Saved');render()});
   $('#readyDays')?.addEventListener('change',e=>{state.settings.readyDays=Number(e.target.value);save();toast('Saved');render()});
   $('#backupFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)restoreBackup(f);e.target.value=''});
 }
@@ -923,7 +1227,7 @@ function loadDemo(){
     ['beginner','v_sj',2,'16:00',45],['intermediate','v_sj',2,'16:50',60],
     ['intermediate','v_gh',3,'17:00',60],['advanced','v_gh',3,'18:10',75],
     ['elite','v_np',5,'10:00',90]
-  ].map(([level,venueId,day,time,duration],i)=>({id:'c_demo'+i,name:levelName(level)+(level==='elite'?' squad':''),level,venueId,day,time,duration,demo:true}));
+  ].map(([level,venueId,day,time,duration],i)=>({id:'c_demo'+i,name:levelName(level)+(level==='elite'?' squad':''),level,venueId,day,time,end:fromMin(toMin(time)+duration),duration,demo:true}));
   state.classes.push(...classes);
   const used=new Set(),students=[];
   for(let i=0;i<100;i++){
@@ -932,9 +1236,12 @@ function loadDemo(){
     if(rnd()<.18)venueIds.push(pick(vids.filter(v=>v!==home)));if(rnd()<.05)venueIds.push(...vids.filter(v=>!venueIds.includes(v)));
     const r=rnd(),belt=r<.22?0:r<.38?1:r<.52?2:r<.64?3:r<.74?4:r<.83?5:r<.89?6:r<.93?7:r<.96?8:9;
     const joined=iso(addDays(new Date(),-Math.floor(60+rnd()*900)));
-    const checks={};const lvl=rnd();CHECKS.forEach(([k],j)=>{if(lvl>.88||rnd()<lvl*.8)checks[k]=true});
+    const checks={},rq=reqsFor(belt),lvl=rnd();
+    if(rq.type==='rating')rq.items.forEach(([k])=>{checks[k]=Math.max(1,Math.min(5,Math.round(1+lvl*4+(rnd()-.5)*1.6)))});
+    else rq.items.forEach(([k])=>{if(lvl>.88||rnd()<lvl*.8)checks[k]=true});
+    const goals=belt===9?[['Learn Bassai Dai',rnd()<.5],['Assist teaching juniors',rnd()<.6],['Compete at nationals',rnd()<.3],['2nd Dan grading prep',false]].map(([t,done],gi)=>({id:'gl'+i+'_'+gi,t,done})):[];
     students.push({id:'s_demo'+i,name:n,belt,venueIds:[...new Set(venueIds)],guardian:belt<6&&rnd()<.7?'Parent of '+n.split(' ')[0]:'',phone:'',notes:rnd()<.12?pick(['Prefers left stance','Working on confidence in kumite','Squad trialist','Needs reminders about guard','Strong kata, nervous at gradings']):'',
-      joined,active:rnd()>.06,checks:belt===9?{}:checks,lastGrading:null,demo:true,attendRate:.45+rnd()*.5,away:rnd()<.1});
+      joined,active:rnd()>.06,checks:belt===9?{}:checks,goals,lastGrading:null,demo:true,attendRate:.45+rnd()*.5,away:rnd()<.1});
   }
   state.students.push(...students);
   // 10 weeks of registers
@@ -952,32 +1259,31 @@ function loadDemo(){
   students.filter(s=>s.belt>0&&rnd()<.35).forEach(s=>{state.gradings.push({id:uid('g'),date:gDate,studentId:s.id,from:s.belt-1,to:s.belt,demo:true});s.lastGrading=gDate});
   students.filter(s=>s.belt>1&&!s.lastGrading&&rnd()<.3).forEach(s=>{const dd=iso(addDays(today,-Math.floor(120+rnd()*120)));state.gradings.push({id:uid('g'),date:dd,studentId:s.id,from:s.belt-1,to:s.belt,demo:true});s.lastGrading=dd});
   students.forEach(s=>{delete s.attendRate;delete s.away});
-  // plans
-  const themes=[['Front kick drills','Skipping, leg swings','Mae geri x20 each leg','Mae geri / gyaku zuki','Partner pad work','Heian Shodan','Point sparring, head guards on','Dodgeball'],
-    ['Blocking basics','Animal walks','Age uke, soto uke, uchi uke','Block + counter','Kihon ippon kumite','Taikyoku Shodan','Light touch','Sharks & minnows'],
-    ['Kumite footwork','Ladder drills','Stance switching','Kizami / gyaku combo','Reaction drills','—','3 x 2 min rounds','Stretching'],
-    ['Grading prep','Jog + dynamic','Full syllabus run-through','Grading combinations','Pair technique syllabus','Grading kata x3','Grading kumite','Feedback circle']];
-  const pc=[classes[1],classes[4],classes[7],classes[5],classes[0],classes[6],classes[2]];
-  [-14,-7,-3,1,3,6,9].forEach((off,i)=>{const t=themes[i%themes.length],c=pc[i];let date=addDays(today,off);while(dow(date)!==c.day)date=addDays(date,1);
-    state.plans.push({id:uid('p'),date:iso(date),classId:c.id,title:t[0],sections:{warmup:t[1],basics:t[2],combinations:t[3],pair:t[4],kata:t[5],fighting:t[6],cooldown:t[7]},notes:'',demo:true})});
   // events
   const ev=(title,type,off,len,levels,location,notes)=>state.events.push({id:uid('e'),title,type,date:iso(addDays(today,off)),endDate:len?iso(addDays(today,off+len)):'',location,levels,notes:notes||'',demo:true});
   ev('Club grading','grading',-56,0,[],'Newbury Park','');
   ev('Club grading','grading',24,0,['beginner','intermediate','advanced'],'Newbury Park','Kyu grades. Check ready list two weeks before.');
   ev('Christmas camp','camp',24,1,[],'St Johns','Fun day + training, bring packed lunch');
-  ev('Novice Open','competition',38,0,['beginner','intermediate'],'Regional sports centre','Kata + points kumite. Entry deadline 2 weeks before.');
-  ev('Kata Cup','competition',52,0,['intermediate','advanced'],'Leisure centre','Kata only');
-  ev('National Championships','competition',73,1,['advanced','elite'],'National arena','Selection event');
+  const evT=(title,tier,off,len,location,notes)=>state.events.push({id:uid('e'),title,tier,type:'competition',date:iso(addDays(today,off)),endDate:len?iso(addDays(today,off+len)):'',location,levels:TIERS[tier].levels,notes:notes||'',demo:true});
+  evT('Interclub','interclub',38,0,'Partner club dojo','Kata + points kumite');
+  evT('Regional Championships','regional',52,0,'Regional sports centre','Entry deadline 2 weeks before');
+  evT('National Championships','national',73,1,'National arena','Selection event');
+  evT('European Championships','european',168,4,'Abroad','Squad selection only');
+  evT('World Championships','world',306,5,'Abroad','Squad selection only');
   ev('Elite squad camp','camp',88,2,['elite'],'Residential centre','3-day squad camp');
   ev('Black belt grading','grading',101,0,['elite'],'Gants Hill','Brown 3 stripes only');
+  {const g=state.events.filter(e=>e.type==='grading'&&e.date>=iso(today)).sort((a,b)=>a.date.localeCompare(b.date))[0];if(g)students.filter(s=>s.active&&isReady(s)).slice(0,8).forEach(s=>s.enteredFor=g.id)}
+  // plans: last week + this week, from your structures
+  for(let d=-7;d<=6;d++){const date=addDays(today,d);classes.filter(c=>c.day===dow(date)).forEach(c=>{const g=generatePlan(c.id,iso(date));if(g)state.plans.push({id:uid('p'),...g,demo:true})})}
   // merch
   const items=[['Club gi',['110','120','130','140','150','160','170']],['Coloured belt',['Red','Yellow','Orange','Green','Blue','Brown']],['Club T-shirt',['XS','S','M','L','XL']],['Sparring mitts',['S','M','L']],['Gum shield',['Junior','Adult']]]
     .map(([name,sizes],i)=>({id:'m_demo'+i,name,stock:Object.fromEntries(sizes.map(s=>[s,Math.floor(rnd()*7)])),demo:true}));
   state.merch.items.push(...items);
   for(let i=0;i<10;i++){const it=pick(items),s=pick(students);state.merch.orders.push({id:uid('o'),studentId:s.id,itemId:it.id,size:pick(Object.keys(it.stock)),qty:1,status:i<6?'ordered':'given',date:iso(addDays(today,-Math.floor(rnd()*20))),demo:true})}
+  state.settings.demoVersion=5;
   save();
 }
-function clearDemo(){
+function clearDemo(){state.settings.demoVersion=0;
   const sids=new Set(state.students.filter(s=>s.demo).map(s=>s.id)),cids=new Set(state.classes.filter(c=>c.demo).map(c=>c.id));
   state.students=state.students.filter(s=>!s.demo);state.classes=state.classes.filter(c=>!c.demo);
   for(const k of Object.keys(state.attendance)){const sid=k.split('|')[1];if(cids.has(sid)){delete state.attendance[k];continue}
@@ -989,7 +1295,7 @@ function clearDemo(){
 }
 function hasDemo(){return state.students.some(s=>s.demo)}
 // Upgrade older demo installs: add levels/events to an existing demo set
-function upgradeDemo(){if(hasDemo()&&!state.events.some(e=>e.demo)){const dis=state.settings.demoDismissed;clearDemo();state.settings.demoDismissed=dis;loadDemo()}}
+function upgradeDemo(){if(hasDemo()&&(state.settings.demoVersion||0)<5){const dis=state.settings.demoDismissed;clearDemo();state.settings.demoDismissed=dis;loadDemo()}}
 
 /* ---------- sheet ---------- */
 function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').classList.add('open');document.body.style.overflow='hidden'}
@@ -1000,6 +1306,7 @@ $('#settingsBtn').addEventListener('click',openSettings);
 /* ---------- actions (event delegation) ---------- */
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.act==='goal-check'){const s=studentById(t.dataset.id),g=(s.goals||[]).find(x=>x.id===t.dataset.g);if(g){g.done=t.checked;save();render()}}
   if(t.dataset.act==='profile-check'){const s=studentById(t.dataset.id);s.checks[t.dataset.k]=t.checked;save();openStudent(s.id);render()}
   if(t.id==='orderItem')fillSizes();
 });
@@ -1011,24 +1318,39 @@ document.addEventListener('click',async e=>{
   switch(a){
     case 'close-sheet':closeSheet();break;
     case 'open-settings':openSettings();break;
-    case 'open-register':ui.reg.session=el.dataset.session;ui.reg.date=el.dataset.date;ui.reg.q='';go('register');break;
+    case 'open-register':closeSheet();ui.reg.session=el.dataset.session;ui.reg.date=el.dataset.date;ui.reg.q='';go('register');break;
     case 'new-student':openStudent(null);break;
     case 'open-student':openStudent(id);break;
-    case 'stu-venue':ui.stu.venue=el.dataset.v;render();break;
+    case 'stu-venue':{const v=el.dataset.v;if(v==='all')ui.stu.venues.clear();else ui.stu.venues.has(v)?ui.stu.venues.delete(v):ui.stu.venues.add(v);render();break}
+    case 'stu-belt':{const v=Number(el.dataset.v);ui.stu.belts.has(v)?ui.stu.belts.delete(v):ui.stu.belts.add(v);render();break}
+    case 'stu-clear':ui.stu.venues.clear();ui.stu.levels.clear();ui.stu.belts.clear();ui.stu.q='';render();break;
     case 'stu-show':ui.stu.show=el.dataset.v;render();break;
-    case 'stu-level':ui.stu.level=el.dataset.v;if(ui.stu.belt!=='any'&&ui.stu.level!=='all'&&levelOf(Number(ui.stu.belt)).k!==ui.stu.level)ui.stu.belt='any';render();break;
+    case 'stu-level':{const v=el.dataset.v;if(v==='all'){ui.stu.levels.clear();ui.stu.belts.clear()}else ui.stu.levels.has(v)?ui.stu.levels.delete(v):ui.stu.levels.add(v);render();break}
     case 'delete-student':{const s=studentById(id);if(!confirm(`Delete ${s.name}? Their attendance, grading history and orders are removed too. This can't be undone.`))return;
       state.students=state.students.filter(x=>x.id!==id);for(const k of Object.keys(state.attendance)){state.attendance[k]=state.attendance[k].filter(x=>x!==id);if(!state.attendance[k].length)delete state.attendance[k]}
       state.gradings=state.gradings.filter(g=>g.studentId!==id);state.merch.orders=state.merch.orders.filter(o=>o.studentId!==id);save();closeSheet();toast('Student deleted');render();break}
     case 'toggle-present':togglePresent(id,el);break;
     case 'reg-others':ui.reg.others=!ui.reg.others;$('#regList').innerHTML=registerListHtml();break;
     case 'reg-add':openSheet(studentForm(null));{const f=$('#stuForm');f.dataset.markSession=ui.reg.session;f.dataset.markDate=ui.reg.date;const vid=sessionVenue(ui.reg.session);f.querySelectorAll('input[name=venue]').forEach(i=>i.checked=i.value===vid)}bindStudentForm();break;
-    case 'check':{const s=studentById(id);s.checks[el.dataset.k]=!s.checks[el.dataset.k];save();const wasReady=checksDone(s)===CHECKS.length;render();if(wasReady)toast(`${s.name} is ready to grade`);break}
+    case 'rate':{const s=studentById(id),k=el.dataset.k,v=((Number(s.checks[k])||0)+1)%6;s.checks[k]=v;save();render();if(isReady(s))toast(`${s.name} is ready to grade`);break}
+    case 'rate-set':{const s=studentById(id),k=el.dataset.k,v=Number(el.dataset.v);s.checks[k]=(Number(s.checks[k])===v?v-1:v);save();openStudent(id);render();break}
+    case 'goal-add':{const s=studentById(id),t=($('#goalText').value||'').trim();if(!t)return;(s.goals=s.goals||[]).push({id:uid('gl'),t,done:false});save();openStudent(id);render();break}
+    case 'goal-del':{const s=studentById(id);s.goals=(s.goals||[]).filter(g=>g.id!==el.dataset.g);save();openStudent(id);render();break}
+    case 'goal-toggle':{const s=studentById(id),g=(s.goals||[]).find(x=>x.id===el.dataset.g);if(g){g.done=!g.done;save();render()}break}
+    case 'check':{const s=studentById(id);s.checks[el.dataset.k]=!s.checks[el.dataset.k];save();const wasReady=isReady(s);render();if(wasReady)toast(`${s.name} is ready to grade`);break}
     case 'grade-venue':ui.grade.venue=el.dataset.v;render();break;
     case 'grade-mode':ui.grade.select=!ui.grade.select;ui.grade.sel.clear();render();break;
     case 'grade-sel':ui.grade.sel.has(id)?ui.grade.sel.delete(id):ui.grade.sel.add(id);render();break;
     case 'grade-sel-ready':state.students.filter(s=>s.active&&isReady(s)&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue))).forEach(s=>ui.grade.sel.add(s.id));render();break;
     case 'grade-confirm':if(ui.grade.sel.size)openSheet(gradingSheet());break;
+    case 'enter-profile':{const s=studentById(id);s.enteredFor=isEntered(s)?'':entryKey();save();openStudent(id);render();break}
+    case 'enter':{const s=studentById(id);s.enteredFor=isEntered(s)?'':entryKey();save();render();break}
+    case 'enter-ready':{const k=entryKey();let n=0;state.students.filter(s=>s.active&&isReady(s)&&!isEntered(s)&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue))).forEach(s=>{s.enteredFor=k;n++});save();render();toast(`${n} entered`);break}
+    case 'new-grading-event':{openEvent(null,iso(addDays(new Date(),21)));const r=document.querySelector('#eventForm input[name=type][value=grading]');if(r)r.checked=true;const t=document.querySelector('#eventForm input[name=title]');if(t)t.value='Club grading';break}
+    case 'confirm-results':openSheet(resultsSheet());updateResSum();document.querySelectorAll('.res-pass').forEach(c=>c.addEventListener('change',updateResSum));break;
+    case 'results-do':{const date=$('#gradeDate').value||iso(),boxes=[...document.querySelectorAll('.res-pass')],pass=boxes.filter(c=>c.checked).map(c=>c.value),fail=boxes.filter(c=>!c.checked).map(c=>c.value);
+      if(!confirm(`Upgrade ${pass.length} student${pass.length===1?'':'s'} by one belt${fail.length?` (${fail.length} not passing)`:''}?`))return;
+      promote(pass,date);fail.forEach(id=>{const s=studentById(id);if(s)s.enteredFor=''});save();closeSheet();render();toast(`${pass.length} student${pass.length===1?'':'s'} graded 🥋`);break}
     case 'grade-do':{const date=$('#gradeDate').value||iso(),n=ui.grade.sel.size;promote([...ui.grade.sel],date);ui.grade.sel.clear();ui.grade.select=false;closeSheet();render();toast(`${n} student${n>1?'s':''} graded 🥋`);break}
     case 'promote-one':{const s=studentById(id);if(!confirm(`Grade ${s.name} to ${BELTS[(s.belt|0)+1].n} today?`))return;promote([id],iso());closeSheet();render();toast(`${s.name} graded 🥋`);break}
     case 'cal-day':ui.cal.sel=el.dataset.d;render();break;
@@ -1037,6 +1359,16 @@ document.addEventListener('click',async e=>{
     case 'open-event':openEvent(id);break;
     case 'delete-event':if(confirm('Delete this event?')){state.events=state.events.filter(x=>x.id!==id);save();closeSheet();render()}break;
     case 'new-plan':openPlan(null);break;
+    case 'new-class':openClass(null);break;
+    case 'open-class':openClass(id);break;
+    case 'cls-venue':ui.cls.venue=el.dataset.v;render();break;
+    case 'goto-grading':closeSheet();go('grading');break;
+    case 'goto-classes':closeSheet();go('classes');break;
+    case 'plan-week':planWeek();break;
+    case 'plan-gen':{const f=$('#planForm'),fd=new FormData(f),cid=fd.get('classId'),date=fd.get('date')||iso();if(!cid){toast('Pick a class first');return}
+      const keepId=f.dataset.id;const old=keepId?state.plans.find(p=>p.id===keepId):null;openPlan(keepId||null,false,{classId:cid,date});const nf=$('#planForm');if(keepId)nf.dataset.id=keepId;break}
+    case 'gen-plan':{const ex=state.plans.find(p=>p.date===el.dataset.date&&p.classId===el.dataset.session);if(ex){openPlan(ex.id);break}
+      const g=generatePlan(el.dataset.session,el.dataset.date);if(g){const p={id:uid('p'),...g};state.plans.push(p);save();openPlan(p.id);render()}break}
     case 'open-plan':openPlan(id);break;
     case 'dupe-plan':openPlan(id,true);break;
     case 'delete-plan':if(confirm('Delete this plan?')){state.plans=state.plans.filter(p=>p.id!==id);save();closeSheet();render()}break;
@@ -1062,7 +1394,7 @@ document.addEventListener('click',async e=>{
       state.venues=state.venues.filter(x=>x.id!==id);state.classes=state.classes.filter(c=>c.venueId!==id);state.students.forEach(s=>s.venueIds=s.venueIds.filter(x=>x!==id));save();openSettings();render();break}
     case 'add-class':{const level=$('#ncLevel').value,name=$('#ncName').value.trim()||levelName(level);
       state.classes.push({id:uid('c'),name,level,venueId:$('#ncVenue').value,day:Number($('#ncDay').value),time:$('#ncTime').value||'18:00',duration:Number($('#ncDur').value)||60});save();openSettings();render();toast('Class added');break}
-    case 'delete-class':if(confirm('Remove this class from the timetable? Past registers are kept.')){state.classes=state.classes.filter(c=>c.id!==id);save();openSettings();render()}break;
+    case 'delete-class':if(confirm('Delete this class from the timetable? Past registers are kept.')){state.classes=state.classes.filter(c=>c.id!==id);save();closeSheet();render();toast('Class deleted')}break;
     case 'set-pin':case 'change-pin':closeSheet();showLock({step:'new'});break;
     case 'remove-pin':if(confirm('Remove the PIN lock?')){state.settings.pinHash=null;state.settings.pinSalt=null;save();openSettings();toast('PIN removed')}break;
     case 'export':exportBackup();break;
