@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#060504"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Coaching OS"/>
+<link rel="apple-touch-icon" href="coaching-touch-icon.PNG">
+<title>Coaching OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060504;--panel:rgba(28,22,18,.74);--panel2:rgba(40,31,25,.8);--line:rgba(255,200,160,.10);--lineStrong:rgba(255,200,160,.2);
+  --text:#f8f4f0;--muted:#a3958a;--acc:#ff6b2c;--acc2:#ffb347;--ink:#1a0c04;
+  --ok:#5ef2a4;--warn:#ffb23d;--bad:#ff5d6c;
+  --display:"Inter","SF Pro Display",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",var(--display);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--display);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 600px at 90% -10%,rgba(255,107,44,.16),transparent 60%),
+  radial-gradient(700px 500px at -10% 25%,rgba(255,179,71,.08),transparent 60%),
+  linear-gradient(180deg,#060504,#0a0807 50%,#060504)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+body.locked{overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:transform .15s ease,background .2s,border-color .2s,color .2s,box-shadow .2s}
+button:active{transform:scale(.97)}
+h2{font-family:var(--cond);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.005em;margin:0}
+h3{font-family:var(--cond);font-weight:800;font-size:21px;text-transform:uppercase;margin:0}
+.app{max-width:1000px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 112px;min-height:100vh}
+.eyebrow{font-size:10.5px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.sub{color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brandwrap{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:40px;height:40px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;background:var(--acc);transform:skewX(-8deg);box-shadow:0 10px 30px -6px rgba(255,107,44,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.logo svg{width:22px;height:22px}
+.brand{font-family:var(--cond);font-style:italic;font-weight:900;font-size:28px;line-height:1;white-space:nowrap}
+.brand::after{content:"";display:inline-block;width:7px;height:7px;background:var(--acc);margin-left:4px;border-radius:2px;box-shadow:0 0 10px var(--acc)}
+.tag{color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.2em;margin-top:5px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px}
+.datebox{text-align:right;padding:8px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.datebox b{display:block;font-size:12px;white-space:nowrap}
+.datebox span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:#fff;display:grid;place-items:center}
+.iconbtn svg{width:20px;height:20px}
+.ic{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Nav */
+.nav{display:flex;gap:6px;margin-bottom:20px;padding:6px;border-radius:20px;background:var(--panel);border:1px solid var(--line);width:max-content}
+.nav button,.bottom button{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:14px;padding:10px 15px;font-weight:750;display:inline-flex;align-items:center;gap:8px}
+.nav button.active,.bottom button.active{background:rgba(255,107,44,.13);border-color:rgba(255,107,44,.4);color:var(--acc);box-shadow:0 0 24px -6px rgba(255,107,44,.45)}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:none;gap:2px;z-index:50;padding:6px;border-radius:24px;
+  background:rgba(16,12,10,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--lineStrong);box-shadow:0 20px 40px -10px rgba(0,0,0,.8)}
+.bottom button{font-size:10px;padding:8px 8px;flex-direction:column;gap:4px;min-width:52px;border-radius:18px}
+.bottom .ic{width:20px;height:20px}
+
+/* Cards */
+.screen{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 50px -20px rgba(0,0,0,.7)}
+.card+.card{margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.stack{display:grid;gap:14px}
+
+/* Buttons */
+.btn{border:none;border-radius:16px;padding:13px 18px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--ink);
+  background:var(--acc);box-shadow:0 10px 30px -10px rgba(255,107,44,.7),inset 0 1px 0 rgba(255,255,255,.4);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.secondary{background:rgba(255,107,44,.1);border:1px solid rgba(255,107,44,.4);color:#ffd2bd;box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.03);border:1px solid var(--lineStrong);color:#f0e8e2;box-shadow:none;text-transform:none;letter-spacing:0;font-weight:750;font-size:14px}
+.btn.danger{background:rgba(255,93,108,.12);border:1px solid rgba(255,93,108,.4);color:#ff9aa4;box-shadow:none}
+.btn.sm{padding:8px 12px;font-size:12px;border-radius:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.linkbtn{background:none;border:none;color:var(--acc);font-weight:800;padding:0;font-size:13px}
+
+/* Forms */
+label{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.03em}
+input,select,textarea{width:100%;margin-top:7px;background:rgba(10,7,5,.75);border:1px solid var(--lineStrong);color:#fff;border-radius:14px;padding:12px 13px;font-size:15px;font-weight:600}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,107,44,.15)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a3958a' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+input[type=date],input[type=time]{color-scheme:dark}
+textarea{min-height:80px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.search{position:relative}
+.search input{padding-left:40px;margin:0}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:2}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:999px;padding:8px 12px;font-weight:800;font-size:12px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.tog{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.tog input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;padding:0;flex:0 0 auto;border-radius:7px;border:1.5px solid var(--lineStrong);background:transparent;display:grid;place-items:center}
+.tog input:checked{background:var(--acc);border-color:var(--acc)}
+.tog input:checked::after{content:"✓";color:var(--ink);font-weight:900;font-size:13px}
+
+/* Belts */
+.belt{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;white-space:nowrap;color:#e9e2dc}
+.belt i{position:relative;display:inline-block;width:22px;height:8px;border-radius:3px;background:var(--bc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.belt i b{position:absolute;top:1px;bottom:1px;width:2px;background:#fff;border-radius:1px}
+.belt.black i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.avatar{width:42px;height:42px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;font-family:var(--cond);font-weight:900;font-size:18px;position:relative;overflow:hidden;
+  background:var(--panel2);border:1px solid var(--line);color:#fff}
+.avatar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--bc)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:2px;background:linear-gradient(90deg,var(--acc),transparent);opacity:.7}
+.stat-v{font-family:var(--cond);font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat-k{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+button.stat{text-align:left;color:#fff;font:inherit}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:24px;background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),#0d0907;border:1px solid rgba(255,107,44,.35);box-shadow:0 30px 80px -30px rgba(255,107,44,.45)}
+.hero::before{content:"";position:absolute;left:-20%;top:-60%;width:80%;height:180%;background:radial-gradient(closest-side,rgba(255,107,44,.4),transparent);opacity:.55;animation:drift 8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(30%,10%)}}
+.hero>*{position:relative}
+.hero-title{font-family:var(--cond);font-style:italic;font-weight:900;font-size:46px;line-height:.92;text-transform:uppercase;margin:8px 0 4px}
+.classrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.classrow:first-of-type{border-top:none}
+.ctime{font-family:var(--cond);font-weight:900;font-size:26px;min-width:64px;color:var(--acc)}
+.cmain{flex:1;min-width:0}
+.cmain b{display:block;font-size:15px}
+.cmain span{font-size:12px;color:var(--muted)}
+.count{font-family:var(--cond);font-weight:800;font-size:20px;color:#fff;margin-right:4px}
+
+/* Lists */
+.list{display:grid;gap:8px;margin-top:12px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:#fff;text-align:left;width:100%}
+.row .rmain{flex:1;min-width:0}
+.row .rname{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rmeta{font-size:12px;color:var(--muted);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .rside{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.badge.ready{background:var(--ok);color:#042014}
+.badge.near{background:rgba(255,178,61,.16);color:#ffcf7a;border:1px solid rgba(255,178,61,.35)}
+.badge.away{background:rgba(255,93,108,.14);color:#ff9aa4;border:1px solid rgba(255,93,108,.3)}
+.badge.inactive{background:rgba(255,255,255,.06);color:var(--muted)}
+.sect{margin-top:18px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);padding:0 2px 8px;border-bottom:1px solid var(--line)}
+.sect span{color:var(--muted);letter-spacing:.05em}
+.empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+
+/* Register */
+.reg-row{cursor:pointer;user-select:none;-webkit-user-select:none}
+.reg-row .tick{width:34px;height:34px;border-radius:12px;border:2px solid var(--lineStrong);display:grid;place-items:center;flex:0 0 auto;transition:all .2s}
+.reg-row.on{border-color:rgba(94,242,164,.45);background:rgba(94,242,164,.07)}
+.reg-row.on .tick{background:var(--ok);border-color:var(--ok);box-shadow:0 0 16px rgba(94,242,164,.5)}
+.reg-row.on .tick::after{content:"✓";color:#042014;font-weight:900;font-size:17px}
+.reg-row.pop .tick{animation:pop .35s cubic-bezier(.2,1.6,.3,1)}
+@keyframes pop{from{transform:scale(.5)}}
+.reg-counter{position:sticky;top:8px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;margin-top:14px;
+  background:rgba(16,12,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(94,242,164,.3)}
+.reg-counter b{font-family:var(--cond);font-size:34px;font-weight:900;color:var(--ok);line-height:1}
+.reg-counter span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* Grading */
+.checks{display:flex;gap:5px;flex-wrap:wrap}
+.ck{border:1px solid var(--lineStrong);background:transparent;color:var(--muted);border-radius:10px;padding:6px 8px;font-size:11px;font-weight:900;letter-spacing:.04em;min-width:34px}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#042014}
+.ck-big{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.ck-big .tog{justify-content:flex-start}
+.prog{display:flex;gap:3px}
+.prog i{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.1)}
+.prog i.on{background:var(--ok)}
+.g-row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--panel2)}
+.g-row.sel{border-color:var(--acc);box-shadow:0 0 0 1px rgba(255,107,44,.4)}
+.g-top{display:flex;justify-content:space-between;gap:8px;align-items:center;min-width:0}
+.g-top b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.g-belts{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:5px 0 8px;flex-wrap:wrap}
+.selbox{width:24px;height:24px;border-radius:8px;border:2px solid var(--lineStrong);display:grid;place-items:center;background:transparent;padding:0}
+.g-row.sel .selbox{background:var(--acc);border-color:var(--acc)}
+.g-row.sel .selbox::after{content:"✓";color:var(--ink);font-weight:900;font-size:13px}
+.actionbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:60;width:min(520px,calc(100% - 24px));display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-radius:20px;background:rgba(20,14,10,.94);border:1px solid rgba(255,107,44,.45);box-shadow:0 20px 40px -10px rgba(0,0,0,.8),0 0 30px -8px rgba(255,107,44,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.actionbar b{font-family:var(--cond);font-size:22px}
+
+/* Plans */
+.plan-sec{padding:10px 0;border-top:1px solid var(--line)}
+.plan-sec:first-child{border-top:none}
+.plan-sec small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.plan-sec div{font-size:14px;white-space:pre-wrap;line-height:1.45}
+
+/* Merch */
+.stock{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sz{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:rgba(10,7,5,.5)}
+.sz em{font-style:normal;font-size:11px;font-weight:900;color:var(--muted);padding:0 6px}
+.sz b{font-family:var(--cond);font-size:20px;min-width:22px;text-align:center}
+.sz b.low{color:var(--warn)}.sz b.out{color:var(--bad)}
+.sz button{width:28px;height:28px;border-radius:9px;border:none;background:rgba(255,255,255,.06);color:#fff;font-weight:800}
+
+/* Sheet */
+.sheet{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet-card{width:min(680px,100%);max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#120d0a;border:1px solid var(--lineStrong);border-bottom:none;border-radius:28px 28px 0 0;
+  padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.sheet.open .sheet-card{transform:none}
+.grab{width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.18);margin:4px auto 14px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.close{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-size:15px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.pstats div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pstats b{display:block;font-family:var(--cond);font-size:26px;font-weight:800;line-height:1}
+.pstats span{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hist{font-size:13px;color:var(--muted);padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+
+/* Toast */
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:300;transform:translate(-50%,-150%);opacity:0;transition:transform .45s cubic-bezier(.2,1.3,.3,1),opacity .3s;
+  padding:12px 18px;border-radius:16px;background:var(--acc);color:var(--ink);font-weight:900;font-size:14px;box-shadow:0 20px 50px -10px rgba(255,107,44,.6);max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* Lock */
+#lock{position:fixed;inset:0;z-index:400;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:
+  radial-gradient(600px 400px at 50% 0%,rgba(255,107,44,.18),transparent 60%),#060504}
+#lock.show{display:flex}
+.lock-logo{width:64px;height:64px;border-radius:20px;background:var(--acc);display:grid;place-items:center;transform:skewX(-8deg);box-shadow:0 0 50px rgba(255,107,44,.6)}
+.lock-logo svg{width:32px;height:32px}
+.lock-title{font-family:var(--cond);font-style:italic;font-weight:900;font-size:32px}
+.dots{display:flex;gap:14px;height:18px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lineStrong);transition:all .15s}
+.dots i.on{background:var(--acc);border-color:var(--acc);box-shadow:0 0 12px var(--acc)}
+.dots.err{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.keypad button{height:76px;border-radius:50%;border:1px solid var(--lineStrong);background:rgba(255,255,255,.04);color:#fff;font-family:var(--cond);font-size:32px;font-weight:700}
+.keypad button:active{background:rgba(255,107,44,.25)}
+.keypad .kx{border:none;background:none;font-family:var(--display);font-size:14px;font-weight:800;color:var(--muted)}
+.lock-msg{min-height:18px;font-size:13px;color:var(--muted);text-align:center}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:500;background:#060504;display:grid;place-content:center;justify-items:center;gap:12px;transition:opacity .5s,transform .5s}
+#splash.out{opacity:0;transform:scale(1.05);pointer-events:none}
+#splash .lock-logo{animation:spl .7s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes spl{from{transform:skewX(-8deg) scale(.2) rotate(-20deg);opacity:0}}
+#splash .lock-title{animation:rise .6s ease .3s both}
+.sp-line{width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.sp-line i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:spline 1s cubic-bezier(.6,0,.2,1) .25s forwards}
+@keyframes spline{to{width:100%}}
+
+@media(max-width:820px){
+  .nav{display:none}.bottom{display:flex}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .brand{font-size:24px}.tag{display:none}.logo{width:36px;height:36px}
+  .datebox{display:none}
+  .hero-title{font-size:38px}
+  .card{padding:18px}
+}
+@media(max-width:620px){.reg-pick{grid-template-columns:1fr}}
+@media(max-width:420px){.grid3{grid-template-columns:1fr 1fr}.keypad{grid-template-columns:repeat(3,68px)}.keypad button{height:68px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="lock-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0c04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 10 8l4 6 3-4 4 10z"/><path d="M8.5 10.5 10 8l1.6 2.4"/></svg></div><div class="lock-title">COACHING <span style="color:var(--acc)">OS</span></div><div class="sp-line"><i></i></div></div>
+
+<div id="lock">
+  <div class="lock-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0c04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <div class="lock-title">COACHING <span style="color:var(--acc)">OS</span></div>
+  <div class="dots" id="pinDots"></div>
+  <div class="lock-msg" id="lockMsg">Enter your PIN</div>
+  <div class="keypad" id="keypad"></div>
+  <button type="button" class="linkbtn" id="forgotPin" style="margin-top:6px">Forgot PIN?</button>
+</div>
+
+<div class="app">
+  <div class="top">
+    <div class="brandwrap">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0c04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 10 8l4 6 3-4 4 10z"/><path d="M8.5 10.5 10 8l1.6 2.4"/></svg></div>
+      <div><div class="brand">COACHING OS</div><div class="tag">REGISTER · GRADE · PLAN · GROW</div></div>
+    </div>
+    <div class="top-right">
+      <div class="datebox"><b id="todayDate">—</b><span id="todayDay">—</span></div>
+      <button type="button" class="iconbtn" id="lockBtn" aria-label="Lock" title="Lock now"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+      <button type="button" class="iconbtn" id="settingsBtn" aria-label="Settings" title="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </div>
+  <div class="nav" id="nav"></div>
+  <main id="view"></main>
+</div>
+<div class="bottom" id="bottomNav"></div>
+<div class="sheet" id="sheet"><div class="sheet-card" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   Coaching OS — everything is stored only on this device
+   (browser localStorage). Nothing is sent anywhere.
+   ========================================================= */
+const KEY='coachingOS_v1',BACKUP_META_KEY='coachingOS_backupMeta',UNLOCK_KEY='coachingOS_unlockedAt';
+const BELTS=[
+  {n:'White',c:'#f4f1ee'},{n:'Red',c:'#e5383b'},{n:'Yellow',c:'#ffd23f'},{n:'Orange',c:'#ff8c2b'},{n:'Green',c:'#2fb36b'},{n:'Blue',c:'#2f7ff0'},
+  {n:'Brown · 1 stripe',c:'#7a4a2c',s:1},{n:'Brown · 2 stripes',c:'#7a4a2c',s:2},{n:'Brown · 3 stripes',c:'#7a4a2c',s:3},{n:'Black',c:'#0b0b0b',black:true}
+];
+const CHECKS=[['basics','Basics','B'],['combinations','Combinations','C'],['pair','Pair technique','P'],['kata','Kata','K'],['fighting','Fighting','F']];
+const PLAN_SECTIONS=[['warmup','Warm-up'],['basics','Basics'],['combinations','Combinations'],['pair','Pair technique'],['kata','Kata'],['fighting','Fighting'],['cooldown','Games / cool-down']];
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+const defaultState=()=>({
+  version:1,
+  venues:[{id:'v_np',name:'Newbury Park'},{id:'v_sj',name:'St Johns'},{id:'v_gh',name:'Gants Hill'}],
+  classes:[],students:[],attendance:{},gradings:[],plans:[],
+  merch:{items:[],orders:[]},
+  settings:{pinHash:null,pinSalt:null,autoLockMin:5,readyDays:14}
+});
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||defaultState()}catch(e){state=defaultState()}
+function normalise(s){
+  const d=defaultState();
+  for(const k of Object.keys(d))if(s[k]==null)s[k]=d[k];
+  s.merch.items=s.merch.items||[];s.merch.orders=s.merch.orders||[];
+  s.settings={...d.settings,...s.settings};
+  s.students.forEach(st=>{st.checks=st.checks||{};st.venueIds=st.venueIds||[];if(st.active==null)st.active=true});
+  return s;
+}
+normalise(state);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('Could not save — storage full?')}}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+'_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+function iso(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function parseISO(s){const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d,12)}
+function addDays(d,n){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()+n);return x}
+function weekStart(d=new Date()){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function dow(d){return (d.getDay()+6)%7} // Mon=0
+function fmt(s,o={day:'numeric',month:'short'}){return s?parseISO(s).toLocaleDateString('en-GB',o):'—'}
+function daysAgo(s){return s?Math.round((parseISO(iso())-parseISO(s))/864e5):null}
+function initials(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()}
+function venueName(id){return state.venues.find(v=>v.id===id)?.name||'—'}
+function classById(id){return state.classes.find(c=>c.id===id)}
+function studentById(id){return state.students.find(s=>s.id===id)}
+function beltHtml(i,label=true){
+  const b=BELTS[Math.max(0,Math.min(BELTS.length-1,i|0))];
+  const stripes=b.s?[...Array(b.s)].map((_,k)=>`<b style="right:${3+k*4}px"></b>`).join(''):'';
+  return `<span class="belt ${b.black?'black':''}" style="--bc:${b.c}"><i>${stripes}</i>${label?esc(b.n):''}</span>`;
+}
+function avatar(s){return `<span class="avatar" style="--bc:${BELTS[s.belt|0].c}">${esc(initials(s.name))}</span>`}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function confirmBox(msg){return confirm(msg)}
+
+/* ---------- attendance ---------- */
+function regKey(date,sessionId){return date+'|'+sessionId}
+function sessionLabel(sessionId){
+  if(String(sessionId).startsWith('venue:'))return 'Session · '+venueName(sessionId.slice(6));
+  const c=classById(sessionId);return c?`${c.name} · ${venueName(c.venueId)}`:'Deleted class';
+}
+function sessionVenue(sessionId){if(String(sessionId).startsWith('venue:'))return sessionId.slice(6);return classById(sessionId)?.venueId}
+function attendanceFor(studentId){
+  const out=[];for(const [k,ids] of Object.entries(state.attendance))if(ids.includes(studentId))out.push(k.split('|')[0]);
+  return out.sort();
+}
+function classesSince(s){const since=s.lastGrading||'0000';return attendanceFor(s.id).filter(d=>d>since).length}
+function lastAttended(s){const a=attendanceFor(s.id);return a[a.length-1]||null}
+function checksDone(s){return CHECKS.filter(([k])=>s.checks?.[k]).length}
+function isReady(s){return checksDone(s)===CHECKS.length&&(s.belt|0)<BELTS.length-1}
+
+/* ---------- PIN lock ---------- */
+async function hashPin(pin,salt){
+  const data=new TextEncoder().encode(salt+':'+pin);
+  if(window.crypto?.subtle){const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+  let h=2166136261;for(const b of data){h^=b;h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16);
+}
+let pinEntry='',lockFails=0,lockUntil=0,pinMode=null; // pinMode: null=unlock | {step,first}
+function renderKeypad(){
+  $('#keypad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('')+
+    `<button type="button" class="kx" data-k="cancel">${pinMode?'Cancel':''}</button><button type="button" data-k="0">0</button><button type="button" class="kx" data-k="del">Delete</button>`;
+}
+function pinLen(){return pinMode?6:(state.settings.pinLen||4)}
+function renderDots(){$('#pinDots').innerHTML=[...Array(pinLen())].map((_,i)=>`<i class="${i<pinEntry.length?'on':''}"></i>`).join('')}
+function showLock(mode=null){
+  pinMode=mode;pinEntry='';renderKeypad();renderDots();
+  $('#lockMsg').textContent=mode?(mode.step==='new'?'Choose a 4–6 digit PIN, then tap Done':'Enter the same PIN again'):'Enter your PIN';
+  $('#forgotPin').style.display=mode?'none':'';
+  if(mode){$('#keypad').querySelector('[data-k="cancel"]').textContent='Cancel';addDoneKey()}
+  $('#lock').classList.add('show');document.body.classList.add('locked');
+}
+function addDoneKey(){
+  const del=$('#keypad').querySelector('[data-k="del"]');
+  if(!$('#pinDone')){const b=document.createElement('button');b.type='button';b.id='pinDone';b.className='btn';b.textContent='Done';b.style.cssText='grid-column:1/-1;height:52px;border-radius:16px;font-size:14px';b.dataset.k='done';$('#keypad').appendChild(b)}
+}
+function hideLock(){$('#lock').classList.remove('show');document.body.classList.remove('locked');pinMode=null;pinEntry=''}
+function needsLock(){
+  if(!state.settings.pinHash)return false;
+  const at=Number(sessionStorage.getItem(UNLOCK_KEY)||0);
+  return !at;
+}
+async function pinKey(k){
+  if(k==='del'){pinEntry=pinEntry.slice(0,-1);renderDots();return}
+  if(k==='cancel'){if(pinMode){hideLock();openSettings()}return}
+  if(k==='done'){if(pinMode)return pinSubmitSet();return}
+  if(Date.now()<lockUntil){$('#lockMsg').textContent=`Too many tries. Wait ${Math.ceil((lockUntil-Date.now())/1000)}s`;return}
+  if(pinEntry.length>=pinLen())return;
+  pinEntry+=k;renderDots();
+  if(!pinMode&&pinEntry.length===pinLen()){
+    const h=await hashPin(pinEntry,state.settings.pinSalt);
+    if(h===state.settings.pinHash){lockFails=0;sessionStorage.setItem(UNLOCK_KEY,String(Date.now()));hideLock();render()}
+    else{lockFails++;if(lockFails>=5){lockUntil=Date.now()+30000;lockFails=0}
+      $('#pinDots').classList.add('err');setTimeout(()=>$('#pinDots').classList.remove('err'),450);
+      $('#lockMsg').textContent=lockUntil>Date.now()?'Too many tries. Wait 30s':'Wrong PIN';pinEntry='';setTimeout(renderDots,300)}
+  }
+}
+async function pinSubmitSet(){
+  if(pinEntry.length<4){$('#lockMsg').textContent='Use at least 4 digits';return}
+  if(pinMode.step==='new'){pinMode={step:'confirm',first:pinEntry};pinEntry='';renderDots();$('#lockMsg').textContent='Enter the same PIN again';return}
+  if(pinEntry!==pinMode.first){$('#lockMsg').textContent="PINs didn't match. Start again.";pinMode={step:'new'};pinEntry='';renderDots();return}
+  const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  state.settings.pinSalt=salt;state.settings.pinHash=await hashPin(pinEntry,salt);state.settings.pinLen=pinEntry.length;save();
+  sessionStorage.setItem(UNLOCK_KEY,String(Date.now()));hideLock();toast('PIN set');openSettings();
+}
+$('#keypad').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pinKey(b.dataset.k)});
+document.addEventListener('keydown',e=>{if(!$('#lock').classList.contains('show'))return;if(/^\d$/.test(e.key))pinKey(e.key);if(e.key==='Backspace')pinKey('del');if(e.key==='Enter'&&pinMode)pinKey('done')});
+$('#forgotPin').addEventListener('click',()=>{
+  if(confirm('Your PIN can\'t be recovered. You can reset the app, which DELETES all data on this device. You can then restore a backup from Settings.\n\nReset Coaching OS now?')&&
+     prompt('Type DELETE to confirm')==='DELETE'){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}
+});
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+  if(!state.settings.pinHash)return;
+  if(document.hidden){hiddenAt=Date.now()}
+  else if(hiddenAt){const mins=Number(state.settings.autoLockMin);if(mins>=0&&Date.now()-hiddenAt>mins*60000){sessionStorage.removeItem(UNLOCK_KEY);closeSheet();showLock()}hiddenAt=0}
+});
+$('#lockBtn').addEventListener('click',()=>{if(!state.settings.pinHash){toast('Set a PIN in Settings first');openSettings();return}sessionStorage.removeItem(UNLOCK_KEY);closeSheet();showLock()});
+
+/* ---------- navigation ---------- */
+const TABS=[
+  ['home','Home','<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>'],
+  ['register','Register','<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'],
+  ['students','Students','<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1"/><path d="M17 4a4 4 0 0 1 0 8M22 21v-1a7 7 0 0 0-4-6.3"/>'],
+  ['grading','Grading','<path d="M2 12h20"/><path d="M8 12l-3 8M16 12l3 8"/><rect x="9" y="9" width="6" height="6" rx="1"/>'],
+  ['plans','Plans','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],
+  ['merch','Merch','<path d="M6 3l-4 4 3 3 2-1v12h10V9l2 1 3-3-4-4h-3a3 3 0 0 1-6 0z"/>']
+];
+const ui={tab:'home',reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venue:'all',show:'active'},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
+function navHtml(){return TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span></button>`).join('')}
+function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml()}
+function go(tab){ui.tab=tab;if(tab!=='grading'){ui.grade.select=false;ui.grade.sel.clear()}render();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)go(t.dataset.tab)});
+function render(){
+  renderNav();
+  const d=new Date();$('#todayDate').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});$('#todayDay').textContent=d.toLocaleDateString('en-GB',{weekday:'long'});
+  const v={home:viewHome,register:viewRegister,students:viewStudents,grading:viewGrading,plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
+  $('#view').innerHTML=`<div class="screen">${v()}</div>`;
+  afterRender();
+  document.querySelector('.actionbar')?.remove();
+  if(ui.tab==='grading'&&ui.grade.select)renderActionBar();
+}
+function afterRender(){
+  const s=$('#stuSearch');if(s)s.addEventListener('input',()=>{ui.stu.q=s.value;$('#stuList').innerHTML=studentListHtml()});
+  const r=$('#regSearch');if(r)r.addEventListener('input',()=>{ui.reg.q=r.value;$('#regList').innerHTML=registerListHtml()});
+  const rs=$('#regSession');if(rs)rs.addEventListener('change',()=>{ui.reg.session=rs.value;render()});
+  const rd=$('#regDate');if(rd)rd.addEventListener('change',()=>{ui.reg.date=rd.value||iso();render()});
+}
+
+/* ---------- HOME ---------- */
+function todaysClasses(date=new Date()){return state.classes.filter(c=>Number(c.day)===dow(date)).sort((a,b)=>a.time.localeCompare(b.time))}
+function nextClass(){
+  for(let i=1;i<8;i++){const d=addDays(new Date(),i),c=todaysClasses(d)[0];if(c)return {c,d}}return null;
+}
+function viewHome(){
+  const today=iso(),cls=todaysClasses(),active=state.students.filter(s=>s.active);
+  const ws=weekStart(),weekDates=new Set([...Array(7)].map((_,i)=>iso(addDays(ws,i))));
+  let weekMarks=0;for(const [k,ids] of Object.entries(state.attendance))if(weekDates.has(k.split('|')[0]))weekMarks+=ids.length;
+  const ready=active.filter(isReady),away=active.filter(s=>{const l=lastAttended(s);return l?daysAgo(l)>=state.settings.readyDays:false});
+  const openOrders=state.merch.orders.filter(o=>o.status!=='given').length;
+  const todaysPlans=state.plans.filter(p=>p.date===today);
+  const nc=nextClass();
+  const classRows=cls.length?cls.map(c=>{const n=(state.attendance[regKey(today,c.id)]||[]).length,plan=todaysPlans.find(p=>p.classId===c.id);
+    return `<div class="classrow"><div class="ctime">${esc(c.time)}</div><div class="cmain"><b>${esc(c.name)}</b><span>${esc(venueName(c.venueId))}${plan?` · Plan: ${esc(plan.title||'ready')}`:''}</span></div>
+      ${n?`<span class="count">${n}</span>`:''}<button type="button" class="btn sm" data-act="open-register" data-session="${c.id}" data-date="${today}">${n?'Edit':'Register'}</button></div>`}).join('')
+    :`<div class="sub" style="margin-top:8px">${state.classes.length?`No classes today.${nc?` Next: <b style="color:#fff">${esc(nc.c.name)}</b>, ${nc.d.toLocaleDateString('en-GB',{weekday:'long'})} at ${esc(nc.c.time)} (${esc(venueName(nc.c.venueId))}).`:''}`:'Add your weekly class timetable in Settings and today\'s classes will show here.'}</div>
+      ${state.classes.length?'':'<div class="btns"><button type="button" class="btn" data-act="open-settings">Set up classes</button></div>'}`;
+  return `
+  <div class="hero">
+    <div class="eyebrow">Today · ${new Date().toLocaleDateString('en-GB',{weekday:'long'})}</div>
+    <div class="hero-title">${cls.length?`${cls.length} class${cls.length>1?'es':''}`:'No classes'}</div>
+    <div>${classRows}</div>
+  </div>
+  <div class="stats">
+    <button type="button" class="stat" data-tab="students"><div class="stat-v">${active.length}</div><div class="stat-k">Active students</div></button>
+    <div class="stat"><div class="stat-v">${weekMarks}</div><div class="stat-k">Attendances this week</div></div>
+    <button type="button" class="stat" data-tab="grading"><div class="stat-v" style="color:${ready.length?'var(--ok)':'#fff'}">${ready.length}</div><div class="stat-k">Ready to grade</div></button>
+    <button type="button" class="stat" data-tab="merch"><div class="stat-v">${openOrders}</div><div class="stat-k">Merch to hand out</div></button>
+  </div>
+  ${ready.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Grading</div><h3 style="margin-top:4px">Ready to grade</h3></div><button type="button" class="linkbtn" data-tab="grading">See all ›</button></div>
+    <div class="list">${ready.slice(0,5).map(s=>studentRow(s)).join('')}</div></div>`:''}
+  ${away.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Check in</div><h3 style="margin-top:4px">Not seen for ${state.settings.readyDays}+ days</h3></div><span class="badge away">${away.length}</span></div>
+    <div class="list">${away.sort((a,b)=>lastAttended(a).localeCompare(lastAttended(b))).slice(0,6).map(s=>studentRow(s,`Last seen ${fmt(lastAttended(s))}`)).join('')}</div></div>`:''}
+  ${!state.students.length?`<div class="card" style="margin-top:14px"><div class="eyebrow">Getting started</div><h3 style="margin:4px 0 8px">Welcome to Coaching OS</h3>
+    <div class="sub" style="line-height:1.5">1. Add your weekly classes in <b style="color:#fff">Settings</b>.<br>2. Add students in <b style="color:#fff">Students</b>, or straight from a register.<br>3. Set a <b style="color:#fff">PIN</b> in Settings to lock the app.<br><br>Everything stays on this device. Export a backup regularly from Settings.</div>
+    <div class="btns"><button type="button" class="btn" data-act="new-student">Add first student</button><button type="button" class="btn ghost" data-act="open-settings">Settings</button></div></div>`:''}`;
+}
+
+/* ---------- STUDENTS ---------- */
+function studentRow(s,side){
+  const done=checksDone(s),ready=isReady(s),l=lastAttended(s);
+  return `<button type="button" class="row" data-act="open-student" data-id="${s.id}">${avatar(s)}
+    <div class="rmain"><div class="rname">${esc(s.name)}</div>
+      <div class="rmeta">${beltHtml(s.belt)}<span>${s.venueIds.map(venueName).map(esc).join(' · ')||'No venue'}</span></div></div>
+    <div class="rside">${!s.active?'<span class="badge inactive">Inactive</span>':ready?'<span class="badge ready">Ready</span>':`<div class="prog">${CHECKS.map(([k])=>`<i class="${s.checks[k]?'on':''}"></i>`).join('')}</div>`}
+      <div style="margin-top:5px">${side||(l?`Seen ${fmt(l)}`:'Not seen yet')}</div></div></button>`;
+}
+function filteredStudents(){
+  const q=ui.stu.q.trim().toLowerCase();
+  return state.students.filter(s=>(ui.stu.show==='all'||(ui.stu.show==='active'?s.active:!s.active))&&(ui.stu.venue==='all'||s.venueIds.includes(ui.stu.venue))&&(!q||s.name.toLowerCase().includes(q)))
+    .sort((a,b)=>a.name.localeCompare(b.name));
+}
+function studentListHtml(){const l=filteredStudents();return l.length?l.map(s=>studentRow(s)).join(''):`<div class="empty">${state.students.length?'No students match.':'No students yet. Tap <b>Add student</b> to start.'}</div>`}
+function viewStudents(){
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">${state.students.filter(s=>s.active).length} active</div><h2 style="margin-top:4px">Students</h2></div><button type="button" class="btn" data-act="new-student">+ Add</button></div>
+    <div class="search" style="margin-top:14px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="stuSearch" type="search" placeholder="Search students" value="${esc(ui.stu.q)}" autocomplete="off"></div>
+    <div class="chips" style="margin-top:10px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([k,l])=>`<button type="button" class="chip ${ui.stu.venue===k?'on':''}" data-act="stu-venue" data-v="${k}">${esc(l)}</button>`).join('')}</div>
+    <div class="chips" style="margin-top:6px">${[['active','Active'],['inactive','Inactive'],['all','Everyone']].map(([k,l])=>`<button type="button" class="chip ${ui.stu.show===k?'on':''}" data-act="stu-show" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="list" id="stuList">${studentListHtml()}</div></div>`;
+}
+function studentForm(s){
+  const isNew=!s;s=s||{name:'',belt:0,venueIds:ui.stu.venue!=='all'?[ui.stu.venue]:[],guardian:'',phone:'',notes:'',joined:iso(),active:true,checks:{}};
+  const att=isNew?[]:attendanceFor(s.id),hist=isNew?[]:state.gradings.filter(g=>g.studentId===s.id).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="grab"></div>
+  <div class="sheet-head"><div style="display:flex;gap:12px;align-items:center;min-width:0">${isNew?'':avatar(s)}<div style="min-width:0"><div class="eyebrow">${isNew?'New student':'Student'}</div><h2 style="font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isNew?'Add student':esc(s.name)}</h2></div></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  ${isNew?'':`<div class="pstats"><div><b>${att.length}</b><span>Classes</span></div><div><b>${classesSince(s)}</b><span>Since grading</span></div><div><b>${lastAttended(s)?fmt(lastAttended(s)):'—'}</b><span>Last seen</span></div></div>
+  <div class="eyebrow" style="margin-top:6px">Next grade · ${esc(BELTS[Math.min((s.belt|0)+1,BELTS.length-1)].n)}</div>
+  <div class="ck-big">${CHECKS.map(([k,l])=>`<label class="tog"><input type="checkbox" data-act="profile-check" data-id="${s.id}" data-k="${k}" ${s.checks[k]?'checked':''}><span>${l}</span></label>`).join('')}</div>
+  ${isReady(s)?`<div class="btns"><button type="button" class="btn" data-act="promote-one" data-id="${s.id}">Grade to ${esc(BELTS[(s.belt|0)+1].n)}</button></div>`:''}`}
+  <form id="stuForm" class="stack" style="margin-top:18px" data-id="${isNew?'':s.id}">
+    <label>Name<input name="name" required value="${esc(s.name)}" autocomplete="off"></label>
+    <div class="grid2"><label>Belt<select name="belt">${BELTS.map((b,i)=>`<option value="${i}" ${i===(s.belt|0)?'selected':''}>${esc(b.n)}</option>`).join('')}</select></label>
+      <label>Joined<input type="date" name="joined" value="${esc(s.joined||'')}"></label></div>
+    <div><div class="sub" style="font-size:12px;font-weight:700">Venues</div><div class="chips" style="margin-top:7px">${state.venues.map(v=>`<label class="tog" style="padding:9px 12px"><input type="checkbox" name="venue" value="${v.id}" ${s.venueIds.includes(v.id)?'checked':''}><span>${esc(v.name)}</span></label>`).join('')}</div></div>
+    <div class="grid2"><label>Parent / guardian <span class="muted">(optional)</span><input name="guardian" value="${esc(s.guardian||'')}" autocomplete="off"></label>
+      <label>Contact number <span class="muted">(optional)</span><input name="phone" type="tel" value="${esc(s.phone||'')}" autocomplete="off"></label></div>
+    <label>Notes <span class="muted">(only what you need)</span><textarea name="notes">${esc(s.notes||'')}</textarea></label>
+    ${isNew?'':`<label class="tog"><input type="checkbox" name="active" ${s.active?'checked':''}><span>Active student</span></label>`}
+    <div class="btns" style="margin-top:4px"><button type="submit" class="btn">${isNew?'Add student':'Save changes'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="delete-student" data-id="${s.id}">Delete</button>`}</div>
+  </form>
+  ${hist.length?`<div class="eyebrow" style="margin-top:22px">Grading history</div>${hist.map(g=>`<div class="hist"><span>${beltHtml(g.from,false)} → ${beltHtml(g.to)}</span><span>${fmt(g.date,{day:'numeric',month:'short',year:'numeric'})}</span></div>`).join('')}`:''}
+  ${att.length?`<div class="eyebrow" style="margin-top:22px">Recent attendance</div>${att.slice(-8).reverse().map(d=>`<div class="hist"><span>${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</span></div>`).join('')}`:''}`;
+}
+function openStudent(id){openSheet(studentForm(id?studentById(id):null));bindStudentForm()}
+function bindStudentForm(){
+  const f=$('#stuForm');if(!f)return;
+  f.addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(f),name=String(fd.get('name')||'').trim();if(!name){toast('Add a name');return}
+    const data={name,belt:Number(fd.get('belt'))||0,joined:fd.get('joined')||'',venueIds:fd.getAll('venue'),guardian:String(fd.get('guardian')||'').trim(),phone:String(fd.get('phone')||'').trim(),notes:String(fd.get('notes')||'').trim()};
+    if(f.dataset.id){const s=studentById(f.dataset.id);Object.assign(s,data,{active:fd.get('active')==='on'});toast('Saved')}
+    else{const s={id:uid('s'),...data,active:true,checks:{},lastGrading:null};state.students.push(s);
+      if(f.dataset.markSession){const k=regKey(f.dataset.markDate,f.dataset.markSession);(state.attendance[k]=state.attendance[k]||[]).push(s.id)}
+      toast(`${name} added`)}
+    save();closeSheet();render();
+  });
+}
+
+/* ---------- REGISTER ---------- */
+function sessionOptions(date){
+  const d=parseISO(date),todays=todaysClasses(d);
+  const others=state.classes.filter(c=>!todays.includes(c)).sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time));
+  return {todays,others};
+}
+function defaultSession(date){
+  const {todays}=sessionOptions(date);
+  if(todays.length){const now=new Date(),hm=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    const live=todays.find(c=>{const [h,m]=c.time.split(':').map(Number),end=h*60+m+(Number(c.duration)||60);return now.getHours()*60+now.getMinutes()<=end});
+    return (date===iso()&&live?live:todays[0]).id}
+  return state.classes[0]?.id||(state.venues[0]?'venue:'+state.venues[0].id:null);
+}
+function registerListHtml(){
+  const sid=ui.reg.session,vid=sessionVenue(sid),present=new Set(state.attendance[regKey(ui.reg.date,sid)]||[]),q=ui.reg.q.trim().toLowerCase();
+  const match=s=>!q||s.name.toLowerCase().includes(q);
+  const main=state.students.filter(s=>(s.active&&s.venueIds.includes(vid))||present.has(s.id)).filter(match).sort((a,b)=>a.name.localeCompare(b.name));
+  const others=state.students.filter(s=>s.active&&!s.venueIds.includes(vid)&&!present.has(s.id)).filter(match).sort((a,b)=>a.name.localeCompare(b.name));
+  const row=s=>`<div class="row reg-row ${present.has(s.id)?'on':''}" data-act="toggle-present" data-id="${s.id}" role="button" tabindex="0">${avatar(s)}
+      <div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)}${isReady(s)?'<span class="badge ready">Ready</span>':''}</div></div><span class="tick"></span></div>`;
+  const showOthers=ui.reg.others||q;
+  return `${main.length?main.map(row).join(''):`<div class="empty">${state.students.length?'No students linked to this venue yet.':'No students yet.'}</div>`}
+    ${others.length?`<div class="sect"><span style="color:var(--acc);letter-spacing:.18em">Other venues</span><button type="button" class="linkbtn" data-act="reg-others">${showOthers?'Hide':`Show ${others.length}`}</button></div>${showOthers?others.map(row).join(''):''}`:''}
+    <button type="button" class="btn ghost" style="width:100%;margin-top:12px" data-act="reg-add">+ New student (marks them present)</button>`;
+}
+function viewRegister(){
+  if(!ui.reg.session||(!String(ui.reg.session).startsWith('venue:')&&!classById(ui.reg.session)))ui.reg.session=defaultSession(ui.reg.date);
+  if(!state.venues.length)return `<div class="card"><h2>Register</h2><div class="empty">Add a venue in Settings first.</div><div class="btns"><button type="button" class="btn" data-act="open-settings">Settings</button></div></div>`;
+  const {todays,others}=sessionOptions(ui.reg.date),present=(state.attendance[regKey(ui.reg.date,ui.reg.session)]||[]).length;
+  const opt=c=>`<option value="${c.id}" ${ui.reg.session===c.id?'selected':''}>${esc(c.time)} · ${esc(c.name)} · ${esc(venueName(c.venueId))}${todays.includes(c)?'':' ('+DAYS[c.day]+')'}</option>`;
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">${fmt(ui.reg.date,{weekday:'long',day:'numeric',month:'long'})}</div><h2 style="margin-top:4px">Register</h2></div></div>
+    <div class="grid2 reg-pick" style="margin-top:12px">
+      <label>Class<select id="regSession">
+        ${todays.length?`<optgroup label="This day">${todays.map(opt).join('')}</optgroup>`:''}
+        ${others.length?`<optgroup label="Other classes">${others.map(opt).join('')}</optgroup>`:''}
+        <optgroup label="One-off session">${state.venues.map(v=>`<option value="venue:${v.id}" ${ui.reg.session==='venue:'+v.id?'selected':''}>Session at ${esc(v.name)}</option>`).join('')}</optgroup>
+      </select></label>
+      <label>Date<input type="date" id="regDate" value="${ui.reg.date}"></label>
+    </div>
+    <div class="reg-counter"><div><b id="regCount">${present}</b> <span>present</span></div><span>${esc(sessionLabel(ui.reg.session))}</span></div>
+    <div class="search" style="margin-top:12px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="regSearch" type="search" placeholder="Find a student" value="${esc(ui.reg.q)}" autocomplete="off"></div>
+    <div class="list" id="regList">${registerListHtml()}</div></div>`;
+}
+function togglePresent(id,el){
+  const k=regKey(ui.reg.date,ui.reg.session),arr=state.attendance[k]=state.attendance[k]||[],i=arr.indexOf(id);
+  if(i>=0)arr.splice(i,1);else arr.push(id);
+  if(!arr.length)delete state.attendance[k];save();
+  if(el){el.classList.toggle('on',i<0);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+  $('#regCount').textContent=(state.attendance[k]||[]).length;
+}
+
+/* ---------- GRADING ---------- */
+function viewGrading(){
+  const list=state.students.filter(s=>s.active&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue))&&(s.belt|0)<BELTS.length-1);
+  const groups=[['Ready to grade',list.filter(isReady)],['Nearly there',list.filter(s=>!isReady(s)&&checksDone(s)>=3)],['Working on it',list.filter(s=>checksDone(s)<3)]];
+  const recent=state.gradings.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+  const row=s=>{const sel=ui.grade.sel.has(s.id);
+    return `<div class="g-row ${sel?'sel':''}">${ui.grade.select?`<button type="button" class="selbox" data-act="grade-sel" data-id="${s.id}" aria-label="Select"></button>`:avatar(s)}
+      <div style="min-width:0"><div class="g-top"><b data-act="open-student" data-id="${s.id}">${esc(s.name)}</b><span class="muted" style="font-size:12px;white-space:nowrap">${classesSince(s)} class${classesSince(s)===1?'':'es'} since grading</span></div>
+        <div class="g-belts">${beltHtml(s.belt)}<span>→</span>${beltHtml((s.belt|0)+1)}</div>
+        <div class="checks">${CHECKS.map(([k,l,a])=>`<button type="button" class="ck ${s.checks[k]?'on':''}" data-act="check" data-id="${s.id}" data-k="${k}" title="${l}">${a}</button>`).join('')}</div></div></div>`};
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">B · C · P · K · F</div><h2 style="margin-top:4px">Grading</h2></div>
+      <button type="button" class="btn sm ${ui.grade.select?'ghost':''}" style="white-space:nowrap" data-act="grade-mode">${ui.grade.select?'Cancel':'Record grading'}</button></div>
+    <div class="sub" style="font-size:12.5px;margin-top:8px">Basics · Combinations · Pair technique · Kata · Fighting. Tap a letter to tick it. All five ticked = ready.</div>
+    <div class="chips" style="margin-top:12px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([k,l])=>`<button type="button" class="chip ${ui.grade.venue===k?'on':''}" data-act="grade-venue" data-v="${k}">${esc(l)}</button>`).join('')}</div>
+    ${list.length?groups.map(([t,g])=>g.length?`<div class="sect">${t}<span>${g.length}</span></div><div class="list">${g.map(row).join('')}</div>`:'').join(''):'<div class="empty">No students to show.</div>'}
+  </div>
+  ${recent.length?`<div class="card"><div class="eyebrow">History</div><h3 style="margin:4px 0 6px">Recent gradings</h3>${recent.map(g=>{const s=studentById(g.studentId);return `<div class="hist"><span style="color:#fff">${esc(s?.name||'Removed student')}</span><span>${beltHtml(g.to)} · ${fmt(g.date)}</span></div>`}).join('')}</div>`:''}`;
+}
+function renderActionBar(){
+  const b=document.createElement('div');b.className='actionbar';
+  b.innerHTML=`<div><b>${ui.grade.sel.size}</b> <span class="muted" style="font-size:12px">selected</span></div><div style="display:flex;gap:8px"><button type="button" class="btn ghost sm" data-act="grade-sel-ready">Select ready</button><button type="button" class="btn sm" data-act="grade-confirm" ${ui.grade.sel.size?'':'disabled style="opacity:.5"'}>Grade ›</button></div>`;
+  document.body.appendChild(b);
+}
+function gradingSheet(){
+  const ids=[...ui.grade.sel];
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Record grading</div><h2 style="font-size:26px">${ids.length} student${ids.length>1?'s':''}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+    <label>Grading date<input type="date" id="gradeDate" value="${iso()}"></label>
+    <div class="list">${ids.map(id=>{const s=studentById(id);return `<div class="row">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)} → ${beltHtml((s.belt|0)+1)}</div></div></div>`}).join('')}</div>
+    <div class="sub" style="font-size:12.5px;margin-top:12px">Each student moves up one belt, and their five tick boxes reset for the next grade.</div>
+    <div class="btns"><button type="button" class="btn" data-act="grade-do">Confirm grading</button></div>`;
+}
+function promote(ids,date){
+  ids.forEach(id=>{const s=studentById(id);if(!s||(s.belt|0)>=BELTS.length-1)return;
+    state.gradings.push({id:uid('g'),date,studentId:id,from:s.belt|0,to:(s.belt|0)+1});s.belt=(s.belt|0)+1;s.checks={};s.lastGrading=date});
+  save();
+}
+
+/* ---------- PLANS ---------- */
+function viewPlans(){
+  const today=iso(),up=state.plans.filter(p=>p.date>=today).sort((a,b)=>a.date.localeCompare(b.date)),past=state.plans.filter(p=>p.date<today).sort((a,b)=>b.date.localeCompare(a.date));
+  const list=ui.plans.show==='upcoming'?up:past;
+  const card=p=>{const filled=PLAN_SECTIONS.filter(([k])=>p.sections?.[k]);
+    return `<button type="button" class="row" data-act="open-plan" data-id="${p.id}" style="align-items:flex-start">
+      <div style="text-align:center;min-width:48px"><div class="ctime" style="font-size:28px;min-width:0;line-height:1">${parseISO(p.date).getDate()}</div><div class="muted" style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">${parseISO(p.date).toLocaleDateString('en-GB',{month:'short'})}</div></div>
+      <div class="rmain"><div class="rname">${esc(p.title||'Class plan')}</div><div class="rmeta"><span>${p.classId?esc(sessionLabel(p.classId)):'Any class'}</span></div>
+        <div class="rmeta" style="margin-top:6px">${filled.map(([,l])=>`<span class="badge inactive">${l}</span>`).join('')||'<span>Empty plan</span>'}</div></div></button>`};
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Class planning</div><h2 style="margin-top:4px">Plans</h2></div><button type="button" class="btn" data-act="new-plan">+ New</button></div>
+    <div class="chips" style="margin-top:12px">${[['upcoming',`Upcoming (${up.length})`],['past',`Past (${past.length})`]].map(([k,l])=>`<button type="button" class="chip ${ui.plans.show===k?'on':''}" data-act="plans-show" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="list">${list.length?list.map(card).join(''):`<div class="empty">${ui.plans.show==='upcoming'?'No upcoming plans. Tap <b>New</b> to plan a class.':'No past plans yet.'}</div>`}</div></div>`;
+}
+function planSheet(p,dupe){
+  const isNew=!p||dupe;const base=p||{date:iso(),classId:'',title:'',sections:{},notes:''};
+  const date=dupe?iso():base.date;
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'New plan':'Class plan'}</div><h2 style="font-size:26px">${isNew?(dupe?'Copy of plan':'Plan a class'):esc(base.title||'Class plan')}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+    <form id="planForm" class="stack" data-id="${isNew?'':base.id}">
+      <div class="grid2"><label>Date<input type="date" name="date" value="${date}" required></label>
+        <label>Class<select name="classId"><option value="">Any class</option>${state.classes.map(c=>`<option value="${c.id}" ${base.classId===c.id?'selected':''}>${esc(DAYS[c.day])} ${esc(c.time)} · ${esc(c.name)} · ${esc(venueName(c.venueId))}</option>`).join('')}</select></label></div>
+      <label>Theme / title<input name="title" value="${esc(base.title)}" placeholder="e.g. Kicking combinations, Heian Shodan" autocomplete="off"></label>
+      ${PLAN_SECTIONS.map(([k,l])=>`<label>${l}<textarea name="s_${k}" placeholder="${l}…" style="min-height:64px">${esc(base.sections?.[k]||'')}</textarea></label>`).join('')}
+      <label>Notes<textarea name="notes">${esc(base.notes||'')}</textarea></label>
+      <div class="btns"><button type="submit" class="btn">${isNew?'Save plan':'Save changes'}</button>
+        ${isNew?'':`<button type="button" class="btn ghost" data-act="dupe-plan" data-id="${base.id}">Duplicate</button><button type="button" class="btn danger" data-act="delete-plan" data-id="${base.id}">Delete</button>`}</div>
+    </form>`;
+}
+function openPlan(id,dupe){openSheet(planSheet(id?state.plans.find(p=>p.id===id):null,dupe));
+  $('#planForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
+    const data={date:fd.get('date')||iso(),classId:fd.get('classId')||'',title:String(fd.get('title')||'').trim(),notes:String(fd.get('notes')||'').trim(),sections:Object.fromEntries(PLAN_SECTIONS.map(([k])=>[k,String(fd.get('s_'+k)||'').trim()]))};
+    if(f.dataset.id)Object.assign(state.plans.find(p=>p.id===f.dataset.id),data);else state.plans.push({id:uid('p'),...data});
+    save();closeSheet();toast('Plan saved');render()});
+}
+
+/* ---------- MERCH ---------- */
+function viewMerch(){
+  const items=state.merch.items,orders=state.merch.orders.slice().sort((a,b)=>(a.status==='given')-(b.status==='given')||b.date.localeCompare(a.date));
+  const open=orders.filter(o=>o.status!=='given'),done=orders.filter(o=>o.status==='given').slice(0,10);
+  const itemName=id=>items.find(i=>i.id===id)?.name||'Removed item';
+  const orow=o=>{const s=studentById(o.studentId);return `<div class="row">${s?avatar(s):'<span class="avatar">?</span>'}<div class="rmain"><div class="rname">${esc(s?.name||'Removed student')}</div><div class="rmeta"><span>${o.qty>1?o.qty+' × ':''}${esc(itemName(o.itemId))}${o.size?` · ${esc(o.size)}`:''}</span><span>${fmt(o.date)}</span></div></div>
+    ${o.status==='given'?`<span class="badge inactive">Handed out</span>`:`<button type="button" class="btn sm" data-act="order-given" data-id="${o.id}">Hand out</button>`}<button type="button" class="close" style="width:32px;height:32px;font-size:12px" data-act="order-del" data-id="${o.id}" aria-label="Delete order">✕</button></div>`};
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Stock</div><h2 style="margin-top:4px">Merch</h2></div><button type="button" class="btn" data-act="new-item">+ Item</button></div>
+    ${items.length?items.map(it=>`<div class="row" style="display:block;margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div class="rname">${esc(it.name)}</div>
+      <div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="edit-item" data-id="${it.id}">Edit</button></div></div>
+      <div class="stock">${Object.entries(it.stock).map(([sz,n])=>`<div class="sz"><em>${esc(sz)}</em><button type="button" data-act="stock" data-id="${it.id}" data-sz="${esc(sz)}" data-d="-1">−</button><b class="${n<=0?'out':n<=2?'low':''}">${n}</b><button type="button" data-act="stock" data-id="${it.id}" data-sz="${esc(sz)}" data-d="1">+</button></div>`).join('')}</div></div>`).join('')
+      :'<div class="empty">No merch yet. Add items like gis, belts, T-shirts or gloves, with stock per size.</div>'}
+  </div>
+  <div class="card">
+    <div class="head"><div><div class="eyebrow">${open.length} to hand out</div><h3 style="margin-top:4px">Orders</h3></div>${items.length&&state.students.length?'<button type="button" class="btn secondary sm" data-act="new-order">+ Order</button>':''}</div>
+    <div class="list">${open.length?open.map(orow).join(''):'<div class="empty" style="padding:14px">No orders waiting.</div>'}</div>
+    ${done.length?`<div class="sect">Recently handed out<span>${done.length}</span></div><div class="list">${done.map(orow).join('')}</div>`:''}
+  </div>`;
+}
+function itemSheet(it){
+  const isNew=!it;it=it||{name:'',stock:{'XS':0,'S':0,'M':0,'L':0,'XL':0}};
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Merch</div><h2 style="font-size:26px">${isNew?'New item':esc(it.name)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <form id="itemForm" class="stack" data-id="${isNew?'':it.id}">
+    <label>Item name<input name="name" value="${esc(it.name)}" placeholder="e.g. Club gi" required autocomplete="off"></label>
+    <label>Sizes <span class="muted">(comma separated)</span><input name="sizes" value="${esc(Object.keys(it.stock).join(', '))}" placeholder="e.g. 110, 120, 130 or One size"></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Add item':'Save'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="delete-item" data-id="${it.id}">Delete item</button>`}</div>
+  </form>`;
+}
+function orderSheet(){
+  const items=state.merch.items;
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Merch</div><h2 style="font-size:26px">New order</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <form id="orderForm" class="stack">
+    <label>Student<select name="studentId">${state.students.filter(s=>s.active).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+    <div class="grid3"><label>Item<select name="itemId" id="orderItem">${items.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></label>
+      <label>Size<select name="size" id="orderSize"></select></label><label>Qty<input name="qty" type="number" min="1" value="1"></label></div>
+    <div class="btns"><button type="submit" class="btn">Add order</button></div>
+  </form>`;
+}
+
+/* ---------- SETTINGS ---------- */
+function settingsSheet(){
+  let meta={};try{meta=JSON.parse(localStorage.getItem(BACKUP_META_KEY)||'{}')||{}}catch(e){}
+  const last=meta.lastBackup?new Date(meta.lastBackup):null,now=new Date();
+  const due=now.getDate()>=8&&(!last||last.getMonth()!==now.getMonth()||last.getFullYear()!==now.getFullYear());
+  const cls=state.classes.slice().sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time));
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Coaching OS</div><h2 style="font-size:26px">Settings</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+
+  <div class="eyebrow" style="margin-top:6px">Venues</div>
+  <div class="list">${state.venues.map(v=>`<div class="row"><div class="rmain"><div class="rname">${esc(v.name)}</div><div class="rmeta">${state.students.filter(s=>s.venueIds.includes(v.id)).length} students · ${state.classes.filter(c=>c.venueId===v.id).length} classes</div></div>
+    <button type="button" class="btn ghost sm" data-act="rename-venue" data-id="${v.id}">Rename</button><button type="button" class="btn danger sm" data-act="delete-venue" data-id="${v.id}">✕</button></div>`).join('')}</div>
+  <div style="display:flex;gap:8px;margin-top:10px"><input id="newVenue" placeholder="New venue name" style="margin:0" autocomplete="off"><button type="button" class="btn secondary" data-act="add-venue">Add</button></div>
+
+  <div class="eyebrow" style="margin-top:24px">Weekly timetable</div>
+  <div class="list">${cls.length?cls.map(c=>`<div class="row"><div class="ctime" style="font-size:20px;min-width:52px">${esc(c.time)}</div><div class="rmain"><div class="rname">${esc(c.name)}</div><div class="rmeta">${DAYS[c.day]} · ${esc(venueName(c.venueId))} · ${Number(c.duration)||60} min</div></div><button type="button" class="btn danger sm" data-act="delete-class" data-id="${c.id}">✕</button></div>`).join(''):'<div class="sub" style="font-size:13px">No classes yet.</div>'}</div>
+  <div class="card" style="margin-top:10px;padding:14px">
+    <div class="grid2"><label>Class name<input id="ncName" placeholder="e.g. Juniors" autocomplete="off"></label><label>Venue<select id="ncVenue">${state.venues.map(v=>`<option value="${v.id}">${esc(v.name)}</option>`).join('')}</select></label></div>
+    <div class="grid3" style="margin-top:10px"><label>Day<select id="ncDay">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></label><label>Start<input type="time" id="ncTime" value="18:00"></label><label>Minutes<input type="number" id="ncDur" value="60" min="15" step="15"></label></div>
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn secondary" data-act="add-class">Add class</button></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:24px">Security</div>
+  <div class="list">
+    <div class="row"><div class="rmain"><div class="rname">PIN lock</div><div class="rmeta">${state.settings.pinHash?'On · asks for your PIN when you open the app':'Off'}</div></div>
+      ${state.settings.pinHash?'<button type="button" class="btn ghost sm" data-act="change-pin">Change</button><button type="button" class="btn danger sm" data-act="remove-pin">Remove</button>':'<button type="button" class="btn sm" data-act="set-pin">Set PIN</button>'}</div>
+    ${state.settings.pinHash?`<label class="row" style="display:flex">Lock after leaving the app<select id="autoLock" style="width:auto;margin:0 0 0 auto">${[[0,'Immediately'],[1,'1 min'],[5,'5 min'],[15,'15 min'],[-1,'Never']].map(([v,l])=>`<option value="${v}" ${Number(state.settings.autoLockMin)===v?'selected':''}>${l}</option>`).join('')}</select></label>`:''}
+  </div>
+  <div class="sub" style="font-size:12px;margin-top:8px;line-height:1.45">The PIN keeps people out of the app. Your phone's passcode is still the main protection for the data. Encryption can be added later.</div>
+
+  <div class="eyebrow" style="margin-top:24px">Check-in reminder</div>
+  <label class="row" style="display:flex">Flag students not seen for<select id="readyDays" style="width:auto;margin:0 0 0 auto">${[7,14,21,28].map(d=>`<option value="${d}" ${state.settings.readyDays===d?'selected':''}>${d} days</option>`).join('')}</select></label>
+
+  <div class="eyebrow" style="margin-top:24px">Data backup</div>
+  <div class="row" style="${due?'border-color:rgba(255,178,61,.5);background:rgba(255,178,61,.08)':''}"><div class="rmain"><div class="rname">${due?'Backup due':'Last backup'}</div><div class="rmeta">${last?last.toLocaleDateString('en-GB'):'Never'} · monthly on the 8th</div></div></div>
+  <div class="btns"><button type="button" class="btn secondary" data-act="export">Export backup</button><button type="button" class="btn ghost" data-act="import">Restore backup</button></div>
+  <input type="file" id="backupFile" accept=".json,application/json" style="display:none">
+  <div class="sub" style="font-size:12px;margin-top:8px;line-height:1.45">Everything is stored only on this device. Save backups somewhere private, such as your own iCloud Drive. To use the app on another device, restore a backup there.</div>
+
+  <div class="eyebrow" style="margin-top:24px;color:var(--bad)">Danger zone</div>
+  <div class="btns"><button type="button" class="btn danger" data-act="wipe">Delete all data</button></div>`;
+}
+function openSettings(){openSheet(settingsSheet());
+  $('#autoLock')?.addEventListener('change',e=>{state.settings.autoLockMin=Number(e.target.value);save();toast('Saved')});
+  $('#readyDays')?.addEventListener('change',e=>{state.settings.readyDays=Number(e.target.value);save();toast('Saved');render()});
+  $('#backupFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)restoreBackup(f);e.target.value=''});
+}
+function exportBackup(){
+  const payload={format:'Coaching OS Backup',version:1,exportedAt:new Date().toISOString(),appData:state};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`Coaching-OS-Backup-${iso()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  localStorage.setItem(BACKUP_META_KEY,JSON.stringify({lastBackup:new Date().toISOString()}));toast('Backup exported');openSettings();
+}
+function restoreBackup(file){
+  const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p?.format!=='Coaching OS Backup'||!p.appData)throw 0;
+    if(!confirm('Restore this backup? Everything currently in Coaching OS on this device will be replaced.'))return;
+    state=normalise(p.appData);save();sessionStorage.setItem(UNLOCK_KEY,String(Date.now()));location.reload()}catch(e){toast('Not a valid Coaching OS backup')}};r.readAsText(file);
+}
+
+/* ---------- sheet ---------- */
+function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').classList.add('open');document.body.style.overflow='hidden'}
+function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow=''}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('#settingsBtn').addEventListener('click',openSettings);
+
+/* ---------- actions (event delegation) ---------- */
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.act==='profile-check'){const s=studentById(t.dataset.id);s.checks[t.dataset.k]=t.checked;save();openStudent(s.id);render()}
+  if(t.id==='orderItem')fillSizes();
+});
+function fillSizes(){const it=state.merch.items.find(i=>i.id===$('#orderItem').value);$('#orderSize').innerHTML=Object.entries(it?.stock||{}).map(([s,n])=>`<option value="${esc(s)}">${esc(s)} (${n} in stock)</option>`).join('')}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.act==='toggle-present'){e.preventDefault();togglePresent(e.target.dataset.id,e.target)}});
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,id=el.dataset.id;
+  switch(a){
+    case 'close-sheet':closeSheet();break;
+    case 'open-settings':openSettings();break;
+    case 'open-register':ui.reg.session=el.dataset.session;ui.reg.date=el.dataset.date;ui.reg.q='';go('register');break;
+    case 'new-student':openStudent(null);break;
+    case 'open-student':openStudent(id);break;
+    case 'stu-venue':ui.stu.venue=el.dataset.v;render();break;
+    case 'stu-show':ui.stu.show=el.dataset.v;render();break;
+    case 'delete-student':{const s=studentById(id);if(!confirm(`Delete ${s.name}? Their attendance, grading history and orders are removed too. This can't be undone.`))return;
+      state.students=state.students.filter(x=>x.id!==id);for(const k of Object.keys(state.attendance)){state.attendance[k]=state.attendance[k].filter(x=>x!==id);if(!state.attendance[k].length)delete state.attendance[k]}
+      state.gradings=state.gradings.filter(g=>g.studentId!==id);state.merch.orders=state.merch.orders.filter(o=>o.studentId!==id);save();closeSheet();toast('Student deleted');render();break}
+    case 'toggle-present':togglePresent(id,el);break;
+    case 'reg-others':ui.reg.others=!ui.reg.others;$('#regList').innerHTML=registerListHtml();break;
+    case 'reg-add':openSheet(studentForm(null));{const f=$('#stuForm');f.dataset.markSession=ui.reg.session;f.dataset.markDate=ui.reg.date;const vid=sessionVenue(ui.reg.session);f.querySelectorAll('input[name=venue]').forEach(i=>i.checked=i.value===vid)}bindStudentForm();break;
+    case 'check':{const s=studentById(id);s.checks[el.dataset.k]=!s.checks[el.dataset.k];save();const wasReady=checksDone(s)===CHECKS.length;render();if(wasReady)toast(`${s.name} is ready to grade`);break}
+    case 'grade-venue':ui.grade.venue=el.dataset.v;render();break;
+    case 'grade-mode':ui.grade.select=!ui.grade.select;ui.grade.sel.clear();render();break;
+    case 'grade-sel':ui.grade.sel.has(id)?ui.grade.sel.delete(id):ui.grade.sel.add(id);render();break;
+    case 'grade-sel-ready':state.students.filter(s=>s.active&&isReady(s)&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue))).forEach(s=>ui.grade.sel.add(s.id));render();break;
+    case 'grade-confirm':if(ui.grade.sel.size)openSheet(gradingSheet());break;
+    case 'grade-do':{const date=$('#gradeDate').value||iso(),n=ui.grade.sel.size;promote([...ui.grade.sel],date);ui.grade.sel.clear();ui.grade.select=false;closeSheet();render();toast(`${n} student${n>1?'s':''} graded 🥋`);break}
+    case 'promote-one':{const s=studentById(id);if(!confirm(`Grade ${s.name} to ${BELTS[(s.belt|0)+1].n} today?`))return;promote([id],iso());closeSheet();render();toast(`${s.name} graded 🥋`);break}
+    case 'new-plan':openPlan(null);break;
+    case 'open-plan':openPlan(id);break;
+    case 'dupe-plan':openPlan(id,true);break;
+    case 'delete-plan':if(confirm('Delete this plan?')){state.plans=state.plans.filter(p=>p.id!==id);save();closeSheet();render()}break;
+    case 'plans-show':ui.plans.show=el.dataset.v;render();break;
+    case 'new-item':case 'edit-item':{openSheet(itemSheet(id?state.merch.items.find(i=>i.id===id):null));
+      $('#itemForm').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,fd=new FormData(f),name=String(fd.get('name')||'').trim();if(!name)return;
+        const sizes=String(fd.get('sizes')||'').split(',').map(s=>s.trim()).filter(Boolean);const list=sizes.length?sizes:['One size'];
+        if(f.dataset.id){const it=state.merch.items.find(i=>i.id===f.dataset.id);it.name=name;const st={};list.forEach(s=>st[s]=it.stock[s]||0);it.stock=st}
+        else state.merch.items.push({id:uid('m'),name,stock:Object.fromEntries(list.map(s=>[s,0]))});
+        save();closeSheet();render()});break}
+    case 'delete-item':if(confirm('Delete this item? Orders for it stay in the list.')){state.merch.items=state.merch.items.filter(i=>i.id!==id);save();closeSheet();render()}break;
+    case 'stock':{const it=state.merch.items.find(i=>i.id===id);it.stock[el.dataset.sz]=Math.max(0,(it.stock[el.dataset.sz]||0)+Number(el.dataset.d));save();render();break}
+    case 'new-order':openSheet(orderSheet());fillSizes();$('#orderForm').addEventListener('submit',ev=>{ev.preventDefault();const fd=new FormData(ev.target);
+      state.merch.orders.push({id:uid('o'),studentId:fd.get('studentId'),itemId:fd.get('itemId'),size:fd.get('size')||'',qty:Math.max(1,Number(fd.get('qty'))||1),status:'ordered',date:iso()});save();closeSheet();render();toast('Order added')});break;
+    case 'order-given':{const o=state.merch.orders.find(x=>x.id===id),it=state.merch.items.find(i=>i.id===o.itemId);
+      if(it&&o.size in it.stock){if(it.stock[o.size]<o.qty&&!confirm(`Only ${it.stock[o.size]} ${o.size} in stock. Hand out anyway?`))return;it.stock[o.size]=Math.max(0,it.stock[o.size]-o.qty)}
+      o.status='given';o.givenDate=iso();save();render();toast('Handed out · stock updated');break}
+    case 'order-del':if(confirm('Delete this order?')){state.merch.orders=state.merch.orders.filter(o=>o.id!==id);save();render()}break;
+    case 'add-venue':{const n=$('#newVenue').value.trim();if(!n)return;state.venues.push({id:uid('v'),name:n});save();openSettings();render();break}
+    case 'rename-venue':{const v=state.venues.find(x=>x.id===id),n=prompt('Venue name',v.name);if(n&&n.trim()){v.name=n.trim();save();openSettings();render()}break}
+    case 'delete-venue':{const v=state.venues.find(x=>x.id===id),nc=state.classes.filter(c=>c.venueId===id).length;
+      if(!confirm(`Delete ${v.name}?${nc?` Its ${nc} class${nc>1?'es':''} will be removed from the timetable.`:''} Students and past registers are kept.`))return;
+      state.venues=state.venues.filter(x=>x.id!==id);state.classes=state.classes.filter(c=>c.venueId!==id);state.students.forEach(s=>s.venueIds=s.venueIds.filter(x=>x!==id));save();openSettings();render();break}
+    case 'add-class':{const name=$('#ncName').value.trim();if(!name){toast('Give the class a name');return}
+      state.classes.push({id:uid('c'),name,venueId:$('#ncVenue').value,day:Number($('#ncDay').value),time:$('#ncTime').value||'18:00',duration:Number($('#ncDur').value)||60});save();openSettings();render();toast('Class added');break}
+    case 'delete-class':if(confirm('Remove this class from the timetable? Past registers are kept.')){state.classes=state.classes.filter(c=>c.id!==id);save();openSettings();render()}break;
+    case 'set-pin':case 'change-pin':closeSheet();showLock({step:'new'});break;
+    case 'remove-pin':if(confirm('Remove the PIN lock?')){state.settings.pinHash=null;state.settings.pinSalt=null;save();openSettings();toast('PIN removed')}break;
+    case 'export':exportBackup();break;
+    case 'import':$('#backupFile').click();break;
+    case 'wipe':if(confirm('Delete ALL Coaching OS data on this device? Export a backup first if you might need it.')&&prompt('Type DELETE to confirm')==='DELETE'){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}break;
+  }
+});
+
+/* ---------- boot ---------- */
+(function boot(){
+  const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('cos_splash')==='1';sessionStorage.setItem('cos_splash','1')}catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)sp.remove();
+  else{setTimeout(()=>sp.classList.add('out'),1300);setTimeout(()=>sp.remove(),1800);sp.addEventListener('click',()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)})}
+  render();
+  if(needsLock())showLock();
+})();
+</script>
+</body>
+</html>
