@@ -354,6 +354,12 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .belt-grp[open]>summary .dd-car{transform:rotate(180deg)}
 
 /* Payments */
+.bd-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.bd-table th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;padding:4px 4px 6px;font-weight:800}
+.bd-table th:first-child,.bd-table td:first-child{text-align:left}
+.bd-table td{text-align:right;padding:7px 4px;border-top:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.bd-table td:first-child{white-space:normal}.bd-table td small{display:block;color:var(--muted);font-size:11px}
+.bd-table tr.tot td{font-weight:900;color:#fff;border-top:2px solid var(--line)}
 #payList{grid-template-columns:minmax(0,1fr)}#payList .row{min-width:0}.pay-row .rname{overflow-wrap:anywhere}
 .pay-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pay-stats b{font-size:clamp(19px,6vw,26px)!important;white-space:nowrap}
 .pay-row{gap:10px}.pay-row .rmain{flex:1;min-width:0}.pay-row>:last-child{flex:none}
@@ -879,7 +885,7 @@ function studentForm(s){
     <div class="grid2"><label>Parent / guardian <span class="muted">(optional)</span><input name="guardian" value="${esc(s.guardian||'')}" autocomplete="off"></label>
       <label>Contact number <span class="muted">(optional)</span><input name="phone" type="tel" value="${esc(s.phone||'')}" autocomplete="off"></label></div>
     <div><div class="flabel">Payment option</div>
-      <div class="chips plan-chips" id="stuPlan">${[['s1','1× a week'],['su','Unlimited'],['f1','Family 1× a week'],['fu','Family unlimited'],['none',"Doesn't pay"]].map(([k,l])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="plan" value="${k}" ${planOf(s)===k?'checked':''}><span>${l}${k!=='none'&&planPrice(k)?` <small class="muted">${gbp(planPrice(k))}</small>`:''}</span></label>`).join('')}</div></div>
+      <div class="chips plan-chips" id="stuPlan">${[['s1','1× a week'],['su','Unlimited'],['f1','Family 1× a week'],['fu','Family unlimited'],['nj','Mini Ninjas'],['none',"Doesn't pay"]].map(([k,l])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="plan" value="${k}" ${planOf(s)===k?'checked':''}><span>${l}${k!=='none'&&planPrice(k)?` <small class="muted">${gbp(planPrice(k))}</small>`:''}</span></label>`).join('')}</div></div>
     <div id="famWrap" style="display:${planOf(s)[0]==='f'?'block':'none'}"><div class="flabel">Which family <span>· by surname</span></div>
       <div class="chips" id="famChips">${(()=>{const sur=(s.name||'').trim().split(' ').slice(-1)[0]||'',fams=[...new Set(state.students.filter(x=>x.id!==s.id&&x.active!==false&&isFam(x)).map(x=>String(x.family).trim()))].sort((a,b)=>a.localeCompare(b)),cur=String(s.family||'').trim()||sur;
         const list=[...new Set([...(sur?[sur]:[]),...fams.filter(f=>sur&&f.toLowerCase()===sur.toLowerCase()?false:true)])];
@@ -910,6 +916,7 @@ function profileReqs(s){if(s.ninja)return `<div class="ninja-note"><b>Mini Ninja
 function openStudent(id){openSheet(studentForm(id?studentById(id):null));bindStudentForm()}
 function bindStudentForm(){
   const f=$('#stuForm');if(!f)return;
+  f.querySelector('[name=ninja]')?.addEventListener('change',e=>{const cur=f.querySelector('[name=plan]:checked')?.value;if(e.target.checked&&cur==='s1')f.querySelector('[name=plan][value=nj]').checked=true;if(!e.target.checked&&cur==='nj')f.querySelector('[name=plan][value=s1]').checked=true});
   $('#stuPlan')?.addEventListener('change',e=>{$('#famWrap').style.display=e.target.value[0]==='f'?'block':'none'});
   {let touched=false;const pickSur=()=>{if(touched)return;const sur=(f.querySelector('[name=name]').value||'').trim().split(' ').slice(-1)[0].toLowerCase();if(!sur)return;
     const r=[...f.querySelectorAll('[name=famPick]')].find(x=>x.value.toLowerCase()===sur);if(r)r.checked=true;else{const o=f.querySelector('[name=famPick][value=__other]');o.checked=true;$('#famOther').style.display='block';$('#famOther').value=(f.querySelector('[name=name]').value||'').trim().split(' ').slice(-1)[0]}};
@@ -918,7 +925,7 @@ function bindStudentForm(){
   f.addEventListener('submit',e=>{
     e.preventDefault();const fd=new FormData(f),name=String(fd.get('name')||'').trim();if(!name){toast('Add a name');return}
     const data={name,belt:Number(fd.get('belt'))||0,joined:fd.get('joined')||'',venueIds:fd.getAll('venue'),guardian:String(fd.get('guardian')||'').trim(),phone:String(fd.get('phone')||'').trim(),notes:String(fd.get('notes')||'').trim()};
-    {const pl=fd.get('plan')||'s1';data.paysMonthly=pl!=='none';if(pl!=='none')data.plan=pl;const fp=fd.get('famPick');data.family=fp&&fp!=='__other'?fp:String(fd.get('family')||'').trim();if(pl[0]==='f'&&!data.family)data.family=name.split(' ').slice(-1)[0];if(pl[0]!=='f')data.family=''}
+    {let pl=fd.get('plan')||'s1';if(pl==='nj'&&fd.get('ninja')!=='on')pl='s1';data.paysMonthly=pl!=='none';if(pl!=='none')data.plan=pl;const fp=fd.get('famPick');data.family=fp&&fp!=='__other'?fp:String(fd.get('family')||'').trim();if(pl[0]==='f'&&!data.family)data.family=name.split(' ').slice(-1)[0];if(pl[0]!=='f')data.family=''}
     data.fee=fd.get('fee')===''||fd.get('fee')==null?null:Number(fd.get('fee'));
     data.ninja=fd.get('ninja')==='on';if(data.ninja)data.belt=0;
     if(f.dataset.id){const s=studentById(f.dataset.id);Object.assign(s,data,{active:fd.get('active')==='on'});toast('Saved')}
@@ -1339,9 +1346,9 @@ function gbp(n){n=Number(n)||0;return '£'+(Number.isInteger(n)?n:n.toFixed(2))}
 function ym(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
 function ymLabel(k){const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1,12).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
 function ymShift(k,n){const [y,m]=k.split('-').map(Number);return ym(new Date(y,m-1+n,1,12))}
-const PLANS=[['s1','One student – once a week'],['su','One student – unlimited'],['f1','Family – once a week'],['fu','Family – unlimited']];
-const PLAN_SHORT={s1:'1× week',su:'Unlimited',f1:'Family 1× week',fu:'Family unlimited'};
-function planOf(s){return s.paysMonthly===false?'none':(s.plan||'s1')}
+const PLANS=[['s1','One student – once a week'],['su','One student – unlimited'],['f1','Family – once a week'],['fu','Family – unlimited'],['nj','Mini Ninjas']];
+const PLAN_SHORT={s1:'1× week',su:'Unlimited',f1:'Family 1× week',fu:'Family unlimited',nj:'Mini Ninjas'};
+function planOf(s){if(s.paysMonthly===false)return 'none';const p=s.plan||'s1';if(s.ninja&&p==='s1')return 'nj';if(!s.ninja&&p==='nj')return 's1';return p}
 function planPrice(k){const p=state.settings.planPrices||{};return Number(p[k])||(k==='s1'?Number(state.settings.monthlyFee)||0:0)}
 function pricesSet(){return PLANS.some(([k])=>planPrice(k))}
 function isFam(s){return planOf(s)[0]==='f'&&String(s.family||'').trim()}
@@ -1370,7 +1377,8 @@ function monthlyView(tabs){
   const M=ui.money,k=M.month,q=M.q.trim().toLowerCase();
   const all=units().filter(u=>M.venue==='all'||u.members.some(s=>s.venueIds.includes(M.venue)));
   const paid=all.filter(u=>payFor(k,u.key)),unpaid=all.filter(u=>!payFor(k,u.key));
-  const expected=all.reduce((a,u)=>a+u.fee,0),received=paid.reduce((a,u)=>a+(Number(payFor(k,u.key).amount)||0),0);
+  const expected=all.reduce((a,u)=>a+u.fee,0),received=paid.reduce((a,u)=>a+(Number(payFor(k,u.key).amount)||0),0),outstanding=unpaid.reduce((a,u)=>a+u.fee,0);
+  const bd=[...PLANS.map(([p])=>[p,{s1:'1× a week',su:'Unlimited',f1:'Family 1× a week',fu:'Family unlimited',nj:'Mini Ninjas'}[p]])].map(([p,l])=>{const us=all.filter(u=>u.plan===p),pd=us.filter(u=>payFor(k,u.key));return {l,n:us.length,kids:us.reduce((a,u)=>a+u.members.length,0),price:planPrice(p),custom:us.filter(u=>u.fee!==planPrice(p)).length,due:us.reduce((a,u)=>a+u.fee,0),rec:pd.reduce((a,u)=>a+(Number(payFor(k,u.key).amount)||0),0),out:us.filter(u=>!payFor(k,u.key)).reduce((a,u)=>a+u.fee,0),paid:pd.length}}).filter(r=>r.n);
   const list=(M.show==='paid'?paid:M.show==='unpaid'?unpaid:all).filter(u=>!q||u.name.toLowerCase().includes(q)||(u.fam&&'family'.startsWith(q))||u.members.some(s=>s.name.toLowerCase().includes(q)));
   const row=u=>{const p=payFor(k,u.key),s=u.members[0],ow=p?[]:owedMonths(u);
     return `<div class="row pay-row ${p?'paid':''}">${u.fam?`<div class="fam-av">${u.members.slice(0,3).map(m=>avatar(m)).join('')}</div>`:avatar(s)}<div class="rmain"><div class="rname">${esc(u.name)}</div>
@@ -1380,8 +1388,14 @@ function monthlyView(tabs){
     <div class="head"><div><div class="eyebrow">Payments</div><h2 style="margin-top:4px">${ymLabel(k)}</h2></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="1">›</button></div></div>
     ${tabs}
     ${pricesSet()?'':`<div class="prep-warn" style="margin-top:12px;border-color:rgba(255,178,61,.5);background:rgba(255,178,61,.08);color:#ffdca3"><b>Set your prices</b> for each payment option so the app knows what's due.<div style="margin-top:8px"><button type="button" class="btn sm" data-act="open-settings">Open Settings</button></div></div>`}
-    <div class="pay-stats"><div><b>${gbp(received)}</b><span>received</span></div><div><b>${gbp(Math.max(0,expected-received))}</b><span>outstanding</span></div><div><b>${paid.length}/${all.length}</b><span>paid</span></div></div>
-    <div class="lv-bar" style="margin-top:10px"><span style="width:${expected?Math.min(100,received/expected*100):0}%;background:linear-gradient(90deg,#2fb36b,var(--ok))"></span></div>
+    <div class="pay-stats"><div><b>${gbp(received)}</b><span>received</span></div><div><b>${gbp(outstanding)}</b><span>outstanding</span></div><div><b>${paid.length}/${all.length}</b><span>paid</span></div></div>
+    <div class="lv-bar" style="margin-top:10px"><span style="width:${expected?Math.min(100,(expected-outstanding)/expected*100):0}%;background:linear-gradient(90deg,#2fb36b,var(--ok))"></span></div>
+    <details class="msg-group pay-bd" style="margin-top:12px"><summary><div><b>Breakdown by payment option</b><span>Expected ${gbp(expected)} · received ${gbp(received)} · outstanding ${gbp(outstanding)}</span></div></summary>
+      <table class="bd-table"><thead><tr><th>Option</th><th>Payers</th><th>Due</th><th>Received</th><th>Owed</th></tr></thead><tbody>
+      ${bd.map(r=>`<tr><td><b>${esc(r.l)}</b><small>${r.n} × ${gbp(r.price)}${r.kids>r.n?` · ${r.kids} students`:''}${r.custom?` · ${r.custom} own fee`:''}</small></td><td>${r.paid}/${r.n}</td><td>${gbp(r.due)}</td><td>${gbp(r.rec)}</td><td style="color:${r.out?'var(--warn)':'var(--ok)'}">${gbp(r.out)}</td></tr>`).join('')}
+      <tr class="tot"><td><b>Total</b></td><td>${paid.length}/${all.length}</td><td>${gbp(expected)}</td><td>${gbp(received)}</td><td>${gbp(outstanding)}</td></tr></tbody></table>
+      ${received!==expected-outstanding?`<div class="sub" style="font-size:12px;margin-top:8px;line-height:1.4">Received differs from the standard price by ${gbp(Math.abs(received-(expected-outstanding)))} – someone paid a different amount than their fee. Outstanding only counts people who haven't paid at all.</div>`:''}
+    </details>
     ${(()=>{const n=units().filter(u=>owedMonths(u).length).length;return n?`<button type="button" class="btn secondary" style="width:100%;margin-top:14px" data-act="remind-all" data-v="monthly">💬 Message outstanding payments (${n})</button>`:''})()}
     <div class="chips" style="margin-top:14px">${[['unpaid',`Unpaid (${unpaid.length})`],['paid',`Paid (${paid.length})`],['all','All']].map(([v,l])=>`<button type="button" class="chip ${M.show===v?'on':''}" data-act="pay-show" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="chips" style="margin-top:6px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([v,l])=>`<button type="button" class="chip ${M.venue===v?'on':''}" data-act="pay-venue" data-v="${v}">${esc(l)}</button>`).join('')}</div>
@@ -2028,7 +2042,7 @@ function loadDemo(){
   for(let d=-7;d<=6;d++){const date=addDays(today,d);classes.filter(c=>c.day===dow(date)).forEach(c=>{const g=generatePlan(c.id,iso(date));if(g)state.plans.push({id:uid('p'),...g,demo:true})})}
   // payments + 1-1s
   state.settings.monthlyFee=state.settings.monthlyFee||35;state.settings.oneToOneFee=state.settings.oneToOneFee||30;
-  state.settings.planPrices=state.settings.planPrices||{s1:35,su:50,f1:60,fu:85};
+  state.settings.planPrices=state.settings.planPrices||{s1:35,su:50,f1:60,fu:85,nj:25};
   students.forEach(s=>{const r=rnd();s.plan=r<.55?'s1':'su'});
   {const byLast={};students.forEach(s=>{const l=s.name.split(' ').slice(-1)[0];(byLast[l]=byLast[l]||[]).push(s)});let n=0;
    Object.entries(byLast).forEach(([l,ss])=>{if(ss.length>1&&n<6){n++;const pl=n%2?'f1':'fu';ss.slice(0,3).forEach(s=>{s.plan=pl;s.family=l})}})}
