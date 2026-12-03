@@ -354,6 +354,15 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .belt-grp[open]>summary .dd-car{transform:rotate(180deg)}
 
 /* Payments */
+#payList{grid-template-columns:minmax(0,1fr)}#payList .row{min-width:0}.pay-row .rname{overflow-wrap:anywhere}
+.pay-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pay-stats b{font-size:clamp(19px,6vw,26px)!important;white-space:nowrap}
+.pay-row{gap:10px}.pay-row .rmain{flex:1;min-width:0}.pay-row>:last-child{flex:none}
+.pay-row .rmeta{flex-wrap:wrap}.pay-row .btn.sm{padding-left:12px;padding-right:12px}
+.fam-av>*{width:36px!important;height:36px!important;min-width:36px!important;font-size:12px!important}.fam-av>*:not(:first-child){margin-left:-18px!important}
+.fam-av{display:flex;flex:none}.fam-av>*:not(:first-child){margin-left:-14px}
+.fam-names{font-size:12px;color:#e8ddd5;margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.bdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;border:1px solid rgba(255,255,255,.35);vertical-align:middle}
+.plan-tag{color:#ffb38a!important;font-weight:800}
 .msg-group{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:12px}
 .msg-group summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .msg-group summary::-webkit-details-marker{display:none}
@@ -795,7 +804,7 @@ function viewHome(){
     <button type="button" class="stat" data-tab="grading"><div class="stat-v" style="color:${ready.length?'var(--ok)':'#fff'}">${ready.length}</div><div class="stat-k">Ready to grade</div></button>
     <button type="button" class="stat" data-tab="merch"><div class="stat-v">${openOrders}</div><div class="stat-k">Merch to hand out</div></button>
   </div>
-  ${(()=>{const u=unpaidNow();if(!u.length||!Number(state.settings.monthlyFee))return '';const amt=u.reduce((a,s)=>a+feeOf(s),0);
+  ${(()=>{const u=unpaidNow();if(!u.length||!pricesSet())return '';const amt=u.reduce((a,x)=>a+x.fee,0);
     return `<button type="button" class="card pay-alert" style="margin-top:14px" data-act="goto-pay"><div><div class="eyebrow">Payments · ${ymLabel(ym())}</div><h3 style="margin-top:4px">${u.length} not paid yet</h3><div class="sub" style="font-size:13px;margin-top:2px">${gbp(amt)} outstanding · tap to chase</div></div><span class="bg-n" style="color:var(--warn)">${u.length}</span></button>`})()}
   ${(()=>{const open=state.merch.orders.filter(o=>o.status!=='given').sort((a,b)=>a.date.localeCompare(b.date));if(!open.length)return '';
     const itemName=id=>state.merch.items.find(i=>i.id===id)?.name||'Removed item';
@@ -869,15 +878,22 @@ function studentForm(s){
     <div><div class="sub" style="font-size:12px;font-weight:700">Venues</div><div class="chips" style="margin-top:7px">${state.venues.map(v=>`<label class="tog" style="padding:9px 12px"><input type="checkbox" name="venue" value="${v.id}" ${s.venueIds.includes(v.id)?'checked':''}><span>${esc(v.name)}</span></label>`).join('')}</div></div>
     <div class="grid2"><label>Parent / guardian <span class="muted">(optional)</span><input name="guardian" value="${esc(s.guardian||'')}" autocomplete="off"></label>
       <label>Contact number <span class="muted">(optional)</span><input name="phone" type="tel" value="${esc(s.phone||'')}" autocomplete="off"></label></div>
-    <div class="grid2"><label class="tog" style="margin-top:0"><input type="checkbox" name="paysMonthly" ${s.paysMonthly!==false?'checked':''}><span>Pays monthly</span></label>
-      <label>Own fee £ <span class="muted">(optional)</span><input name="fee" type="number" min="0" step="0.5" value="${s.fee??''}" placeholder="${state.settings.monthlyFee||''}"></label></div>
+    <div><div class="flabel">Payment option</div>
+      <div class="chips plan-chips" id="stuPlan">${[['s1','1× a week'],['su','Unlimited'],['f1','Family 1× a week'],['fu','Family unlimited'],['none',"Doesn't pay"]].map(([k,l])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="plan" value="${k}" ${planOf(s)===k?'checked':''}><span>${l}${k!=='none'&&planPrice(k)?` <small class="muted">${gbp(planPrice(k))}</small>`:''}</span></label>`).join('')}</div></div>
+    <div id="famWrap" style="display:${planOf(s)[0]==='f'?'block':'none'}"><div class="flabel">Which family <span>· by surname</span></div>
+      <div class="chips" id="famChips">${(()=>{const sur=(s.name||'').trim().split(' ').slice(-1)[0]||'',fams=[...new Set(state.students.map(x=>String(x.family||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)),cur=String(s.family||'').trim()||sur;
+        const list=[...new Set([...(sur?[sur]:[]),...fams.filter(f=>sur&&f.toLowerCase()===sur.toLowerCase()?false:true)])];
+        return list.map(f=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="famPick" value="${esc(f)}" ${cur.toLowerCase()===f.toLowerCase()?'checked':''}><span>${esc(f)} family${state.students.filter(x=>x.id!==s.id&&isFam(x)&&x.family.trim().toLowerCase()===f.toLowerCase()).length?` <small class="muted">(${state.students.filter(x=>x.id!==s.id&&isFam(x)&&x.family.trim().toLowerCase()===f.toLowerCase()).map(x=>esc(x.name.split(' ')[0])).join(', ')})</small>`:''}</span></label>`).join('')})()}
+        <label class="tog" style="padding:9px 12px"><input type="radio" name="famPick" value="__other"><span>Other…</span></label></div>
+      <input name="family" id="famOther" placeholder="Family surname" autocomplete="off" style="display:none;margin-top:8px"></div>
+    <label>Own fee £ <span class="muted">(optional – leave blank for the standard price)</span><input name="fee" type="number" min="0" step="0.5" value="${s.fee??''}"></label>
     <label>Notes <span class="muted">(only what you need)</span><textarea name="notes">${esc(s.notes||'')}</textarea></label>
     <label class="tog"><input type="checkbox" name="ninja" ${s.ninja?'checked':''}><span>Mini Ninjas student</span></label>
     ${isNew?'':`<label class="tog"><input type="checkbox" name="active" ${s.active?'checked':''}><span>Active student</span></label>`}
     <div class="btns" style="margin-top:4px"><button type="submit" class="btn">${isNew?'Add student':'Save changes'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="delete-student" data-id="${s.id}">Delete</button>`}</div>
   </form>
   ${isNew?'':(()=>{const ms=[...Array(6)].map((_,i)=>ymShift(ym(),-5+i)),o=state.oneToOnes.filter(x=>x.studentId===s.id);
-    return `<div class="eyebrow" style="margin-top:22px">Payments</div>${s.paysMonthly!==false?`<div class="pay-hist">${ms.map(k=>{const p=payFor(k,s.id),cur=k===ym();return `<button type="button" class="ph ${p?'on':cur?'cur':''}" data-act="pay-from-profile" data-id="${s.id}" data-m="${k}"><small>${ymLabel(k).slice(0,3)}</small>${p?'✓':'–'}</button>`}).join('')}</div>`:'<div class="sub" style="font-size:13px;margin-top:6px">Doesn\'t pay monthly.</div>'}
+    return `<div class="eyebrow" style="margin-top:22px">Payments</div>${s.paysMonthly!==false?`<div class="sub" style="font-size:13px;margin-top:6px">${esc(PLANS.find(x=>x[0]===planOf(s))?.[1]||'')}${isFam(s)?' · '+esc(unitOf(s).name):''} · ${gbp(feeOf(s))}/month</div><div class="pay-hist">${ms.map(k=>{const uk=unitOf(s).key,p=payFor(k,uk),cur=k===ym();return `<button type="button" class="ph ${p?'on':cur?'cur':''}" data-act="pay-from-profile" data-id="${esc(uk)}" data-m="${k}"><small>${ymLabel(k).slice(0,3)}</small>${p?'✓':'–'}</button>`}).join('')}</div>`:'<div class="sub" style="font-size:13px;margin-top:6px">Doesn\'t pay monthly.</div>'}
     ${o.length?`<div class="sub" style="font-size:13px;margin-top:8px">${o.length} 1-1${o.length>1?'s':''} · ${o.filter(x=>!x.blockId&&!x.paid&&x.date<=iso()).length} unpaid${state.o2oBlocks.filter(b=>b.studentId===s.id&&blockLeft(b)>0).map(b=>` · block ${b.size-blockLeft(b)}/${b.size}${b.paid?'':' (unpaid)'}`).join('')}</div>`:''}`})()}
   ${hist.length?`<div class="eyebrow" style="margin-top:22px">Grading history</div>${hist.map(g=>`<div class="hist"><span>${beltHtml(g.from,false)} → ${beltHtml(g.to)}</span><span>${fmt(g.date,{day:'numeric',month:'short',year:'numeric'})}</span></div>`).join('')}`:''}
   ${att.length?`<div class="eyebrow" style="margin-top:22px">Recent attendance</div>${att.slice(-8).reverse().map(d=>`<div class="hist"><span>${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</span></div>`).join('')}`:''}`;
@@ -894,10 +910,16 @@ function profileReqs(s){if(s.ninja)return `<div class="ninja-note"><b>Mini Ninja
 function openStudent(id){openSheet(studentForm(id?studentById(id):null));bindStudentForm()}
 function bindStudentForm(){
   const f=$('#stuForm');if(!f)return;
+  $('#stuPlan')?.addEventListener('change',e=>{$('#famWrap').style.display=e.target.value[0]==='f'?'block':'none'});
+  {let touched=false;const pickSur=()=>{if(touched)return;const sur=(f.querySelector('[name=name]').value||'').trim().split(' ').slice(-1)[0].toLowerCase();if(!sur)return;
+    const r=[...f.querySelectorAll('[name=famPick]')].find(x=>x.value.toLowerCase()===sur);if(r)r.checked=true;else{const o=f.querySelector('[name=famPick][value=__other]');o.checked=true;$('#famOther').style.display='block';$('#famOther').value=(f.querySelector('[name=name]').value||'').trim().split(' ').slice(-1)[0]}};
+   f.querySelector('[name=name]')?.addEventListener('input',pickSur);$('#stuPlan')?.addEventListener('change',pickSur);$('#famChips')?.addEventListener('click',()=>touched=true)}
+  $('#famChips')?.addEventListener('change',e=>{const o=$('#famOther');o.style.display=e.target.value==='__other'?'block':'none';if(e.target.value==='__other')o.focus()});
   f.addEventListener('submit',e=>{
     e.preventDefault();const fd=new FormData(f),name=String(fd.get('name')||'').trim();if(!name){toast('Add a name');return}
     const data={name,belt:Number(fd.get('belt'))||0,joined:fd.get('joined')||'',venueIds:fd.getAll('venue'),guardian:String(fd.get('guardian')||'').trim(),phone:String(fd.get('phone')||'').trim(),notes:String(fd.get('notes')||'').trim()};
-    data.paysMonthly=fd.get('paysMonthly')==='on';data.fee=fd.get('fee')===''||fd.get('fee')==null?null:Number(fd.get('fee'));
+    {const pl=fd.get('plan')||'s1';data.paysMonthly=pl!=='none';if(pl!=='none')data.plan=pl;const fp=fd.get('famPick');data.family=fp&&fp!=='__other'?fp:String(fd.get('family')||'').trim();if(pl[0]==='f'&&!data.family)data.family=name.split(' ').slice(-1)[0]}
+    data.fee=fd.get('fee')===''||fd.get('fee')==null?null:Number(fd.get('fee'));
     data.ninja=fd.get('ninja')==='on';if(data.ninja)data.belt=0;
     if(f.dataset.id){const s=studentById(f.dataset.id);Object.assign(s,data,{active:fd.get('active')==='on'});toast('Saved')}
     else{const s={id:uid('s'),...data,active:true,checks:{},lastGrading:null};state.students.push(s);
@@ -1317,11 +1339,24 @@ function gbp(n){n=Number(n)||0;return '£'+(Number.isInteger(n)?n:n.toFixed(2))}
 function ym(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
 function ymLabel(k){const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1,12).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
 function ymShift(k,n){const [y,m]=k.split('-').map(Number);return ym(new Date(y,m-1+n,1,12))}
-function feeOf(s){return s.fee!=null&&s.fee!==''?Number(s.fee):Number(state.settings.monthlyFee)||0}
+const PLANS=[['s1','One student – once a week'],['su','One student – unlimited'],['f1','Family – once a week'],['fu','Family – unlimited']];
+const PLAN_SHORT={s1:'1× week',su:'Unlimited',f1:'Family 1× week',fu:'Family unlimited'};
+function planOf(s){return s.paysMonthly===false?'none':(s.plan||'s1')}
+function planPrice(k){const p=state.settings.planPrices||{};return Number(p[k])||(k==='s1'?Number(state.settings.monthlyFee)||0:0)}
+function pricesSet(){return PLANS.some(([k])=>planPrice(k))}
+function isFam(s){return planOf(s)[0]==='f'&&String(s.family||'').trim()}
+function famKey(n){return 'fam:'+String(n).trim().toLowerCase().replace(/\s+/g,' ')}
+function payKey(s){return isFam(s)?famKey(s.family):s.id}
+function stuOrder(a,b){return (b.ninja?1:0)-(a.ninja?1:0)||(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name)}
 function payers(){return state.students.filter(s=>s.active&&s.paysMonthly!==false)}
+function units(){const m=new Map();payers().forEach(s=>{const k=payKey(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s)});
+  return [...m.entries()].map(([key,mem])=>{mem.sort(stuOrder);const fam=key.startsWith('fam:'),plan=planOf(mem[0]),ov=mem.find(x=>x.fee!=null&&x.fee!=='');
+    return {key,members:mem,fam,plan,fee:ov?Number(ov.fee):planPrice(plan),name:fam?`${String(mem[0].family).trim()} family`:mem[0].name}}).sort((a,b)=>{const x=a.members[0],y=b.members[0];return (y.ninja?1:0)-(x.ninja?1:0)||(x.belt|0)-(y.belt|0)||a.name.localeCompare(b.name)})}
+function unitOf(s){return units().find(u=>u.members.some(m=>m.id===s.id))||{key:s.id,members:[s],fam:false,plan:planOf(s),fee:planPrice(planOf(s)),name:s.name}}
+function feeOf(s){return unitOf(s).fee}
 function payFor(k,id){return state.payments[k]?.[id]||null}
 function dueDay(){return Number(state.settings.payDueDay)||1}
-function unpaidNow(){const k=ym();if(new Date().getDate()<dueDay())return [];return payers().filter(s=>!payFor(k,s.id))}
+function unpaidNow(){const k=ym();if(new Date().getDate()<dueDay())return [];return units().filter(u=>!payFor(k,u.key))}
 function o2oPrice(){return Number(state.settings.oneToOneFee)||0}
 function o2oOn(date){return state.oneToOnes.filter(o=>o.date===date).sort((a,b)=>a.time.localeCompare(b.time))}
 function o2oWho(o){return o.studentId?(studentById(o.studentId)?.name||'Removed student'):(o.name||'1-1')}
@@ -1333,38 +1368,41 @@ function viewMoney(){
 }
 function monthlyView(tabs){
   const M=ui.money,k=M.month,q=M.q.trim().toLowerCase();
-  const all=payers().filter(s=>M.venue==='all'||s.venueIds.includes(M.venue)).sort((a,b)=>a.name.localeCompare(b.name));
-  const paid=all.filter(s=>payFor(k,s.id)),unpaid=all.filter(s=>!payFor(k,s.id));
-  const expected=all.reduce((a,s)=>a+feeOf(s),0),received=paid.reduce((a,s)=>a+(Number(payFor(k,s.id).amount)||0),0);
-  const list=(M.show==='paid'?paid:M.show==='unpaid'?unpaid:all).filter(s=>!q||s.name.toLowerCase().includes(q));
-  const row=s=>{const p=payFor(k,s.id);
-    return `<div class="row pay-row ${p?'paid':''}">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${p?`<span class="badge ready">Paid ${gbp(p.amount)}</span><span>${esc(p.method||'')} · ${fmt(p.date)}</span>`:`<span>Due ${gbp(feeOf(s))}</span>${owedMonths(s).length>1?`<span style="color:var(--warn)">${owedMonths(s).length} months behind</span>`:''}${s.venueIds.length?`<span>${esc(s.venueIds.map(venueName).join(', '))}</span>`:''}`}</div></div>
-      ${p?`<button type="button" class="btn ghost sm" data-act="pay-open" data-id="${s.id}">Edit</button>`:`<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm msg-btn" data-act="remind-one" data-k="m:${s.id}" title="Send reminder">💬</button><button type="button" class="btn sm" data-act="pay-open" data-id="${s.id}">Mark paid</button></div>`}</div>`};
-  const noFee=!Number(state.settings.monthlyFee);
+  const all=units().filter(u=>M.venue==='all'||u.members.some(s=>s.venueIds.includes(M.venue)));
+  const paid=all.filter(u=>payFor(k,u.key)),unpaid=all.filter(u=>!payFor(k,u.key));
+  const expected=all.reduce((a,u)=>a+u.fee,0),received=paid.reduce((a,u)=>a+(Number(payFor(k,u.key).amount)||0),0);
+  const list=(M.show==='paid'?paid:M.show==='unpaid'?unpaid:all).filter(u=>!q||u.name.toLowerCase().includes(q)||u.members.some(s=>s.name.toLowerCase().includes(q)));
+  const row=u=>{const p=payFor(k,u.key),s=u.members[0],ow=p?[]:owedMonths(u);
+    return `<div class="row pay-row ${p?'paid':''}">${u.fam?`<div class="fam-av">${u.members.slice(0,3).map(m=>avatar(m)).join('')}</div>`:avatar(s)}<div class="rmain"><div class="rname">${esc(u.name)}</div>
+      ${u.fam?`<div class="fam-names">${u.members.map(m=>`${beltDot(m)}${esc(m.name.split(' ')[0])}`).join(' ')}</div>`:''}
+      <div class="rmeta"><span class="plan-tag">${PLAN_SHORT[u.plan]||''}</span>${p?`<span class="badge ready">Paid ${gbp(p.amount)}</span><span>${esc(p.method||'')} · ${fmt(p.date)}</span>`:`<span>Due ${gbp(u.fee)}</span>${ow.length>1?`<span style="color:var(--warn)">${ow.length} months behind</span>`:''}`}</div></div>
+      ${p?`<button type="button" class="btn ghost sm" data-act="pay-open" data-id="${esc(u.key)}">Edit</button>`:`<div style="display:flex;gap:6px">${ow.length?`<button type="button" class="btn ghost sm msg-btn" data-act="remind-one" data-k="m:${esc(u.key)}" title="Send reminder">💬</button>`:''}<button type="button" class="btn sm" data-act="pay-open" data-id="${esc(u.key)}">Paid?</button></div>`}</div>`};
   return `<div class="card">
     <div class="head"><div><div class="eyebrow">Payments</div><h2 style="margin-top:4px">${ymLabel(k)}</h2></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="1">›</button></div></div>
     ${tabs}
-    ${noFee?`<div class="prep-warn" style="margin-top:12px;border-color:rgba(255,178,61,.5);background:rgba(255,178,61,.08);color:#ffdca3"><b>Set your monthly fee</b> so the app knows what's due.<div style="display:flex;gap:8px;margin-top:8px"><input id="quickFee" type="number" min="0" step="0.5" placeholder="e.g. 35" style="margin:0"><button type="button" class="btn sm" data-act="quick-fee">Save</button></div></div>`:''}
+    ${pricesSet()?'':`<div class="prep-warn" style="margin-top:12px;border-color:rgba(255,178,61,.5);background:rgba(255,178,61,.08);color:#ffdca3"><b>Set your prices</b> for each payment option so the app knows what's due.<div style="margin-top:8px"><button type="button" class="btn sm" data-act="open-settings">Open Settings</button></div></div>`}
     <div class="pay-stats"><div><b>${gbp(received)}</b><span>received</span></div><div><b>${gbp(Math.max(0,expected-received))}</b><span>outstanding</span></div><div><b>${paid.length}/${all.length}</b><span>paid</span></div></div>
     <div class="lv-bar" style="margin-top:10px"><span style="width:${expected?Math.min(100,received/expected*100):0}%;background:linear-gradient(90deg,#2fb36b,var(--ok))"></span></div>
-    ${(()=>{const n=payers().filter(s=>owedMonths(s).length).length;return n?`<button type="button" class="btn secondary" style="width:100%;margin-top:14px" data-act="remind-all" data-v="monthly">💬 Message outstanding payments (${n})</button>`:''})()}
+    ${(()=>{const n=units().filter(u=>owedMonths(u).length).length;return n?`<button type="button" class="btn secondary" style="width:100%;margin-top:14px" data-act="remind-all" data-v="monthly">💬 Message outstanding payments (${n})</button>`:''})()}
     <div class="chips" style="margin-top:14px">${[['unpaid',`Unpaid (${unpaid.length})`],['paid',`Paid (${paid.length})`],['all','All']].map(([v,l])=>`<button type="button" class="chip ${M.show===v?'on':''}" data-act="pay-show" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="chips" style="margin-top:6px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([v,l])=>`<button type="button" class="chip ${M.venue===v?'on':''}" data-act="pay-venue" data-v="${v}">${esc(l)}</button>`).join('')}</div>
-    <div class="search" style="margin-top:10px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="paySearch" type="search" placeholder="Find a student" value="${esc(M.q)}" autocomplete="off"></div>
+    <div class="search" style="margin-top:10px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="paySearch" type="search" placeholder="Find a student or family" value="${esc(M.q)}" autocomplete="off"></div>
     <div class="list" id="payList">${list.length?list.map(row).join(''):`<div class="empty">${M.show==='unpaid'&&all.length?'Everyone has paid for '+ymLabel(k)+' 🎉':'No students to show.'}</div>`}</div>
-    <div class="sub" style="font-size:12px;margin-top:12px;line-height:1.45">Standard fee ${gbp(state.settings.monthlyFee)} · due on the ${dueDay()}${['st','nd','rd'][((dueDay()+90)%100-10)%10-1]||'th'} · change in Settings. Set a different fee, or turn monthly payments off, on a student's profile.</div>
+    <div class="sub" style="font-size:12px;margin-top:12px;line-height:1.45">${PLANS.map(([p,l])=>`${l} ${gbp(planPrice(p))}`).join(' · ')} · due on the ${dueDay()}${['st','nd','rd'][((dueDay()+90)%100-10)%10-1]||'th'}. Prices are in Settings; each student's option (and family) is on their profile.</div>
   </div>`;
 }
-function paySheet(id){const s=studentById(id),k=ui.money.month||ym(),p=payFor(k,id);
-  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${ymLabel(k)}</div><h2 style="font-size:26px">${esc(s.name)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
-  <form id="payForm" class="stack" data-id="${id}">
-    <div class="grid2"><label>Amount (£)<input name="amount" type="number" min="0" step="0.01" value="${p?p.amount:feeOf(s)}" required></label><label>Date paid<input name="date" type="date" value="${p?p.date:iso()}"></label></div>
+function beltDot(s){return `<i class="bdot" style="background:${s.ninja?'#ffd84a':BELTS[s.belt|0].c}"></i>`}
+function unitByKey(key){return units().find(u=>u.key===key)||(studentById(key)?unitOf(studentById(key)):null)}
+function paySheet(key){const u=unitByKey(key),k=ui.money.month||ym(),p=payFor(k,u.key);
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${ymLabel(k)} · ${PLANS.find(x=>x[0]===u.plan)?.[1]||''}</div><h2 style="font-size:26px">${esc(u.name)}</h2>${u.fam?`<div class="sub" style="font-size:13px">${u.members.map(m=>esc(m.name)).join(', ')}</div>`:''}</div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <form id="payForm" class="stack">
+    <div class="grid2"><label>Amount (£)<input name="amount" type="number" min="0" step="0.01" value="${p?p.amount:u.fee}" required></label><label>Date paid<input name="date" type="date" value="${p?p.date:iso()}"></label></div>
     <div><div class="sub" style="font-size:12px;font-weight:700">Method</div><div class="chips" style="margin-top:7px">${PAY_METHODS.map(m=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="method" value="${m}" ${(p?p.method:'Cash')===m?'checked':''}><span>${m}</span></label>`).join('')}</div></div>
-    <label>Note <span class="muted">(optional)</span><input name="note" value="${esc(p?.note||'')}" placeholder="e.g. paid for 2 siblings" autocomplete="off"></label>
-    <div class="btns"><button type="submit" class="btn">${p?'Save':'Mark as paid'}</button>${p?`<button type="button" class="btn danger" data-act="pay-undo" data-id="${id}">Mark unpaid</button>`:''}</div>
+    <label>Note <span class="muted">(optional)</span><input name="note" value="${esc(p?.note||'')}" autocomplete="off"></label>
+    <div class="btns"><button type="submit" class="btn">${p?'Save':'Mark as paid'}</button>${p?`<button type="button" class="btn danger" data-act="pay-undo" data-id="${esc(u.key)}">Mark unpaid</button>`:''}</div>
   </form>`}
-function openPay(id){openSheet(paySheet(id));$('#payForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),k=ui.money.month||ym();
-  (state.payments[k]=state.payments[k]||{})[id]={amount:Number(fd.get('amount'))||0,date:fd.get('date')||iso(),method:fd.get('method')||'Cash',note:String(fd.get('note')||'').trim()};
+function openPay(key){const u=unitByKey(key);if(!u)return;openSheet(paySheet(u.key));$('#payForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),k=ui.money.month||ym();
+  (state.payments[k]=state.payments[k]||{})[u.key]={amount:Number(fd.get('amount'))||0,date:fd.get('date')||iso(),method:fd.get('method')||'Cash',note:String(fd.get('note')||'').trim()};
   save();closeSheet();render();toast('Payment recorded')})}
 /* ----- payment reminder messages (copy / WhatsApp) ----- */
 const MSG_DEF={
@@ -1379,16 +1417,17 @@ function whoVars(sid,name){const s=sid?studentById(sid):null,stuName=s?s.name:(n
   let g=(s?.guardian||'').trim();if(/^(parent|guardian|mum|dad)\b/i.test(g))g='';return {name:g?g.split(' ')[0]:first,student:stuName,whose:g?first+"'s":'your',phone:s?.phone||''}}
 function payStart(){const ks=Object.keys(state.payments).filter(k=>Object.keys(state.payments[k]||{}).length).sort();return state.settings.payStart||ks[0]||ym()}
 function lastDueMonth(){return new Date().getDate()>=dueDay()?ym():ymShift(ym(),-1)}
-function owedMonths(s){const out=[],end=lastDueMonth();let k=payStart();const j=s.joined?s.joined.slice(0,7):k;if(j>k)k=j;
-  let n=0;while(k<=end&&n<36){if(!payFor(k,s.id))out.push(k);k=ymShift(k,1);n++}return out}
+function owedMonths(u){if(!u.members)u=unitOf(u);const out=[],end=lastDueMonth();let k=payStart();const js=u.members.map(m=>m.joined).filter(Boolean).sort(),j=js[0]?js[0].slice(0,7):k;if(j>k)k=j;
+  let n=0;while(k<=end&&n<36){if(!payFor(k,u.key))out.push(k);k=ymShift(k,1);n++}return out}
 function monthList(ks){const n=ks.map(k=>ymLabel(k).replace(/ \d{4}$/,''));return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]}
 function fillMsg(t,v){return t.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m).replace(/\s+$/,'')}
 function waLink(phone,text){let p=String(phone||'').replace(/[^\d+]/g,'');if(p.startsWith('+'))p=p.slice(1);else if(p.startsWith('00'))p=p.slice(2);else if(p.startsWith('0'))p='44'+p.slice(1);
   return `https://wa.me/${p}?text=${encodeURIComponent(text)}`}
 function remindItems(kind){const out=[];
-  if(kind==='monthly'){payers().map(s=>({s,ow:owedMonths(s)})).filter(x=>x.ow.length).sort((a,b)=>b.ow.length-a.ow.length||a.s.name.localeCompare(b.s.name)).forEach(({s,ow})=>{
-    const v=whoVars(s.id),amt=gbp(feeOf(s)*ow.length),g=ow.length>=3?'m3':'m'+ow.length;
-    out.push({key:`m:${s.id}:${ow[ow.length-1]}`,sid:s.id,group:g,who:s.name,phone:v.phone,sub:`${ow.length} month${ow.length>1?'s':''} · ${amt}`,amount:feeOf(s)*ow.length,
+  if(kind==='monthly'){units().map(u=>({u,ow:owedMonths(u)})).filter(x=>x.ow.length).sort((a,b)=>b.ow.length-a.ow.length||stuOrder(a.u.members[0],b.u.members[0])).forEach(({u,ow})=>{
+    const lead=u.members.find(m=>m.guardian||m.phone)||u.members[0],v=whoVars(lead.id),amt=gbp(u.fee*ow.length),g=ow.length>=3?'m3':'m'+ow.length;
+    if(u.fam){const fn=u.members.map(m=>m.name.split(' ')[0]);v.whose=(fn.length>1?fn.slice(0,-1).join(', ')+' and '+fn[fn.length-1]:fn[0])+"'s";if(!lead.guardian)v.name=u.name;v.phone=u.members.find(m=>m.phone)?.phone||''}
+    out.push({key:`m:${u.key}:${ow[ow.length-1]}`,ukey:u.key,group:g,who:u.name,phone:v.phone,sub:`${ow.length} month${ow.length>1?'s':''} · ${amt} · ${PLAN_SHORT[u.plan]||''}`,amount:u.fee*ow.length,
       text:fillMsg(msgTpl(g),{...v,months:monthList(ow),month:monthList(ow),count:ow.length,amount:amt,coach:coachSign()})})})}
   else{const today=iso();
     state.o2oBlocks.filter(b=>!b.paid).forEach(b=>{const v=whoVars(b.studentId,b.name);out.push({key:'b:'+b.id,group:'blocks',who:blockWho(b),phone:v.phone,sub:`Block of ${b.size} · ${gbp(b.price)}`,amount:Number(b.price)||0,text:fillMsg(msgTpl('o2o'),{...v,what:`block of ${b.size} 1-1 sessions`,amount:gbp(b.price),coach:coachSign()})})});
@@ -1399,7 +1438,7 @@ function remindCard(it,i){const r=state.reminded?.[it.key];
   return `<div class="msg-card" data-i="${i}"><div class="msg-top"><div><b>${esc(it.who)}</b><span>${esc(it.sub)}${it.phone?' · '+esc(it.phone):' · <i>no number saved</i>'}</span></div>${r?`<em>Sent ${fmt(r)}</em>`:''}</div>
     <textarea class="msg-text" rows="4">${esc(it.text)}</textarea>
     <div class="btns" style="margin-top:8px"><button type="button" class="btn sm" data-msg="wa" data-i="${i}">WhatsApp</button><button type="button" class="btn ghost sm" data-msg="copy" data-i="${i}">Copy</button></div></div>`}
-function openRemind(kind,onlyKey){let items=remindItems(kind);if(onlyKey)items=items.filter(x=>x.key===onlyKey||('m:'+x.sid)===onlyKey);
+function openRemind(kind,onlyKey){let items=remindItems(kind);if(onlyKey)items=items.filter(x=>x.key===onlyKey||('m:'+x.ukey)===onlyKey);
   const groups=kind==='monthly'?MSG_GROUPS:[['blocks','Blocks unpaid'],['singles','Single lessons unpaid']];
   const body=onlyKey?items.map(remindCard).join(''):groups.map(([g,l])=>{const its=items.map((x,i)=>[x,i]).filter(([x])=>x.group===g);if(!its.length)return '';
     const sent=its.filter(([x])=>state.reminded?.[x.key]).length;
@@ -1865,7 +1904,9 @@ function settingsSheet(){
   <div class="sub" style="font-size:12px;margin-top:8px;line-height:1.45">The PIN keeps people out of the app. Your phone's passcode is still the main protection for the data. Encryption can be added later.</div>
 
   <div class="eyebrow" style="margin-top:24px">Payments</div>
-  <div class="grid3" style="margin-top:8px"><label>Monthly fee (£)<input type="number" id="setFee" min="0" step="0.5" value="${state.settings.monthlyFee||''}"></label><label>Due on day<input type="number" id="setDue" min="1" max="28" value="${dueDay()}"></label></div>
+  <div class="sub" style="font-size:12px;margin-top:6px">Monthly price for each option. Family prices are per family.</div>
+  <div class="grid2" style="margin-top:8px">${PLANS.map(([k,l])=>`<label>${l} £<input type="number" class="setPlan" data-k="${k}" min="0" step="0.5" value="${planPrice(k)||''}"></label>`).join('')}</div>
+  <div class="grid2"><label>Due on day<input type="number" id="setDue" min="1" max="28" value="${dueDay()}"></label></div>
   <div class="eyebrow" style="margin-top:24px">Payment messages</div>
   <div class="sub" style="font-size:12px;margin-top:6px;line-height:1.45">Fill-ins: {name} parent's first name (or student's if no parent saved) · {whose} "Ezra's" or "your" · {student} · {months} · {count} · {amount} · {what} · {coach}</div>
   ${MSG_GROUPS.map(([g,l])=>`<label style="margin-top:8px">${l}<textarea class="setMsg" data-k="${g}" rows="4">${esc(msgTpl(g))}</textarea></label>`).join('')}
@@ -1898,7 +1939,8 @@ function settingsSheet(){
 }
 function openSettings(){openSheet(settingsSheet());
   $('#autoLock')?.addEventListener('change',e=>{state.settings.autoLockMin=Number(e.target.value);save();toast('Saved')});
-  [['#setFee','monthlyFee'],['#setDue','payDueDay'],['#setLen','o2oLen']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings[k]=Number(e.target.value)||0;save();toast('Saved');render()}));
+  document.querySelectorAll('.setPlan').forEach(t=>t.addEventListener('change',e=>{state.settings.planPrices={...(state.settings.planPrices||{}),[t.dataset.k]:Number(e.target.value)||0};save();toast('Saved');render()}));
+  [['#setDue','payDueDay'],['#setLen','o2oLen']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings[k]=Number(e.target.value)||0;save();toast('Saved');render()}));
   [['#setP1','single'],['#setP4','block4'],['#setP10','block10']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings.o2oPrices={...(state.settings.o2oPrices||{}),[k]:Number(e.target.value)||0};save();toast('Saved')}));
   document.querySelectorAll('.setMsg').forEach(t=>t.addEventListener('change',e=>{state.settings['msg_'+t.dataset.k]=e.target.value.trim();save();toast('Saved')}));
   $('#setPayStart')?.addEventListener('change',e=>{state.settings.payStart=e.target.value||'';save();toast('Saved')});
@@ -1987,8 +2029,12 @@ function loadDemo(){
   for(let d=-7;d<=6;d++){const date=addDays(today,d);classes.filter(c=>c.day===dow(date)).forEach(c=>{const g=generatePlan(c.id,iso(date));if(g)state.plans.push({id:uid('p'),...g,demo:true})})}
   // payments + 1-1s
   state.settings.monthlyFee=state.settings.monthlyFee||35;state.settings.oneToOneFee=state.settings.oneToOneFee||30;
+  state.settings.planPrices=state.settings.planPrices||{s1:35,su:50,f1:60,fu:85};
+  students.forEach(s=>{const r=rnd();s.plan=r<.55?'s1':'su'});
+  {const byLast={};students.forEach(s=>{const l=s.name.split(' ').slice(-1)[0];(byLast[l]=byLast[l]||[]).push(s)});let n=0;
+   Object.entries(byLast).forEach(([l,ss])=>{if(ss.length>1&&n<6){n++;const pl=n%2?'f1':'fu';ss.slice(0,3).forEach(s=>{s.plan=pl;s.family=l})}})}
   {const k=ym(today),pk=ymShift(k,-1);state.payments[pk]=state.payments[pk]||{};state.payments[k]=state.payments[k]||{};
-   students.forEach(s=>{if(rnd()<.92)state.payments[pk][s.id]={amount:35,date:iso(addDays(new Date(today.getFullYear(),today.getMonth()-1,1,12),Math.floor(rnd()*6))),method:pick(PAY_METHODS.slice(0,3)),note:'',demo:true};if(rnd()<.6)state.payments[k][s.id]={amount:35,date:iso(addDays(new Date(today.getFullYear(),today.getMonth(),1,12),Math.floor(rnd()*Math.max(1,today.getDate())))),method:pick(PAY_METHODS.slice(0,3)),note:'',demo:true}})}
+   const seen=new Set();students.forEach(s=>{const key=payKey(s);if(seen.has(key))return;seen.add(key);const fee=planPrice(planOf(s));if(rnd()<.92)state.payments[pk][key]={amount:fee,date:iso(addDays(new Date(today.getFullYear(),today.getMonth()-1,1,12),Math.floor(rnd()*6))),method:pick(PAY_METHODS.slice(0,3)),note:'',demo:true};if(rnd()<.6)state.payments[k][key]={amount:fee,date:iso(addDays(new Date(today.getFullYear(),today.getMonth(),1,12),Math.floor(rnd()*Math.max(1,today.getDate())))),method:pick(PAY_METHODS.slice(0,3)),note:'',demo:true}})}
   {state.settings.o2oPrices={single:30,block4:110,block10:250};const sat0=snapSat(iso(today)),S=n=>iso(addDays(parseISO(sat0),n*7)),bs=students.filter(x=>x.belt>=4),A=bs[3],B=bs[11],C=bs[20];
    const blk={id:'blk_demo1',studentId:A.id,name:'',size:10,price:250,paid:true,method:'Bank transfer',bought:S(-3),paidDate:S(-3),demo:true};state.o2oBlocks.push(blk);
    const mk=(i,who,d,t,extra)=>state.oneToOnes.push({id:'o2o_demo'+i,studentId:who.id,name:'',date:d,time:t,end:fromMin(toMin(t)+60),venueId:'v_np',location:'',notes:'',structure:{rounds:3,foot:i%2?'space':'practice',expr:3,off:['mob'],focus:pick(['Back-leg counter','Blitz entry','Ura mawashi set-up','Kizami to gyaku'])},demo:true,...extra});
@@ -2007,7 +2053,7 @@ function clearDemo(){state.settings.demoVersion=0;
   state.students=state.students.filter(s=>!s.demo);state.classes=state.classes.filter(c=>!c.demo);
   for(const k of Object.keys(state.attendance)){const sid=k.split('|')[1];if(cids.has(sid)){delete state.attendance[k];continue}
     state.attendance[k]=state.attendance[k].filter(id=>!sids.has(id));if(!state.attendance[k].length)delete state.attendance[k]}
-  state.gradings=state.gradings.filter(g=>!g.demo&&!sids.has(g.studentId));state.plans=state.plans.filter(p=>!p.demo);state.oneToOnes=state.oneToOnes.filter(o=>!o.demo&&!sids.has(o.studentId));state.o2oBlocks=state.o2oBlocks.filter(b=>!b.demo&&!sids.has(b.studentId));for(const k of Object.keys(state.payments)){for(const id of Object.keys(state.payments[k]))if(sids.has(id))delete state.payments[k][id]}state.events=state.events.filter(e=>!e.demo);
+  state.gradings=state.gradings.filter(g=>!g.demo&&!sids.has(g.studentId));state.plans=state.plans.filter(p=>!p.demo);state.oneToOnes=state.oneToOnes.filter(o=>!o.demo&&!sids.has(o.studentId));state.o2oBlocks=state.o2oBlocks.filter(b=>!b.demo&&!sids.has(b.studentId));for(const k of Object.keys(state.payments)){for(const id of Object.keys(state.payments[k]))if(sids.has(id)||state.payments[k][id]?.demo)delete state.payments[k][id]}state.events=state.events.filter(e=>!e.demo);
   state.merch.items=state.merch.items.filter(i=>!i.demo);state.merch.orders=state.merch.orders.filter(o=>!o.demo&&!sids.has(o.studentId));
   state.settings.demoDismissed=true;
   save();
@@ -2098,6 +2144,7 @@ document.addEventListener('click',async e=>{
     case 'pay-open':openPay(id);break;
     case 'pay-from-profile':ui.money.month=el.dataset.m;openPay(id);break;
     case 'pay-undo':{const k=ui.money.month||ym();if(state.payments[k])delete state.payments[k][id];save();closeSheet();render();toast('Marked unpaid');break}
+    case 'open-settings':openSettings();break;
     case 'quick-fee':{const v=Number($('#quickFee').value);if(v>0){state.settings.monthlyFee=v;save();render();toast('Monthly fee saved')}break}
     case 'o2o-new':openO2o(null,el.dataset.d);break;
     case 'msg-reset':['m1','m2','m3'].forEach(k=>delete state.settings['msg_'+k]);delete state.settings.msg_o2o;save();openSettings();toast('Wording reset');break;
