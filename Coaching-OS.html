@@ -487,6 +487,7 @@ try{state=JSON.parse(localStorage.getItem(KEY))||defaultState()}catch(e){state=d
 function normalise(s){
   const d=defaultState();
   for(const k of Object.keys(d))if(s[k]==null)s[k]=d[k];
+  (s.plans||[]).forEach(p=>{if(p.generated&&/ · (Red rotation \d+|Structure \d|Basic punches|Combinations|Pair techniques|Stances|Blocks|Punches|Kicks)/.test(p.title||''))p.title=p.title.split(' · ')[0]});
   s.events=s.events||[];s.classes.forEach(c=>{if(!c.level)c.level='all';if(!c.end)c.end=fromMin(toMin(c.time)+(Number(c.duration)||60))});
   s.merch.items=s.merch.items||[];s.merch.orders=s.merch.orders||[];
   s.settings={...d.settings,...s.settings};
@@ -1191,14 +1192,12 @@ function generatePlan(classId,date,ov){
   let title;
   if(lvl==='ninjas'){
     const wi=P('njWarm',w%2,2),ki=P('njKarate',w%4,4),[ka,kb]=ROT.njKarate[ki];
-    title=`Mini Ninjas · ${ka} / ${kb}`;
     B.push({h:'Warm-up',m:'5 min · 0:05',slots:['njWarm'],t:ROT.njWarm[wi]});
     B.push({h:'Stretch',m:'3 min · 0:08',t:'Basic stretch'});
     B.push({h:'Karate',m:'15 min · 0:23',slots:['njKarate'],t:`${ka}\n${kb}`});
     B.push({h:'Game',m:'7 min · 0:30',t:'Freeze tag'});
   }else if(lvl==='beginner'){
     const wi=P('begWarm',w%5,5),ri=P('red',w%7,7),gi1=P('game1',(2*w)%13,13),gi2=P('game2',(2*w+1)%13,13),red=ROT.red[ri];
-    title=`Beginners · Red rotation ${ri+1}`;
     B.push({h:'Warm-up / stretch / leg swings',m:'',slots:['begWarm'],t:`Warm-up: ${ROT.begWarm[wi]}\nThen stretch + leg swings`});
     B.push({h:'Karate 1',m:'',slots:['red'],t:`White belts: everything, lots of repetition\nRed belts: ${red[0]}${T.grading?'\nGrading soon: syllabus run-through':''}`});
     B.push({h:'Break',m:'',t:'Water break'});
@@ -1206,7 +1205,6 @@ function generatePlan(classId,date,ov){
     B.push({h:'Game',m:'',slots:['game1','game2'],t:`${ROT.games[gi1]}\nIf time: ${ROT.games[gi2]}`});
   }else if(lvl==='intermediate'){
     const st=P('struct',w%2,2),s1=st===0,hw=Math.floor(w/2);
-    title=`Intermediate · Structure ${s1?1:2}`;
     B.push({h:'Warm-up',m:'',slots:['warm','struct'],t:ROT.warm[P('warm',w%4,4)]});
     B.push({h:'Stretch',m:'',slots:['stretch'],t:ROT.stretch[P('stretch',w%5,5)]});
     if(s1){const [a,b]=ROT.k1[P('k1',hw%5,5)];B.push({h:'Karate (K1)',m:'30 min',slots:['k1'],t:`10 min: ${ROT.k[a]}\n20 min: ${ROT.k[b]}${focus}`})}
@@ -1218,7 +1216,6 @@ function generatePlan(classId,date,ov){
     B.push({h:'Game / sparring / comp practice',m:'',slots:fin==='Game'?['finish','game']:['finish'],t:fin==='Game'?`Game: ${ROT.games[gi]}`:fin+(T.comp&&fin==='Comp practice'?` (${T.comp.title} coming up)`:'')});
   }else{
     const ai=P('adv',w%3,3);
-    title=`${levelName(lvl)} · ${ROT.adv[ai]}`;
     B.push({h:'Warm-up',m:'10 min · 0:10',slots:['warm'],t:ROT.warm[P('warm',w%4,4)]});
     B.push({h:'Stretch',m:'5 min · 0:15',slots:['stretch'],t:ROT.stretch[P('stretch',w%5,5)]});
     B.push({h:'Karate 1',m:'5 min · 0:20',slots:['adv'],t:`${ROT.adv[ai]}${focus}`});
@@ -1226,6 +1223,7 @@ function generatePlan(classId,date,ov){
     B.push({h:'Break',m:'2–3 min · ~0:37',t:'Water break'});
     B.push({h:'Fighting stuff',m:'20 min',t:T.comp?`Comp practice for ${T.comp.title}`:'Fighting drills / sparring'});
   }
+  title=c.name||classLevelName(c);
   if(T.lines.length)B.unshift({h:'Class targets',m:`${T.students.length} student${T.students.length===1?'':'s'}`,t:T.lines.join('\n'),auto:true});
   return {date,classId,title,blocks:B,notes:'',generated:true,week:w,picks:used};
 }
