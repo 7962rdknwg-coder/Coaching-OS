@@ -352,6 +352,48 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .bg-txt small{font-size:11.5px;color:var(--muted);font-weight:700}
 .bg-n{font-family:var(--cond);font-size:28px;font-weight:900;color:var(--ok);line-height:1}
 .belt-grp[open]>summary .dd-car{transform:rotate(180deg)}
+
+/* Payments */
+.msg-group{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:12px}
+.msg-group summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.msg-group summary::-webkit-details-marker{display:none}
+.msg-group summary b{display:block;color:#fff;font-size:16px}.msg-group summary span{font-size:12px;color:var(--muted)}
+.msg-group summary .bg-n{font-family:var(--cond);font-size:24px;font-weight:900;color:var(--warn)}
+.msg-group summary{gap:10px}.msg-group summary>div{flex:1}.msg-group summary::before{content:'▸';color:var(--muted);font-size:14px}.msg-group[open] summary::before{content:'▾'}
+.msg-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.msg-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.msg-top b{display:block;color:#fff}.msg-top span{font-size:12px;color:var(--muted)}
+.msg-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--ok);white-space:nowrap}
+.msg-text{margin-top:8px;font-size:14px;line-height:1.4}.msg-btn{padding-left:10px;padding-right:10px}
+
+.sat-box{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px;margin-top:10px}
+.slot{border:1px solid rgba(201,184,255,.35);background:rgba(201,184,255,.06);color:#fff;border-radius:12px;padding:8px 4px;font:inherit;cursor:pointer;text-align:center}
+.slot b{display:block;font-family:var(--cond);font-size:19px;font-weight:900}.slot span{font-size:11px;color:var(--muted);font-weight:700}
+.slot.taken{border-color:var(--line);background:rgba(255,255,255,.03);opacity:.65}.slot.taken span{color:#c9b8ff}
+.slot.on{background:#c9b8ff;border-color:#c9b8ff;color:#140d1f}.slot.on span{color:#140d1f}
+.st-box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.st-step{border-top:1px solid var(--line);padding:9px 0 7px}.st-step:first-of-type{margin-top:10px}
+.st-step .st-head{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:#fff;margin:0}
+.st-step .st-head input{width:20px;height:20px;margin:0;accent-color:var(--ember,#ff6a2b)}
+.st-step.off .st-head span{color:var(--muted);text-decoration:line-through}
+.st-in{margin:8px 0 0 30px}.sat-chips .chip{position:relative}
+.booked-banner{background:rgba(94,242,164,.1);border:1px solid rgba(94,242,164,.45);color:#c8ffe2;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+
+.seg{margin-top:12px}
+.pay-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pay-stats div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pay-stats b{display:block;font-family:var(--cond);font-size:26px;font-weight:900;line-height:1}
+.pay-stats span{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pay-row.paid{opacity:.75}
+.o2o-row{border-left:4px solid #c9b8ff;align-items:center}
+.o2o-row.due{border-left-color:var(--warn)}
+.o2o-row.paid{opacity:.8}
+.pay-alert{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;color:#fff;border-color:rgba(255,178,61,.45);cursor:pointer;font:inherit}
+.pay-hist{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.ph{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:12px;padding:6px 0;font-weight:900;font-size:16px}
+.ph small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em}
+.ph.on{border-color:rgba(94,242,164,.5);background:rgba(94,242,164,.12);color:var(--ok)}
+.ph.cur{border-color:rgba(255,178,61,.55);color:var(--warn)}
 .demo-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,178,61,.5);background:rgba(255,178,61,.08);font-size:12.5px;color:#ffd9a0}
 .empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 
@@ -533,7 +575,7 @@ const EVENT_TYPES={grading:{n:'Grading',c:'#5ef2a4'},competition:{n:'Competition
 const defaultState=()=>({
   version:1,
   venues:[{id:'v_np',name:'Newbury Park'},{id:'v_sj',name:'St Johns'},{id:'v_gh',name:'Gants Hill'}],
-  classes:[],students:[],attendance:{},gradings:[],plans:[],events:[],
+  classes:[],students:[],attendance:{},gradings:[],plans:[],events:[],payments:{},oneToOnes:[],o2oBlocks:[],
   merch:{items:[],orders:[]},
   settings:{pinHash:null,pinSalt:null,autoLockMin:5,readyDays:14}
 });
@@ -543,7 +585,7 @@ function normalise(s){
   const d=defaultState();
   for(const k of Object.keys(d))if(s[k]==null)s[k]=d[k];
   (s.plans||[]).forEach(p=>{if(p.generated&&/ · (Red rotation \d+|Structure \d|Basic punches|Combinations|Pair techniques|Stances|Blocks|Punches|Kicks)/.test(p.title||''))p.title=p.title.split(' · ')[0]});
-  s.events=s.events||[];s.classes.forEach(c=>{if(!c.level)c.level='all';if(!c.end)c.end=fromMin(toMin(c.time)+(Number(c.duration)||60))});
+  s.events=s.events||[];s.payments=s.payments||{};s.oneToOnes=s.oneToOnes||[];s.o2oBlocks=s.o2oBlocks||[];s.classes.forEach(c=>{if(!c.level)c.level='all';if(!c.end)c.end=fromMin(toMin(c.time)+(Number(c.duration)||60))});
   s.merch.items=s.merch.items||[];s.merch.orders=s.merch.orders||[];
   s.settings={...d.settings,...s.settings};
   s.students.forEach(st=>{st.checks=st.checks||{};st.venueIds=st.venueIds||[];if(st.active==null)st.active=true});
@@ -678,9 +720,10 @@ const TABS=[
   ['grading','Grading','<path d="M2 12h20"/><path d="M8 12l-3 8M16 12l3 8"/><rect x="9" y="9" width="6" height="6" rx="1"/>'],
   ['calendar','Calendar','<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>'],
   ['plans','Plans','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],
+  ['money','Payments','<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>'],
   ['merch','Merch','<path d="M6 3l-4 4 3 3 2-1v12h10V9l2 1 3-3-4-4h-3a3 3 0 0 1-6 0z"/>']
 ];
-const ui={tab:'home',prepOpen:new Set(),xl:{range:'month',from:'',to:'',venues:[]},cls:{venue:'all'},reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venues:new Set(),levels:new Set(),belts:new Set(),show:'active'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
+const ui={tab:'home',money:{tab:'monthly',month:'',show:'unpaid',venue:'all',q:''},prepOpen:new Set(),xl:{range:'month',from:'',to:'',venues:[]},cls:{venue:'all'},reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venues:new Set(),levels:new Set(),belts:new Set(),show:'active'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
 function navHtml(){return TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span></button>`).join('')}
 function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml()}
 function go(tab){ui.tab=tab;if(tab!=='grading'){ui.grade.select=false;ui.grade.sel.clear()}render();window.scrollTo({top:0,behavior:'smooth'})}
@@ -688,7 +731,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(
 function render(){
   renderNav();
   const d=new Date();$('#todayDate').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});$('#todayDay').textContent=d.toLocaleDateString('en-GB',{weekday:'long'});
-  const v={home:viewHome,register:viewRegister,students:viewStudents,classes:viewClasses,grading:viewGrading,calendar:viewCalendar,plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
+  const v={home:viewHome,register:viewRegister,students:viewStudents,classes:viewClasses,grading:viewGrading,calendar:viewCalendar,money:viewMoney,plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
   $('#view').innerHTML=`<div class="screen">${v()}</div>`;
   afterRender();
   document.querySelector('.actionbar')?.remove();
@@ -696,6 +739,7 @@ function render(){
 }
 function afterRender(){
   document.querySelectorAll('details[data-prep-open]').forEach(d=>d.addEventListener('toggle',()=>{d.open?ui.prepOpen.add(d.dataset.prepOpen):ui.prepOpen.delete(d.dataset.prepOpen)}));
+  const ps=$('#paySearch');if(ps)ps.addEventListener('input',()=>{ui.money.q=ps.value;const v=ps.value;render();const n=$('#paySearch');n.focus();n.setSelectionRange(v.length,v.length)});
   const s=$('#stuSearch');if(s)s.addEventListener('input',()=>{ui.stu.q=s.value;$('#stuList').innerHTML=studentListHtml()});
   const r=$('#regSearch');if(r)r.addEventListener('input',()=>{ui.reg.q=r.value;$('#regList').innerHTML=registerListHtml()});
   $('#stuBelt')?.addEventListener('change',e=>{ui.stu.belt=e.target.value;if(ui.stu.belt!=='any')ui.stu.level='all';render()});
@@ -740,8 +784,9 @@ function viewHome(){
   return `${hasDemo()?'<div class="demo-banner"><span><b>Demo mode</b> · made-up students for trying things out</span><button type="button" class="linkbtn" data-act="clear-demo">Clear</button></div>':''}
   <div class="hero">
     <div class="eyebrow">Today · ${new Date().toLocaleDateString('en-GB',{weekday:'long'})}</div>
-    <div class="hero-title">${cls.length?`${cls.length} class${cls.length>1?'es':''}`:'No classes'}</div>
+    <div class="hero-title">${cls.length?`${cls.length} class${cls.length>1?'es':''}`:o2oOn(today).length?'':'No classes'}${o2oOn(today).length?`${cls.length?' · ':''}${o2oOn(today).length} 1-1${o2oOn(today).length>1?'s':''}`:''}</div>
     <div>${classRows}</div>
+    ${o2oOn(today).map(o=>`<div class="classrow"><div class="ctime" style="color:#c9b8ff">${esc(o.time)}</div><div class="cmain"><b>1-1 · ${esc(o2oWho(o))}</b><span>${esc(o.time)}–${esc(o.end)}${o2oWhere(o)?' · '+esc(o2oWhere(o)):''}${o2oStruct(o).focus?' · '+esc(o2oStruct(o).focus):''}</span></div><button type="button" class="btn ghost sm" data-act="o2o-open" data-id="${o.id}">${o2oPaid(o)?'Paid ✓':'Open'}</button></div>`).join('')}
   </div>
   <div class="stats">
     <button type="button" class="stat" data-tab="students"><div class="stat-v">${active.length}</div><div class="stat-k">Active students</div></button>
@@ -749,6 +794,8 @@ function viewHome(){
     <button type="button" class="stat" data-tab="grading"><div class="stat-v" style="color:${ready.length?'var(--ok)':'#fff'}">${ready.length}</div><div class="stat-k">Ready to grade</div></button>
     <button type="button" class="stat" data-tab="merch"><div class="stat-v">${openOrders}</div><div class="stat-k">Merch to hand out</div></button>
   </div>
+  ${(()=>{const u=unpaidNow();if(!u.length||!Number(state.settings.monthlyFee))return '';const amt=u.reduce((a,s)=>a+feeOf(s),0);
+    return `<button type="button" class="card pay-alert" style="margin-top:14px" data-act="goto-pay"><div><div class="eyebrow">Payments · ${ymLabel(ym())}</div><h3 style="margin-top:4px">${u.length} not paid yet</h3><div class="sub" style="font-size:13px;margin-top:2px">${gbp(amt)} outstanding · tap to chase</div></div><span class="bg-n" style="color:var(--warn)">${u.length}</span></button>`})()}
   ${(()=>{const open=state.merch.orders.filter(o=>o.status!=='given').sort((a,b)=>a.date.localeCompare(b.date));if(!open.length)return '';
     const itemName=id=>state.merch.items.find(i=>i.id===id)?.name||'Removed item';
     return `<div class="card handout" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Merch</div><h3 style="margin-top:4px">To hand out · ${open.length}</h3></div><button type="button" class="linkbtn" data-tab="merch">Merch ›</button></div>
@@ -821,11 +868,16 @@ function studentForm(s){
     <div><div class="sub" style="font-size:12px;font-weight:700">Venues</div><div class="chips" style="margin-top:7px">${state.venues.map(v=>`<label class="tog" style="padding:9px 12px"><input type="checkbox" name="venue" value="${v.id}" ${s.venueIds.includes(v.id)?'checked':''}><span>${esc(v.name)}</span></label>`).join('')}</div></div>
     <div class="grid2"><label>Parent / guardian <span class="muted">(optional)</span><input name="guardian" value="${esc(s.guardian||'')}" autocomplete="off"></label>
       <label>Contact number <span class="muted">(optional)</span><input name="phone" type="tel" value="${esc(s.phone||'')}" autocomplete="off"></label></div>
+    <div class="grid2"><label class="tog" style="margin-top:0"><input type="checkbox" name="paysMonthly" ${s.paysMonthly!==false?'checked':''}><span>Pays monthly</span></label>
+      <label>Own fee £ <span class="muted">(optional)</span><input name="fee" type="number" min="0" step="0.5" value="${s.fee??''}" placeholder="${state.settings.monthlyFee||''}"></label></div>
     <label>Notes <span class="muted">(only what you need)</span><textarea name="notes">${esc(s.notes||'')}</textarea></label>
     <label class="tog"><input type="checkbox" name="ninja" ${s.ninja?'checked':''}><span>Mini Ninjas student</span></label>
     ${isNew?'':`<label class="tog"><input type="checkbox" name="active" ${s.active?'checked':''}><span>Active student</span></label>`}
     <div class="btns" style="margin-top:4px"><button type="submit" class="btn">${isNew?'Add student':'Save changes'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="delete-student" data-id="${s.id}">Delete</button>`}</div>
   </form>
+  ${isNew?'':(()=>{const ms=[...Array(6)].map((_,i)=>ymShift(ym(),-5+i)),o=state.oneToOnes.filter(x=>x.studentId===s.id);
+    return `<div class="eyebrow" style="margin-top:22px">Payments</div>${s.paysMonthly!==false?`<div class="pay-hist">${ms.map(k=>{const p=payFor(k,s.id),cur=k===ym();return `<button type="button" class="ph ${p?'on':cur?'cur':''}" data-act="pay-from-profile" data-id="${s.id}" data-m="${k}"><small>${ymLabel(k).slice(0,3)}</small>${p?'✓':'–'}</button>`}).join('')}</div>`:'<div class="sub" style="font-size:13px;margin-top:6px">Doesn\'t pay monthly.</div>'}
+    ${o.length?`<div class="sub" style="font-size:13px;margin-top:8px">${o.length} 1-1${o.length>1?'s':''} · ${o.filter(x=>!x.blockId&&!x.paid&&x.date<=iso()).length} unpaid${state.o2oBlocks.filter(b=>b.studentId===s.id&&blockLeft(b)>0).map(b=>` · block ${b.size-blockLeft(b)}/${b.size}${b.paid?'':' (unpaid)'}`).join('')}</div>`:''}`})()}
   ${hist.length?`<div class="eyebrow" style="margin-top:22px">Grading history</div>${hist.map(g=>`<div class="hist"><span>${beltHtml(g.from,false)} → ${beltHtml(g.to)}</span><span>${fmt(g.date,{day:'numeric',month:'short',year:'numeric'})}</span></div>`).join('')}`:''}
   ${att.length?`<div class="eyebrow" style="margin-top:22px">Recent attendance</div>${att.slice(-8).reverse().map(d=>`<div class="hist"><span>${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</span></div>`).join('')}`:''}`;
 }
@@ -844,6 +896,7 @@ function bindStudentForm(){
   f.addEventListener('submit',e=>{
     e.preventDefault();const fd=new FormData(f),name=String(fd.get('name')||'').trim();if(!name){toast('Add a name');return}
     const data={name,belt:Number(fd.get('belt'))||0,joined:fd.get('joined')||'',venueIds:fd.getAll('venue'),guardian:String(fd.get('guardian')||'').trim(),phone:String(fd.get('phone')||'').trim(),notes:String(fd.get('notes')||'').trim()};
+    data.paysMonthly=fd.get('paysMonthly')==='on';data.fee=fd.get('fee')===''||fd.get('fee')==null?null:Number(fd.get('fee'));
     data.ninja=fd.get('ninja')==='on';if(data.ninja)data.belt=0;
     if(f.dataset.id){const s=studentById(f.dataset.id);Object.assign(s,data,{active:fd.get('active')==='on'});toast('Saved')}
     else{const s={id:uid('s'),...data,active:true,checks:{},lastGrading:null};state.students.push(s);
@@ -1008,11 +1061,11 @@ async function xlGo(){const r=exportRegistersXlsx();if(!r)return;
 }
 
 /* ---------- CLASSES → APPLE CALENDAR (.ics) ---------- */
-function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
 function icsFold(line){const out=[];let cur='',bytes=0;for(const ch of line){const b=new TextEncoder().encode(ch).length;if(bytes+b>(out.length?74:75)){out.push(cur);cur='';bytes=0}cur+=ch;bytes+=b}out.push(cur);return out.join('\r\n ')}
 function icsStamp(){return new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
 const CAL_EXP_KEY='coachingOS_calExport';
-function calExpPrefs(){let p={};try{p=JSON.parse(localStorage.getItem(CAL_EXP_KEY)||'{}')||{}}catch(e){}return {weeks:p.weeks||2,venues:p.venues||[],plans:p.plans!==false,events:p.events!==false}}
+function calExpPrefs(){let p={};try{p=JSON.parse(localStorage.getItem(CAL_EXP_KEY)||'{}')||{}}catch(e){}return {weeks:p.weeks||2,venues:p.venues||[],plans:p.plans!==false,events:p.events!==false,o2o:p.o2o!==false}}
 function classExportEvents(o){
   const ev=[],start=new Date(),V=o.venues.length?new Set(o.venues):null;
   for(let i=0;i<o.weeks*7;i++){const d=addDays(start,i),ds=iso(d);
@@ -1031,6 +1084,7 @@ function classExportEvents(o){
     ev.push(['BEGIN:VEVENT',`UID:cos-event-${e.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${de}`,
       `SUMMARY:${icsEsc((e.type==='grading'?'🥋 ':e.type==='competition'?'🏆 ':'⛺ ')+e.title)}`,...(e.location?[`LOCATION:${icsEsc(e.location)}`]:[]),
       `DESCRIPTION:${icsEsc(`${(TIERS[e.tier]?.n?TIERS[e.tier].n+' ':'')+(EVENT_TYPES[e.type]?.n||'Event')} · ${levelsText(e)}${e.notes?'\n'+e.notes:''}`)}`,'TRANSP:TRANSPARENT','END:VEVENT'])})}
+  if(o.o2o){const end=iso(addDays(start,o.weeks*7));state.oneToOnes.filter(x=>x.date>=iso(start)&&x.date<end).forEach(x=>ev.push(o2oEvent(x)))}
   return {ev,classes:n,events:ev.length-n};
 }
 function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
@@ -1040,7 +1094,8 @@ function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
   <div class="flabel">Locations <span>· none ticked = all</span></div>
   <div class="chips">${state.venues.map(v=>`<label class="tog" style="padding:9px 12px"><input type="checkbox" class="ceVenue" value="${v.id}" ${o.venues.includes(v.id)?'checked':''}><span>${esc(v.name)}</span></label>`).join('')}</div>
   <div class="ck-big" style="margin-top:12px"><label class="tog"><input type="checkbox" id="cePlans" ${o.plans?'checked':''}><span>Include class plans in the notes</span></label>
-    <label class="tog"><input type="checkbox" id="ceEvents" ${o.events?'checked':''}><span>Include gradings, camps & competitions</span></label></div>
+    <label class="tog"><input type="checkbox" id="ceEvents" ${o.events?'checked':''}><span>Include gradings, camps & competitions</span></label>
+    <label class="tog"><input type="checkbox" id="ceO2o" ${o.o2o?'checked':''}><span>Include 1-1s</span></label></div>
   <div class="filter-total" style="margin-top:14px"><div><b>${r.classes}</b> <span>class sessions</span>${r.events?`<div class="ft-parts">+ ${r.events} event${r.events>1?'s':''}</div>`:''}</div></div>
   <div class="btns"><button type="button" class="btn" data-act="ce-add" ${r.ev.length?'':'disabled style="opacity:.5"'}>Add to Calendar</button><button type="button" class="btn ghost" data-act="ce-download" ${r.ev.length?'':'disabled style="opacity:.5"'}>Download .ics</button></div>
   <div id="ceHelp" class="ics-help">
@@ -1051,9 +1106,9 @@ function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
   </div>
   <div class="sub" style="font-size:12px;margin-top:10px;line-height:1.45">Tip: make a "Coaching" calendar in the Calendar app and add these to it, so old ones are easy to clear.</div>`}
 function openCalExport(){openSheet(calExportSheet());
-  const upd=()=>{const p={weeks:Number($('#ceWeeks').value),venues:[...document.querySelectorAll('.ceVenue:checked')].map(c=>c.value),plans:$('#cePlans').checked,events:$('#ceEvents').checked};
+  const upd=()=>{const p={weeks:Number($('#ceWeeks').value),venues:[...document.querySelectorAll('.ceVenue:checked')].map(c=>c.value),plans:$('#cePlans').checked,events:$('#ceEvents').checked,o2o:$('#ceO2o').checked};
     try{localStorage.setItem(CAL_EXP_KEY,JSON.stringify(p))}catch(e){}openCalExport()};
-  $('#ceWeeks').addEventListener('change',upd);document.querySelectorAll('.ceVenue,#cePlans,#ceEvents').forEach(c=>c.addEventListener('change',upd));
+  $('#ceWeeks').addEventListener('change',upd);document.querySelectorAll('.ceVenue,#cePlans,#ceEvents,#ceO2o').forEach(c=>c.addEventListener('change',upd));
 }
 function classIcs(){const {ev}=classExportEvents(calExpPrefs());
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coaching OS//Classes//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Coaching OS',...ev.flat(),'END:VCALENDAR'];
@@ -1254,6 +1309,272 @@ function promote(ids,date){
 }
 
 
+
+/* ---------- PAYMENTS: monthly fees + 1-1s (records only) ---------- */
+const PAY_METHODS=['Cash','Bank transfer','Card','Other'];
+function gbp(n){n=Number(n)||0;return '£'+(Number.isInteger(n)?n:n.toFixed(2))}
+function ym(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function ymLabel(k){const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1,12).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
+function ymShift(k,n){const [y,m]=k.split('-').map(Number);return ym(new Date(y,m-1+n,1,12))}
+function feeOf(s){return s.fee!=null&&s.fee!==''?Number(s.fee):Number(state.settings.monthlyFee)||0}
+function payers(){return state.students.filter(s=>s.active&&s.paysMonthly!==false)}
+function payFor(k,id){return state.payments[k]?.[id]||null}
+function dueDay(){return Number(state.settings.payDueDay)||1}
+function unpaidNow(){const k=ym();if(new Date().getDate()<dueDay())return [];return payers().filter(s=>!payFor(k,s.id))}
+function o2oPrice(){return Number(state.settings.oneToOneFee)||0}
+function o2oOn(date){return state.oneToOnes.filter(o=>o.date===date).sort((a,b)=>a.time.localeCompare(b.time))}
+function o2oWho(o){return o.studentId?(studentById(o.studentId)?.name||'Removed student'):(o.name||'1-1')}
+function o2oWhere(o){return o.venueId?venueName(o.venueId):(o.location||'')}
+function viewMoney(){
+  const M=ui.money;if(!M.month)M.month=ym();
+  const tabs=`<div class="chips seg"><button type="button" class="chip ${M.tab==='monthly'?'on':''}" data-act="money-tab" data-v="monthly">Monthly fees</button><button type="button" class="chip ${M.tab==='o2o'?'on':''}" data-act="money-tab" data-v="o2o">1-1s</button></div>`;
+  return M.tab==='o2o'?o2oView(tabs):monthlyView(tabs);
+}
+function monthlyView(tabs){
+  const M=ui.money,k=M.month,q=M.q.trim().toLowerCase();
+  const all=payers().filter(s=>M.venue==='all'||s.venueIds.includes(M.venue)).sort((a,b)=>a.name.localeCompare(b.name));
+  const paid=all.filter(s=>payFor(k,s.id)),unpaid=all.filter(s=>!payFor(k,s.id));
+  const expected=all.reduce((a,s)=>a+feeOf(s),0),received=paid.reduce((a,s)=>a+(Number(payFor(k,s.id).amount)||0),0);
+  const list=(M.show==='paid'?paid:M.show==='unpaid'?unpaid:all).filter(s=>!q||s.name.toLowerCase().includes(q));
+  const row=s=>{const p=payFor(k,s.id);
+    return `<div class="row pay-row ${p?'paid':''}">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${p?`<span class="badge ready">Paid ${gbp(p.amount)}</span><span>${esc(p.method||'')} · ${fmt(p.date)}</span>`:`<span>Due ${gbp(feeOf(s))}</span>${owedMonths(s).length>1?`<span style="color:var(--warn)">${owedMonths(s).length} months behind</span>`:''}${s.venueIds.length?`<span>${esc(s.venueIds.map(venueName).join(', '))}</span>`:''}`}</div></div>
+      ${p?`<button type="button" class="btn ghost sm" data-act="pay-open" data-id="${s.id}">Edit</button>`:`<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm msg-btn" data-act="remind-one" data-k="m:${s.id}" title="Send reminder">💬</button><button type="button" class="btn sm" data-act="pay-open" data-id="${s.id}">Mark paid</button></div>`}</div>`};
+  const noFee=!Number(state.settings.monthlyFee);
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Payments</div><h2 style="margin-top:4px">${ymLabel(k)}</h2></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="1">›</button></div></div>
+    ${tabs}
+    ${noFee?`<div class="prep-warn" style="margin-top:12px;border-color:rgba(255,178,61,.5);background:rgba(255,178,61,.08);color:#ffdca3"><b>Set your monthly fee</b> so the app knows what's due.<div style="display:flex;gap:8px;margin-top:8px"><input id="quickFee" type="number" min="0" step="0.5" placeholder="e.g. 35" style="margin:0"><button type="button" class="btn sm" data-act="quick-fee">Save</button></div></div>`:''}
+    <div class="pay-stats"><div><b>${gbp(received)}</b><span>received</span></div><div><b>${gbp(Math.max(0,expected-received))}</b><span>outstanding</span></div><div><b>${paid.length}/${all.length}</b><span>paid</span></div></div>
+    <div class="lv-bar" style="margin-top:10px"><span style="width:${expected?Math.min(100,received/expected*100):0}%;background:linear-gradient(90deg,#2fb36b,var(--ok))"></span></div>
+    ${(()=>{const n=payers().filter(s=>owedMonths(s).length).length;return n?`<button type="button" class="btn secondary" style="width:100%;margin-top:14px" data-act="remind-all" data-v="monthly">💬 Message outstanding payments (${n})</button>`:''})()}
+    <div class="chips" style="margin-top:14px">${[['unpaid',`Unpaid (${unpaid.length})`],['paid',`Paid (${paid.length})`],['all','All']].map(([v,l])=>`<button type="button" class="chip ${M.show===v?'on':''}" data-act="pay-show" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="chips" style="margin-top:6px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([v,l])=>`<button type="button" class="chip ${M.venue===v?'on':''}" data-act="pay-venue" data-v="${v}">${esc(l)}</button>`).join('')}</div>
+    <div class="search" style="margin-top:10px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="paySearch" type="search" placeholder="Find a student" value="${esc(M.q)}" autocomplete="off"></div>
+    <div class="list" id="payList">${list.length?list.map(row).join(''):`<div class="empty">${M.show==='unpaid'&&all.length?'Everyone has paid for '+ymLabel(k)+' 🎉':'No students to show.'}</div>`}</div>
+    <div class="sub" style="font-size:12px;margin-top:12px;line-height:1.45">Standard fee ${gbp(state.settings.monthlyFee)} · due on the ${dueDay()}${['st','nd','rd'][((dueDay()+90)%100-10)%10-1]||'th'} · change in Settings. Set a different fee, or turn monthly payments off, on a student's profile.</div>
+  </div>`;
+}
+function paySheet(id){const s=studentById(id),k=ui.money.month||ym(),p=payFor(k,id);
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${ymLabel(k)}</div><h2 style="font-size:26px">${esc(s.name)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <form id="payForm" class="stack" data-id="${id}">
+    <div class="grid2"><label>Amount (£)<input name="amount" type="number" min="0" step="0.01" value="${p?p.amount:feeOf(s)}" required></label><label>Date paid<input name="date" type="date" value="${p?p.date:iso()}"></label></div>
+    <div><div class="sub" style="font-size:12px;font-weight:700">Method</div><div class="chips" style="margin-top:7px">${PAY_METHODS.map(m=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="method" value="${m}" ${(p?p.method:'Cash')===m?'checked':''}><span>${m}</span></label>`).join('')}</div></div>
+    <label>Note <span class="muted">(optional)</span><input name="note" value="${esc(p?.note||'')}" placeholder="e.g. paid for 2 siblings" autocomplete="off"></label>
+    <div class="btns"><button type="submit" class="btn">${p?'Save':'Mark as paid'}</button>${p?`<button type="button" class="btn danger" data-act="pay-undo" data-id="${id}">Mark unpaid</button>`:''}</div>
+  </form>`}
+function openPay(id){openSheet(paySheet(id));$('#payForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),k=ui.money.month||ym();
+  (state.payments[k]=state.payments[k]||{})[id]={amount:Number(fd.get('amount'))||0,date:fd.get('date')||iso(),method:fd.get('method')||'Cash',note:String(fd.get('note')||'').trim()};
+  save();closeSheet();render();toast('Payment recorded')})}
+/* ----- payment reminder messages (copy / WhatsApp) ----- */
+const MSG_DEF={
+  m1:"Hi {name}, just a friendly reminder that {whose} karate fees for {months} ({amount}) haven't come through yet. You can pay by bank transfer or at the next class. Thank you! {coach}",
+  m2:"Hi {name}, just a reminder that {whose} karate fees for {months} are now outstanding, {amount} in total. Could you please arrange payment this week, by bank transfer or at the next class? Thank you, {coach}",
+  m3:"Hi {name}, {whose} karate fees are now {count} months behind ({months}), {amount} in total. Please could you get in touch so we can sort this out before the next class? Thanks, {coach}",
+  o2o:"Hi {name}, just a friendly reminder that payment for {whose} {what} ({amount}) is still outstanding. You can pay by bank transfer or at the next session. Thank you! {coach}"};
+const MSG_GROUPS=[['m1','1 month outstanding'],['m2','2 months outstanding'],['m3','3+ months outstanding']];
+function msgTpl(k){return state.settings['msg_'+k]||MSG_DEF[k]}
+function coachSign(){return state.settings.coachSign??'Jack'}
+function whoVars(sid,name){const s=sid?studentById(sid):null,stuName=s?s.name:(name||''),first=stuName.split(' ')[0]||'';
+  let g=(s?.guardian||'').trim();if(/^(parent|guardian|mum|dad)\b/i.test(g))g='';return {name:g?g.split(' ')[0]:first,student:stuName,whose:g?first+"'s":'your',phone:s?.phone||''}}
+function payStart(){const ks=Object.keys(state.payments).filter(k=>Object.keys(state.payments[k]||{}).length).sort();return state.settings.payStart||ks[0]||ym()}
+function lastDueMonth(){return new Date().getDate()>=dueDay()?ym():ymShift(ym(),-1)}
+function owedMonths(s){const out=[],end=lastDueMonth();let k=payStart();const j=s.joined?s.joined.slice(0,7):k;if(j>k)k=j;
+  let n=0;while(k<=end&&n<36){if(!payFor(k,s.id))out.push(k);k=ymShift(k,1);n++}return out}
+function monthList(ks){const n=ks.map(k=>ymLabel(k).replace(/ \d{4}$/,''));return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]}
+function fillMsg(t,v){return t.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m).replace(/\s+$/,'')}
+function waLink(phone,text){let p=String(phone||'').replace(/[^\d+]/g,'');if(p.startsWith('+'))p=p.slice(1);else if(p.startsWith('00'))p=p.slice(2);else if(p.startsWith('0'))p='44'+p.slice(1);
+  return `https://wa.me/${p}?text=${encodeURIComponent(text)}`}
+function remindItems(kind){const out=[];
+  if(kind==='monthly'){payers().map(s=>({s,ow:owedMonths(s)})).filter(x=>x.ow.length).sort((a,b)=>b.ow.length-a.ow.length||a.s.name.localeCompare(b.s.name)).forEach(({s,ow})=>{
+    const v=whoVars(s.id),amt=gbp(feeOf(s)*ow.length),g=ow.length>=3?'m3':'m'+ow.length;
+    out.push({key:`m:${s.id}:${ow[ow.length-1]}`,sid:s.id,group:g,who:s.name,phone:v.phone,sub:`${ow.length} month${ow.length>1?'s':''} · ${amt}`,amount:feeOf(s)*ow.length,
+      text:fillMsg(msgTpl(g),{...v,months:monthList(ow),month:monthList(ow),count:ow.length,amount:amt,coach:coachSign()})})})}
+  else{const today=iso();
+    state.o2oBlocks.filter(b=>!b.paid).forEach(b=>{const v=whoVars(b.studentId,b.name);out.push({key:'b:'+b.id,group:'blocks',who:blockWho(b),phone:v.phone,sub:`Block of ${b.size} · ${gbp(b.price)}`,amount:Number(b.price)||0,text:fillMsg(msgTpl('o2o'),{...v,what:`block of ${b.size} 1-1 sessions`,amount:gbp(b.price),coach:coachSign()})})});
+    state.oneToOnes.filter(o=>!o.blockId&&!o.paid&&o.date<=today).sort((a,b)=>a.date.localeCompare(b.date)).forEach(o=>{const v=whoVars(o.studentId,o.name);
+      out.push({key:'o:'+o.id,group:'singles',who:o2oWho(o),phone:v.phone,sub:`1-1 ${satLabel(o.date)} · ${gbp(o.price)}`,amount:Number(o.price)||0,text:fillMsg(msgTpl('o2o'),{...v,what:`1-1 on ${satLabel(o.date,true)}`,amount:gbp(o.price),coach:coachSign()})})})}
+  return out}
+function remindCard(it,i){const r=state.reminded?.[it.key];
+  return `<div class="msg-card" data-i="${i}"><div class="msg-top"><div><b>${esc(it.who)}</b><span>${esc(it.sub)}${it.phone?' · '+esc(it.phone):' · <i>no number saved</i>'}</span></div>${r?`<em>Sent ${fmt(r)}</em>`:''}</div>
+    <textarea class="msg-text" rows="4">${esc(it.text)}</textarea>
+    <div class="btns" style="margin-top:8px"><button type="button" class="btn sm" data-msg="wa" data-i="${i}">WhatsApp</button><button type="button" class="btn ghost sm" data-msg="copy" data-i="${i}">Copy</button></div></div>`}
+function openRemind(kind,onlyKey){let items=remindItems(kind);if(onlyKey)items=items.filter(x=>x.key===onlyKey||('m:'+x.sid)===onlyKey);
+  const groups=kind==='monthly'?MSG_GROUPS:[['blocks','Blocks unpaid'],['singles','Single lessons unpaid']];
+  const body=onlyKey?items.map(remindCard).join(''):groups.map(([g,l])=>{const its=items.map((x,i)=>[x,i]).filter(([x])=>x.group===g);if(!its.length)return '';
+    const sent=its.filter(([x])=>state.reminded?.[x.key]).length;
+    return `<details class="msg-group" ${its.length<=3?'open':''}><summary><div><b>${l}</b><span>${its.length} ${its.length>1?'people':'person'} · ${gbp(its.reduce((a,[x])=>a+x.amount,0))}${sent?` · ${sent} sent`:''}</span></div><span class="bg-n">${its.length}</span></summary>
+      <div class="stack" style="margin-top:10px">${its.map(([x,i])=>remindCard(x,i)).join('')}</div></details>`}).join('');
+  openSheet(`<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Payment reminders</div><h2 style="font-size:26px">${onlyKey?esc(items[0]?.who||''):`${items.length} outstanding`}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="sub" style="font-size:13px;line-height:1.45">${items.length?'Tap <b>WhatsApp</b> to open the chat with the message typed out, or <b>Copy</b> it to paste anywhere. You can edit a message first.':'Nothing outstanding 🎉'}</div>
+  <div class="stack" style="margin-top:12px">${body}</div>
+  <div class="sub" style="font-size:12px;margin-top:12px">Change the wording for each group in Settings → Payment messages.</div>`);
+  $('#sheetBody').onclick=async e=>{const b=e.target.closest('[data-msg]');if(!b)return;const it=items[+b.dataset.i],txt=b.closest('.msg-card').querySelector('.msg-text').value;
+    state.reminded=state.reminded||{};state.reminded[it.key]=iso();save();
+    const em=b.closest('.msg-card').querySelector('em')||b.closest('.msg-card').querySelector('.msg-top').appendChild(document.createElement('em'));em.textContent='Sent '+fmt(iso());
+    if(b.dataset.msg==='wa'){window.open(waLink(it.phone,txt),'_blank');if(!it.phone)toast('No number saved – pick the contact in WhatsApp')}
+    else{try{await navigator.clipboard.writeText(txt);toast('Message copied')}catch(err){const ta=b.closest('.msg-card').querySelector('.msg-text');ta.select();document.execCommand('copy');toast('Message copied')}}}}
+
+/* ----- 1-1s: Saturday slots, blocks, session structure ----- */
+function o2oSlots(){const s=state.settings.o2oSlots;return Array.isArray(s)&&s.length?s:['09:00','10:00','11:00','12:00']}
+function o2oLen(){return Number(state.settings.o2oLen)||60}
+function o2oPriceFor(k){const p=state.settings.o2oPrices||{};return Number(p[k])||(k==='single'?Number(state.settings.oneToOneFee)||0:0)}
+function snapSat(ds){const d=parseISO(ds);return iso(addDays(d,(6-d.getDay()+7)%7))}
+function satLabel(ds,long){return parseISO(ds).toLocaleDateString('en-GB',long?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'short'})}
+const O2O_FOOT={practice:'Footwork practice',space:'Footwork – space management (angle & distance)'};
+const O2O_STEPS=[['warm','Warm-up'],['foot','Footwork'],['shadow','Shadow sparring – repertoire'],['drill','Drill practice'],['pads','Drill it on pads'],['expr','Expressive rounds on pads'],['mob','Mobility training']];
+function o2oDefStruct(){return {rounds:3,foot:'practice',expr:3,off:['mob'],focus:''}}
+function o2oStruct(o){return Object.assign(o2oDefStruct(),o.structure||{})}
+function structLines(st){const on=k=>!st.off.includes(k),f=st.focus?` (${st.focus})`:'';const L=[];
+  if(on('warm'))L.push(`Warm-up – skipping × ${st.rounds} rounds`);if(on('foot'))L.push(O2O_FOOT[st.foot]||O2O_FOOT.practice);
+  if(on('shadow'))L.push('Shadow sparring – repertoire'+f);if(on('drill'))L.push('Drill practice'+f);if(on('pads'))L.push('Drill it on pads'+f);
+  if(on('expr'))L.push(`${st.expr} expressive rounds on pads`);if(on('mob'))L.push('Mobility training');return L}
+function blockById(id){return state.o2oBlocks.find(b=>b.id===id)}
+function blockSessions(b){return state.oneToOnes.filter(o=>o.blockId===b.id).sort((a,c)=>a.date.localeCompare(c.date)||a.time.localeCompare(c.time))}
+function blockLeft(b,exclude){return b.size-blockSessions(b).filter(o=>o.id!==exclude).length}
+function blockWho(b){return b.studentId?(studentById(b.studentId)?.name||'Removed student'):(b.name||'')}
+function sameWho(x,sid,name){return sid?x.studentId===sid:(!x.studentId&&(x.name||'').toLowerCase()===String(name||'').toLowerCase()&&name)}
+function openBlocksFor(sid,name,exclude){return state.o2oBlocks.filter(b=>sameWho(b,sid,name)&&blockLeft(b,exclude)>0)}
+function o2oPaid(o){if(o.blockId){const b=blockById(o.blockId);return !!b?.paid}return !!o.paid}
+function o2oTag(o){if(o.blockId){const b=blockById(o.blockId);if(b){const n=blockSessions(b).findIndex(x=>x.id===o.id)+1;return `Block ${n}/${b.size}`}}return gbp(o.price)}
+function o2oStatus(o,today=iso()){return o2oPaid(o)?'<span style="color:var(--ok)">Paid ✓</span>':o.blockId?'<span style="color:var(--warn)">Block unpaid</span>':o.date<=today?'<span style="color:var(--warn)">Unpaid</span>':'Booked'}
+function o2oIncomeIn(mk){let t=0;state.oneToOnes.forEach(o=>{if(!o.blockId&&o.paid&&(o.paidDate||o.date).startsWith(mk))t+=Number(o.price)||0});
+  state.o2oBlocks.forEach(b=>{if(b.paid&&(b.paidDate||b.bought).startsWith(mk))t+=Number(b.price)||0});return t}
+function o2oView(tabs){
+  const M=ui.money,today=iso(),mk=ym();if(!M.sat||M.sat<snapSat(today))M.sat=snapSat(today);
+  const up=state.oneToOnes.filter(o=>o.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  const past=state.oneToOnes.filter(o=>o.date<today).sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
+  const unS=state.oneToOnes.filter(o=>!o.blockId&&!o.paid&&o.date<=today),unB=state.o2oBlocks.filter(b=>!b.paid);
+  const owed=unS.reduce((a,o)=>a+(Number(o.price)||0),0)+unB.reduce((a,b)=>a+(Number(b.price)||0),0);
+  const actB=state.o2oBlocks.filter(b=>blockLeft(b)>0);
+  const row=o=>`<button type="button" class="row o2o-row ${o2oPaid(o)?'paid':(!o.blockId&&o.date<=today)?'due':''}" data-act="o2o-open" data-id="${o.id}">
+    <div class="ev-date" style="--ec:#c9b8ff"><b>${parseISO(o.date).getDate()}</b><span>${parseISO(o.date).toLocaleDateString('en-GB',{month:'short'})}</span></div>
+    <div class="rmain"><div class="rname">${esc(o2oWho(o))}</div><div class="rmeta"><span>${esc(o.time)}–${esc(o.end)}</span>${o2oWhere(o)?`<span>${esc(o2oWhere(o))}</span>`:''}${o2oStruct(o).focus?`<span>${esc(o2oStruct(o).focus)}</span>`:o.focus?`<span>${esc(o.focus)}</span>`:''}</div></div>
+    <div class="rside"><b style="font-family:var(--cond);font-size:18px;color:#fff">${o2oTag(o)}</b><div>${o2oStatus(o,today)}</div></div></button>`;
+  const brow=b=>{const used=b.size-blockLeft(b);return `<button type="button" class="row o2o-row ${b.paid?'paid':'due'}" data-act="blk-open" data-id="${b.id}">
+    <div class="ev-date" style="--ec:#c9b8ff"><b>${b.size}</b><span>block</span></div>
+    <div class="rmain"><div class="rname">${esc(blockWho(b))}</div><div class="rmeta"><span>${used} of ${b.size} used</span><span>${blockLeft(b)} left</span></div>
+    <div class="lv-bar" style="margin-top:6px"><span style="width:${used/b.size*100}%;background:#c9b8ff"></span></div></div>
+    <div class="rside"><b style="font-family:var(--cond);font-size:18px;color:#fff">${gbp(b.price)}</b><div>${b.paid?'<span style="color:var(--ok)">Paid ✓</span>':'<span style="color:var(--warn)">Unpaid</span>'}</div></div></button>`};
+  const sat=M.sat,booked=o2oOn(sat);
+  const slotChips=o2oSlots().map(t=>{const b=booked.find(o=>o.time===t);return b?`<button type="button" class="slot taken" data-act="o2o-open" data-id="${b.id}"><b>${t}</b><span>${esc(o2oWho(b).split(' ')[0])}</span></button>`:`<button type="button" class="slot" data-act="o2o-slot" data-d="${sat}" data-t="${t}"><b>${t}</b><span>Free</span></button>`}).join('');
+  const extra=booked.filter(o=>!o2oSlots().includes(o.time)).map(o=>`<button type="button" class="slot taken" data-act="o2o-open" data-id="${o.id}"><b>${o.time}</b><span>${esc(o2oWho(o).split(' ')[0])}</span></button>`).join('');
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Payments</div><h2 style="margin-top:4px">1-1s</h2></div><button type="button" class="btn" data-act="o2o-new">+ Book 1-1</button></div>
+    ${tabs}
+    <div class="sat-box"><div class="head" style="margin:0"><div><div class="eyebrow">Saturday slots</div><h3 style="margin-top:4px">${satLabel(sat,true)}</h3></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="o2o-sat" data-n="-7" ${sat<=snapSat(today)?'disabled style="opacity:.4"':''}>‹</button><button type="button" class="btn ghost sm" data-act="o2o-sat" data-n="7">›</button></div></div>
+      <div class="slots">${slotChips}${extra}</div></div>
+    <div class="pay-stats"><div><b>${state.oneToOnes.filter(o=>o.date.startsWith(mk)).length}</b><span>this month</span></div><div><b>${gbp(o2oIncomeIn(mk))}</b><span>paid this month</span></div><div><b style="color:${owed?'var(--warn)':'#fff'}">${gbp(owed)}</b><span>${unS.length+unB.length} unpaid</span></div></div>
+    ${up.length?`<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="o2o-cal-all">📅 Add upcoming 1-1s to Calendar</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1s')}</div>`:''}
+    ${unS.length||unB.length?`<div class="sect">Waiting for payment<span>${unS.length+unB.length}</span></div><button type="button" class="btn secondary sm" style="margin-bottom:8px" data-act="remind-all" data-v="o2o">💬 Message outstanding 1-1 payments</button><div class="list">${unB.map(brow).join('')}${unS.sort((a,b)=>a.date.localeCompare(b.date)).map(row).join('')}</div>`:''}
+    <div class="sect">Coming up<span>${up.length}</span></div><div class="list">${up.length?up.map(row).join(''):'<div class="empty" style="padding:14px">No 1-1s booked. Tap a free Saturday slot or <b>+ Book 1-1</b>.</div>'}</div>
+    ${actB.filter(b=>b.paid).length?`<div class="sect">Active blocks<span>${actB.filter(b=>b.paid).length}</span></div><div class="list">${actB.filter(b=>b.paid).map(brow).join('')}</div>`:''}
+    ${past.length?`<div class="sect">Past<span>${past.length}</span></div><div class="list">${past.slice(0,15).map(row).join('')}</div>`:''}
+    <div class="sub" style="font-size:12px;margin-top:12px;line-height:1.45">Slot times, session length and prices are in Settings.</div>
+  </div>`;
+}
+function icsHelpHtml(f){return `<b>On iPhone, finish it off like this:</b><ol><li>In the share sheet, tap <b>Save to Files</b>.</li><li>Open the <b>Files</b> app and tap the <b>${f}</b> file.</li><li>Tap <b>Add All</b> (or <b>Add</b>), then pick a calendar.</li></ol>`}
+function o2oDraft(o,date,time){if(o){const d=JSON.parse(JSON.stringify(o));d.len=Math.max(15,toMin(o.end)-toMin(o.time));d.structure=o2oStruct(o);
+    d.payOpt=o.blockId?'block:'+o.blockId:'single';const b=o.blockId?blockById(o.blockId):null;d.bPaid=!!b?.paid;d.bMethod=b?.method||'Cash';d.bPrice=b?.price??'';return d}
+  return {id:'',studentId:'',name:'',date:snapSat(date||iso()),time:time||o2oSlots()[0],len:o2oLen(),venueId:state.venues[0]?.id||'',location:'',price:o2oPriceFor('single'),payOpt:'single',paid:false,method:'Cash',bPaid:false,bMethod:'Cash',bPrice:'',notes:'',structure:o2oDefStruct()}}
+function o2oSheetHtml(d,justBooked){const isNew=!d.id,today=iso(),st=d.structure;
+  const studs=state.students.filter(s=>s.active).sort((a,b)=>a.name.localeCompare(b.name));
+  const sats=[...Array(10)].map((_,i)=>iso(addDays(parseISO(snapSat(today)),i*7)));if(!sats.includes(d.date))sats.push(d.date);sats.sort();
+  const taken=new Map(state.oneToOnes.filter(o=>o.date===d.date&&o.id!==d.id).map(o=>[o.time,o]));
+  const slots=[...new Set([...o2oSlots(),...(o2oSlots().includes(d.time)?[]:[d.time])])].sort();
+  const blocks=(d.studentId||d.name)?openBlocksFor(d.studentId,d.name,d.id):[];
+  if(d.payOpt.startsWith('block:')&&!blocks.find(b=>'block:'+b.id===d.payOpt)){const b=blockById(d.payOpt.slice(6));if(b)blocks.unshift(b)}
+  const payOpts=[...blocks.map(b=>['block:'+b.id,`Use block of ${b.size} · ${blockLeft(b)} left`]),['single','Single lesson'],['new4','Block of 4'],['new10','Block of 10']];
+  const isBlockOpt=d.payOpt!=='single',isNewBlock=d.payOpt==='new4'||d.payOpt==='new10',curB=d.payOpt.startsWith('block:')?blockById(d.payOpt.slice(6)):null;
+  const on=k=>!st.off.includes(k);
+  const step=(k,label,inner='')=>`<div class="st-step ${on(k)?'':'off'}"><label class="st-head"><input type="checkbox" data-o2o="step" value="${k}" ${on(k)?'checked':''}><span>${label}</span></label>${on(k)&&inner?`<div class="st-in">${inner}</div>`:''}</div>`;
+  const methods=(nm,cur)=>`<div class="chips">${PAY_METHODS.map(m=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="${nm}" value="${m}" ${cur===m?'checked':''}><span>${m}</span></label>`).join('')}</div>`;
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'Book 1-1':'1-1 · '+satLabel(d.date,true)}</div><h2 style="font-size:26px">${isNew?'New 1-1':esc(o2oWho(d))}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  ${justBooked?`<div class="booked-banner"><b>Booked ✓</b> Add it to your calendar:</div>`:''}
+  ${isNew?'':`<div class="btns" style="margin:0 0 14px"><button type="button" class="btn ${justBooked?'':'ghost'} sm" data-act="o2o-cal" data-id="${d.id}">📅 Add to Calendar</button>${!justBooked&&d.id&&(()=>{const o=state.oneToOnes.find(x=>x.id===d.id);return o&&!o2oPaid(o)&&(o.blockId||o.date<=today)})()?`<button type="button" class="btn ghost sm" data-act="remind-one" data-k="${d.blockId?'b:'+d.blockId:'o:'+d.id}" data-v="o2o">💬 Payment reminder</button>`:''}</div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1')}</div>`}
+  <form id="o2oForm" class="stack">
+    <label>Student<select name="studentId" data-o2o="rr"><option value="">Someone not in the app…</option>${studs.map(s=>`<option value="${s.id}" ${d.studentId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+    ${d.studentId?'':`<label>Name<input name="name" data-o2o="rrblur" value="${esc(d.name||'')}" autocomplete="off"></label>`}
+    <div><div class="flabel">Saturday</div><div class="chips sat-chips">${sats.map(s=>`<button type="button" class="chip ${s===d.date?'on':''}" data-o2o="date" data-v="${s}">${satLabel(s)}</button>`).join('')}<label class="chip" style="position:relative">Later…<input type="date" data-o2o="datepick" style="position:absolute;inset:0;opacity:0;margin:0"></label></div></div>
+    <div><div class="flabel">Time slot <span>· ${o2oLen()===d.len?d.len+' min':''}</span></div><div class="slots">${slots.map(t=>{const o=taken.get(t);return `<button type="button" class="slot ${t===d.time?'on':''} ${o?'taken':''}" data-o2o="time" data-v="${t}" ${o?'disabled':''}><b>${t}</b><span>${o?esc(o2oWho(o).split(' ')[0]):t===d.time?'Selected':'Free'}</span></button>`}).join('')}</div>
+      <div class="grid2" style="margin-top:8px"><label>Start<input type="time" name="time" data-o2o="rr" value="${d.time}"></label><label>Length (min)<input type="number" name="len" min="15" step="5" data-o2o="rr" value="${d.len}"></label></div>
+      ${taken.get(d.time)?`<div class="prep-warn" style="margin-top:8px">${esc(o2oWho(taken.get(d.time)))} is already booked at ${d.time}.</div>`:''}</div>
+    <div class="grid2"><label>Location<select name="venueId"><option value="">Other…</option>${state.venues.map(v=>`<option value="${v.id}" ${d.venueId===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><label>Other location<input name="location" value="${esc(d.location||'')}" autocomplete="off"></label></div>
+
+    <div class="st-box"><div class="eyebrow">Session structure</div>
+      <label style="margin-top:8px">Focus / drill<input name="focus" value="${esc(st.focus||'')}" placeholder="e.g. back-leg counter, blitz entry" autocomplete="off"></label>
+      ${step('warm','Warm-up – skipping',`<div class="chips">${[2,3].map(n=>`<button type="button" class="chip ${st.rounds===n?'on':''}" data-o2o="rounds" data-v="${n}">${n} rounds</button>`).join('')}</div>`)}
+      ${step('foot','Footwork',`<div class="chips">${Object.entries(O2O_FOOT).map(([k,l])=>`<button type="button" class="chip ${st.foot===k?'on':''}" data-o2o="foot" data-v="${k}">${k==='practice'?'Footwork practice':'Space management – angle & distance'}</button>`).join('')}</div>`)}
+      ${step('shadow','Shadow sparring – repertoire')}
+      ${step('drill','Drill practice')}
+      ${step('pads','Drill it on pads')}
+      ${step('expr','Expressive rounds on pads',`<div class="chips">${[2,3,4].map(n=>`<button type="button" class="chip ${st.expr===n?'on':''}" data-o2o="expr" data-v="${n}">${n} rounds</button>`).join('')}</div>`)}
+      ${step('mob','Mobility training')}
+    </div>
+
+    <div><div class="flabel">Payment</div><div class="chips">${payOpts.map(([v,l])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="payOpt" data-o2o="rr" value="${v}" ${d.payOpt===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+    ${!isBlockOpt?`<div class="grid2"><label>Price (£)<input name="price" type="number" min="0" step="0.5" value="${d.price??''}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="paid" ${d.paid?'checked':''}><span>Paid</span></label></div>${methods('method',d.method||'Cash')}`
+     :`<div class="st-box">${isNewBlock?`<div class="sub" style="font-size:13px">Starts a new <b>block of ${d.payOpt==='new4'?4:10}</b> — this is session 1.</div>`:curB?`<div class="sub" style="font-size:13px">Block of ${curB.size} · this will be session ${curB.size-blockLeft(curB,d.id)+1} of ${curB.size}.</div>`:''}
+        <div class="grid2" style="margin-top:8px"><label>Block price (£)<input name="bPrice" type="number" min="0" step="0.5" value="${isNewBlock&&d.bPrice===''?(o2oPriceFor(d.payOpt==='new4'?'block4':'block10')||''):d.bPrice}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="bPaid" ${d.bPaid?'checked':''}><span>Block paid</span></label></div>${methods('bMethod',d.bMethod||'Cash')}</div>`}
+    <label>Notes<textarea name="notes">${esc(d.notes||'')}</textarea></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Book 1-1':'Save'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="o2o-del" data-id="${d.id}">Delete</button>`}</div>
+  </form>`}
+function o2oCapture(){const f=$('#o2oForm');if(!f)return;const fd=new FormData(f),d=ui.o2oD;
+  d.studentId=fd.get('studentId')||'';if(fd.has('name'))d.name=String(fd.get('name')).trim();if(d.studentId)d.name='';
+  if(fd.get('time'))d.time=fd.get('time');d.len=Math.max(15,Number(fd.get('len'))||o2oLen());
+  d.venueId=fd.get('venueId')||'';d.location=String(fd.get('location')||'').trim();d.structure.focus=String(fd.get('focus')||'').trim();
+  d.payOpt=fd.get('payOpt')||'single';if(fd.has('price'))d.price=fd.get('price');if(fd.has('method')){d.paid=fd.get('paid')==='on';d.method=fd.get('method')}
+  if(fd.has('bPrice')){d.bPrice=fd.get('bPrice');d.bPaid=fd.get('bPaid')==='on';d.bMethod=fd.get('bMethod')||'Cash'}
+  d.notes=String(fd.get('notes')||'').trim()}
+function o2oDraw(justBooked,fresh){const sb=$('#sheetBody'),y=sb&&!fresh&&!justBooked?sb.scrollTop:0;openSheet(o2oSheetHtml(ui.o2oD,justBooked));if(sb)sb.scrollTop=y;
+  const f=$('#o2oForm');
+  f.addEventListener('change',e=>{const t=e.target,k=t.dataset.o2o;
+    if(k==='step'){o2oCapture();const st=ui.o2oD.structure;st.off=t.checked?st.off.filter(x=>x!==t.value):[...st.off,t.value];o2oDraw();return}
+    if(k==='datepick'){if(t.value){o2oCapture();const s=snapSat(t.value);if(s!==t.value)toast('1-1s are on Saturdays – moved to '+satLabel(s));ui.o2oD.date=s;o2oDraw()}return}
+    if(k==='rr'||k==='rrblur'){const prev=ui.o2oD.studentId;o2oCapture();const d=ui.o2oD;
+      if(t.name==='studentId'&&!d.id&&prev!==d.studentId){const last=state.oneToOnes.filter(o=>sameWho(o,d.studentId,d.name)).sort((a,b)=>b.date.localeCompare(a.date))[0];
+        if(last)d.structure=Object.assign(o2oStruct(last),{focus:o2oStruct(last).focus});const ob=openBlocksFor(d.studentId,d.name,d.id)[0];d.payOpt=ob?'block:'+ob.id:'single'}
+      if(t.name==='payOpt'&&d.payOpt.startsWith('block:')){const b=blockById(d.payOpt.slice(6));d.bPaid=!!b?.paid;d.bMethod=b?.method||'Cash';d.bPrice=b?.price??''}
+      if(t.name==='payOpt'&&(d.payOpt==='new4'||d.payOpt==='new10')){d.bPrice='';d.bPaid=false}
+      o2oDraw()}});
+  f.addEventListener('click',e=>{const b=e.target.closest('[data-o2o]');if(!b||b.tagName!=='BUTTON')return;e.preventDefault();o2oCapture();const d=ui.o2oD,v=b.dataset.v;
+    ({date:()=>d.date=v,time:()=>d.time=v,rounds:()=>d.structure.rounds=Number(v),expr:()=>d.structure.expr=Number(v),foot:()=>d.structure.foot=v})[b.dataset.o2o]?.();o2oDraw()});
+  f.addEventListener('submit',e=>{e.preventDefault();o2oCapture();o2oSave()});
+}
+function openO2o(id,date,time,justBooked){const o=id?state.oneToOnes.find(x=>x.id===id):null;if(id&&!o)return;ui.o2oD=o2oDraft(o,date,time);o2oDraw(justBooked,true)}
+function o2oSave(){const d=ui.o2oD;if(!d.studentId&&!d.name){toast('Pick a student or enter a name');return}
+  const clash=state.oneToOnes.find(o=>o.id!==d.id&&o.date===d.date&&o.time===d.time);if(clash){toast(o2oWho(clash)+' already has '+d.time);return}
+  const data={studentId:d.studentId,name:d.studentId?'':d.name,date:d.date,time:d.time,end:fromMin(toMin(d.time)+d.len),venueId:d.venueId,location:d.location,notes:d.notes,structure:{...d.structure,off:[...d.structure.off]}};
+  if(d.payOpt==='single'){Object.assign(data,{blockId:null,price:Number(d.price)||0,paid:!!d.paid,method:d.method||'Cash'});
+    const old=d.id?state.oneToOnes.find(x=>x.id===d.id):null;data.paidDate=data.paid?(old?.paid&&old.paidDate?old.paidDate:iso()):null}
+  else{let b;const bp={price:Number(d.bPrice)||0,paid:!!d.bPaid,method:d.bMethod||'Cash'};
+    if(d.payOpt==='new4'||d.payOpt==='new10'){b={id:uid('blk'),studentId:d.studentId,name:d.studentId?'':d.name,size:d.payOpt==='new4'?4:10,bought:iso(),...bp,paidDate:bp.paid?iso():null};state.o2oBlocks.push(b)}
+    else{b=blockById(d.payOpt.slice(6));if(bp.paid&&!b.paid)b.paidDate=iso();if(!bp.paid)b.paidDate=null;Object.assign(b,bp)}
+    Object.assign(data,{blockId:b.id,price:0,paid:false})}
+  let id=d.id;if(id)Object.assign(state.oneToOnes.find(x=>x.id===id),data);else{id=uid('o2o');state.oneToOnes.push({id,...data})}
+  save();render();if(!d.id){openO2o(id,null,null,true);toast('1-1 booked')}else{closeSheet();toast('1-1 saved')}}
+function blockSheet(b){const ss=blockSessions(b);
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Block of ${b.size}</div><h2 style="font-size:26px">${esc(blockWho(b))}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="filter-total"><div><b>${ss.length} of ${b.size}</b> <span>sessions booked · ${blockLeft(b)} left</span></div></div>
+  <div class="list" style="margin-top:10px">${ss.map((o,i)=>`<button type="button" class="row" data-act="o2o-open" data-id="${o.id}"><div class="rmain"><div class="rname">${i+1}. ${satLabel(o.date,true)}</div><div class="rmeta"><span>${o.time}–${o.end}</span>${o.date<iso()?'<span>Done</span>':''}</div></div></button>`).join('')}</div>
+  <form id="blkForm" class="stack" style="margin-top:14px">
+    <div class="grid2"><label>Block price (£)<input name="price" type="number" min="0" step="0.5" value="${b.price}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="paid" ${b.paid?'checked':''}><span>Paid</span></label></div>
+    <div class="chips">${PAY_METHODS.map(m=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="method" value="${m}" ${(b.method||'Cash')===m?'checked':''}><span>${m}</span></label>`).join('')}</div>
+    <div class="btns"><button type="submit" class="btn">Save</button>${blockLeft(b)>0?`<button type="button" class="btn secondary" data-act="blk-book" data-id="${b.id}">+ Book next session</button>`:''}<button type="button" class="btn danger" data-act="blk-del" data-id="${b.id}">Delete block</button></div>${b.paid?'':`<button type="button" class="btn ghost sm" style="margin-top:6px" data-act="remind-one" data-k="b:${b.id}" data-v="o2o">💬 Payment reminder</button>`}
+  </form>`}
+function openBlock(id){const b=blockById(id);if(!b)return;openSheet(blockSheet(b));$('#blkForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);
+  const paid=fd.get('paid')==='on';if(paid&&!b.paid)b.paidDate=iso();if(!paid)b.paidDate=null;Object.assign(b,{price:Number(fd.get('price'))||0,paid,method:fd.get('method')||'Cash'});save();closeSheet();render();toast('Block saved')})}
+function o2oEvent(o){const t=x=>o.date.replace(/-/g,'')+'T'+x.replace(':','')+'00',st=o2oStruct(o);
+  const desc=`1-1 · ${o2oWho(o)}${st.focus?'\nFocus: '+st.focus:''}\n\nSESSION\n${structLines(st).map((l,i)=>`${i+1}. ${l}`).join('\n')}\n\n${o.blockId?o2oTag(o)+(o2oPaid(o)?' (paid)':' (unpaid)'):gbp(o.price)+(o.paid?' (paid)':'')}${o.notes?'\n\n'+o.notes:''}`;
+  return ['BEGIN:VEVENT',`UID:cos-o2o-${o.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART:${t(o.time)}`,`DTEND:${t(o.end)}`,`SUMMARY:${icsEsc('🥊 1-1 · '+o2oWho(o))}`,
+    ...(o2oWhere(o)?[`LOCATION:${icsEsc(o2oWhere(o))}`]:[]),`DESCRIPTION:${icsEsc(desc)}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT30M',`DESCRIPTION:${icsEsc('1-1 with '+o2oWho(o)+' in 30 min')}`,'END:VALARM','END:VEVENT']}
+async function shareIcs(evs,fname,title){
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coaching OS//1-1s//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',...evs.flat(),'END:VCALENDAR'];
+  const blob=new Blob([lines.map(icsFold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
+  const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const file=new File([blob],fname,{type:'text/calendar'});
+  if(iOS&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title});showIcsHelp();return}catch(e){if(e&&e.name==='AbortError')return}}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Calendar file downloaded');if(iOS)showIcsHelp()}
+
 /* ---------- CALENDAR & EVENTS ---------- */
 function eventsOn(date){return state.events.filter(e=>date>=e.date&&date<=(e.endDate||e.date))}
 function eligibleFor(e){const lv=e.levels&&e.levels.length?e.levels:LEVELS.map(l=>l.k);return state.students.filter(s=>s.active&&!s.ninja&&lv.includes(levelOf(s.belt).k))}
@@ -1266,22 +1587,23 @@ function viewCalendar(){
   for(let d=1;d<=days;d++){const date=new Date(y,mo,d,12),ds=iso(date),ev=eventsOn(ds),nc=todaysClasses(date).length;
     const main=ev[0]?EVENT_TYPES[ev[0].type]?.c:null;
     cells.push(`<button type="button" class="cd ${ds===today?'today':''} ${ds===ui.cal.sel?'sel':''} ${ev.length?'has-ev':''}" data-act="cal-day" data-d="${ds}" style="${main?`--ec:${main}`:''}">
-      <span class="cdn">${d}</span><span class="cdots">${ev.slice(0,3).map(e=>`<i style="background:${EVENT_TYPES[e.type]?.c}"></i>`).join('')}${nc&&!ev.length?'<i class="cl"></i>':''}</span></button>`)}
+      <span class="cdn">${d}</span><span class="cdots">${ev.slice(0,3).map(e=>`<i style="background:${EVENT_TYPES[e.type]?.c}"></i>`).join('')}${o2oOn(ds).length?'<i style="background:#c9b8ff"></i>':''}${nc&&!ev.length?'<i class="cl"></i>':''}</span></button>`)}
   const sel=ui.cal.sel,sd=parseISO(sel),selEv=eventsOn(sel),selCls=todaysClasses(sd),selPlans=state.plans.filter(p=>p.date===sel);
   const upcoming=state.events.filter(e=>(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,12);
   return `<div class="cal-layout"><div class="card cal-card">
     <div class="head"><div><div class="eyebrow">Calendar</div><h2 style="margin-top:4px">${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2></div><button type="button" class="btn sm" data-act="new-event" data-d="${sel}">+ Event</button></div>
     <div class="cal-nav"><button type="button" class="btn ghost sm" id="calPrev">‹ Prev</button><button type="button" class="btn ghost sm" data-act="cal-today">Today</button><button type="button" class="btn ghost sm" id="calNext">Next ›</button></div>
     <div class="cgrid">${['M','T','W','T','F','S','S'].map(d=>`<div class="cdow">${d}</div>`).join('')}${cells.join('')}</div>
-    <div class="cal-legend">${Object.values(EVENT_TYPES).map(t=>`<span><i style="background:${t.c}"></i>${t.n}</span>`).join('')}<span><i class="cl"></i>Classes</span></div>
+    <div class="cal-legend">${Object.values(EVENT_TYPES).map(t=>`<span><i style="background:${t.c}"></i>${t.n}</span>`).join('')}<span><i style="background:#c9b8ff"></i>1-1s</span><span><i class="cl"></i>Classes</span></div>
   </div>
   <div class="card day-card">
     <div class="eyebrow">${sel===today?'Today':sd.toLocaleDateString('en-GB',{weekday:'long'})}</div><h3 style="margin:4px 0 8px">${sd.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</h3>
     ${selEv.map(eventRow).join('')}
     ${selCls.length?`<div class="sect">Classes<span>${selCls.length}</span></div>${selCls.map(c=>{const n=(state.attendance[regKey(sel,c.id)]||[]).length;return `<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px">${esc(c.time)}</div><div class="cmain"><b>${esc(c.name)}</b><span>${esc(c.time)}–${esc(classEnd(c))} · ${classLevelTag(c)} ${esc(venueName(c.venueId))}</span></div>${n?`<span class="count">${n}</span>`:''}${sel<=today?`<button type="button" class="btn ghost sm" data-act="open-register" data-session="${c.id}" data-date="${sel}">${n?'Edit':'Register'}</button>`:''}</div>`}).join('')}`:''}
     ${selPlans.length?`<div class="sect">Plans<span>${selPlans.length}</span></div>${selPlans.map(p=>`<button type="button" class="row" data-act="open-plan" data-id="${p.id}" style="margin-top:8px"><div class="rmain"><div class="rname">${esc(p.title||'Class plan')}</div><div class="rmeta">${p.classId?esc(sessionLabel(p.classId)):'Any class'}</div></div></button>`).join('')}`:''}
-    ${!selEv.length&&!selCls.length&&!selPlans.length?'<div class="sub" style="font-size:13px">Nothing on this day.</div>':''}
-    <div class="btns"><button type="button" class="btn secondary sm" data-act="new-event" data-d="${sel}">+ Event on this day</button></div>
+    ${o2oOn(sel).length?`<div class="sect">1-1s<span>${o2oOn(sel).length}</span></div>${o2oOn(sel).map(o=>`<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px;color:#c9b8ff">${esc(o.time)}</div><div class="cmain"><b>${esc(o2oWho(o))}</b><span>${esc(o.time)}–${esc(o.end)}${o2oWhere(o)?' · '+esc(o2oWhere(o)):''}</span></div><button type="button" class="btn ghost sm" data-act="o2o-open" data-id="${o.id}">${o2oPaid(o)?'Paid ✓':o2oTag(o)}</button></div>`).join('')}`:''}
+    ${!selEv.length&&!selCls.length&&!selPlans.length&&!o2oOn(sel).length?'<div class="sub" style="font-size:13px">Nothing on this day.</div>':''}
+    <div class="btns"><button type="button" class="btn secondary sm" data-act="new-event" data-d="${sel}">+ Event on this day</button><button type="button" class="btn ghost sm" data-act="o2o-new" data-d="${sel}">+ 1-1</button></div>
   </div></div>
   <div class="card"><div class="eyebrow">Coming up</div><h3 style="margin:4px 0 4px">Events</h3>
     ${upcoming.length?upcoming.map(eventRow).join(''):'<div class="empty" style="padding:14px">No upcoming events. Add gradings, camps and competitions with <b>+ Event</b>.</div>'}</div>`;
@@ -1540,6 +1862,20 @@ function settingsSheet(){
   </div>
   <div class="sub" style="font-size:12px;margin-top:8px;line-height:1.45">The PIN keeps people out of the app. Your phone's passcode is still the main protection for the data. Encryption can be added later.</div>
 
+  <div class="eyebrow" style="margin-top:24px">Payments</div>
+  <div class="grid3" style="margin-top:8px"><label>Monthly fee (£)<input type="number" id="setFee" min="0" step="0.5" value="${state.settings.monthlyFee||''}"></label><label>Due on day<input type="number" id="setDue" min="1" max="28" value="${dueDay()}"></label></div>
+  <div class="eyebrow" style="margin-top:24px">Payment messages</div>
+  <div class="sub" style="font-size:12px;margin-top:6px;line-height:1.45">Fill-ins: {name} parent's first name (or student's if no parent saved) · {whose} "Ezra's" or "your" · {student} · {months} · {count} · {amount} · {what} · {coach}</div>
+  ${MSG_GROUPS.map(([g,l])=>`<label style="margin-top:8px">${l}<textarea class="setMsg" data-k="${g}" rows="4">${esc(msgTpl(g))}</textarea></label>`).join('')}
+  <label>Start counting from<input type="month" id="setPayStart" value="${payStart()}"></label>
+  <label>1-1s<textarea id="setMsgO" rows="4">${esc(msgTpl('o2o'))}</textarea></label>
+  <div class="grid2"><label>Sign off as<input id="setSign" value="${esc(coachSign())}" autocomplete="off"></label><div style="display:flex;align-items:end"><button type="button" class="btn ghost sm" data-act="msg-reset">Reset wording</button></div></div>
+
+  <div class="eyebrow" style="margin-top:24px">1-1s (Saturdays)</div>
+  <label style="margin-top:8px">Slot start times <span class="muted">(comma separated)</span><input id="setSlots" value="${esc(o2oSlots().join(', '))}" autocomplete="off"></label>
+  <div class="grid2"><label>Session length (min)<input type="number" id="setLen" min="15" step="5" value="${o2oLen()}"></label><label>Single lesson £<input type="number" id="setP1" min="0" step="0.5" value="${o2oPriceFor('single')||''}"></label></div>
+  <div class="grid2"><label>Block of 4 £<input type="number" id="setP4" min="0" step="0.5" value="${o2oPriceFor('block4')||''}"></label><label>Block of 10 £<input type="number" id="setP10" min="0" step="0.5" value="${o2oPriceFor('block10')||''}"></label></div>
+
   <div class="eyebrow" style="margin-top:24px">Check-in reminder</div>
   <label class="row" style="display:flex">Flag students not seen for<select id="readyDays" style="width:auto;margin:0 0 0 auto">${[7,14,21,28].map(d=>`<option value="${d}" ${state.settings.readyDays===d?'selected':''}>${d} days</option>`).join('')}</select></label>
 
@@ -1560,6 +1896,13 @@ function settingsSheet(){
 }
 function openSettings(){openSheet(settingsSheet());
   $('#autoLock')?.addEventListener('change',e=>{state.settings.autoLockMin=Number(e.target.value);save();toast('Saved')});
+  [['#setFee','monthlyFee'],['#setDue','payDueDay'],['#setLen','o2oLen']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings[k]=Number(e.target.value)||0;save();toast('Saved');render()}));
+  [['#setP1','single'],['#setP4','block4'],['#setP10','block10']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings.o2oPrices={...(state.settings.o2oPrices||{}),[k]:Number(e.target.value)||0};save();toast('Saved')}));
+  document.querySelectorAll('.setMsg').forEach(t=>t.addEventListener('change',e=>{state.settings['msg_'+t.dataset.k]=e.target.value.trim();save();toast('Saved')}));
+  $('#setPayStart')?.addEventListener('change',e=>{state.settings.payStart=e.target.value||'';save();toast('Saved')});
+  $('#setMsgO')?.addEventListener('change',e=>{state.settings.msg_o2o=e.target.value.trim();save();toast('Saved')});
+  $('#setSign')?.addEventListener('change',e=>{state.settings.coachSign=e.target.value.trim();save();toast('Saved')});
+  $('#setSlots')?.addEventListener('change',e=>{const v=e.target.value.split(/[,\s]+/).map(x=>x.trim()).filter(x=>/^\d{1,2}[:.]\d{2}$/.test(x)).map(x=>{const [a,b]=x.replace('.',':').split(':');return a.padStart(2,'0')+':'+b});state.settings.o2oSlots=[...new Set(v)].sort();save();toast('Slots saved');render()});
   $('#whitePass')?.addEventListener('change',e=>{state.settings.whitePass=Number(e.target.value);save();toast('Saved');render()});
   $('#readyDays')?.addEventListener('change',e=>{state.settings.readyDays=Number(e.target.value);save();toast('Saved');render()});
   $('#backupFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)restoreBackup(f);e.target.value=''});
@@ -1638,6 +1981,15 @@ function loadDemo(){
   {const g=state.events.filter(e=>e.type==='grading'&&e.date>=iso(today)).sort((a,b)=>a.date.localeCompare(b.date))[0];if(g)students.filter(s=>s.active&&isReady(s)).slice(0,8).forEach(s=>s.enteredFor=g.id)}
   // plans: last week + this week, from your structures
   for(let d=-7;d<=6;d++){const date=addDays(today,d);classes.filter(c=>c.day===dow(date)).forEach(c=>{const g=generatePlan(c.id,iso(date));if(g)state.plans.push({id:uid('p'),...g,demo:true})})}
+  // payments + 1-1s
+  state.settings.monthlyFee=state.settings.monthlyFee||35;state.settings.oneToOneFee=state.settings.oneToOneFee||30;
+  {const k=ym(today),pk=ymShift(k,-1);state.payments[pk]=state.payments[pk]||{};state.payments[k]=state.payments[k]||{};
+   students.forEach(s=>{if(rnd()<.92)state.payments[pk][s.id]={amount:35,date:iso(addDays(new Date(today.getFullYear(),today.getMonth()-1,1,12),Math.floor(rnd()*6))),method:pick(PAY_METHODS.slice(0,3)),note:'',demo:true};if(rnd()<.6)state.payments[k][s.id]={amount:35,date:iso(addDays(new Date(today.getFullYear(),today.getMonth(),1,12),Math.floor(rnd()*Math.max(1,today.getDate())))),method:pick(PAY_METHODS.slice(0,3)),note:'',demo:true}})}
+  {state.settings.o2oPrices={single:30,block4:110,block10:250};const sat0=snapSat(iso(today)),S=n=>iso(addDays(parseISO(sat0),n*7)),bs=students.filter(x=>x.belt>=4),A=bs[3],B=bs[11],C=bs[20];
+   const blk={id:'blk_demo1',studentId:A.id,name:'',size:10,price:250,paid:true,method:'Bank transfer',bought:S(-3),paidDate:S(-3),demo:true};state.o2oBlocks.push(blk);
+   const mk=(i,who,d,t,extra)=>state.oneToOnes.push({id:'o2o_demo'+i,studentId:who.id,name:'',date:d,time:t,end:fromMin(toMin(t)+60),venueId:'v_np',location:'',notes:'',structure:{rounds:3,foot:i%2?'space':'practice',expr:3,off:['mob'],focus:pick(['Back-leg counter','Blitz entry','Ura mawashi set-up','Kizami to gyaku'])},demo:true,...extra});
+   [-3,-2,-1,0,1].forEach((n,i)=>mk(i,A,S(n),'10:00',{blockId:blk.id,price:0,paid:false}));
+   mk(5,B,S(-1),'11:00',{price:30,paid:false,method:'Cash'});mk(6,C,S(-2),'09:00',{price:30,paid:true,paidDate:S(-2),method:'Cash'});mk(7,C,S(0),'09:00',{price:30,paid:false,method:'Cash'});}
   // merch
   const items=[['Club gi',['110','120','130','140','150','160','170']],['Coloured belt',['Red','Yellow','Orange','Green','Blue','Brown']],['Club T-shirt',['XS','S','M','L','XL']],['Sparring mitts',['S','M','L']],['Gum shield',['Junior','Adult']]]
     .map(([name,sizes],i)=>({id:'m_demo'+i,name,stock:Object.fromEntries(sizes.map(s=>[s,Math.floor(rnd()*7)])),demo:true}));
@@ -1651,7 +2003,7 @@ function clearDemo(){state.settings.demoVersion=0;
   state.students=state.students.filter(s=>!s.demo);state.classes=state.classes.filter(c=>!c.demo);
   for(const k of Object.keys(state.attendance)){const sid=k.split('|')[1];if(cids.has(sid)){delete state.attendance[k];continue}
     state.attendance[k]=state.attendance[k].filter(id=>!sids.has(id));if(!state.attendance[k].length)delete state.attendance[k]}
-  state.gradings=state.gradings.filter(g=>!g.demo&&!sids.has(g.studentId));state.plans=state.plans.filter(p=>!p.demo);state.events=state.events.filter(e=>!e.demo);
+  state.gradings=state.gradings.filter(g=>!g.demo&&!sids.has(g.studentId));state.plans=state.plans.filter(p=>!p.demo);state.oneToOnes=state.oneToOnes.filter(o=>!o.demo&&!sids.has(o.studentId));state.o2oBlocks=state.o2oBlocks.filter(b=>!b.demo&&!sids.has(b.studentId));for(const k of Object.keys(state.payments)){for(const id of Object.keys(state.payments[k]))if(sids.has(id))delete state.payments[k][id]}state.events=state.events.filter(e=>!e.demo);
   state.merch.items=state.merch.items.filter(i=>!i.demo);state.merch.orders=state.merch.orders.filter(o=>!o.demo&&!sids.has(o.studentId));
   state.settings.demoDismissed=true;
   save();
@@ -1735,6 +2087,29 @@ document.addEventListener('click',async e=>{
     case 'delete-event':if(confirm('Delete this event?')){state.events=state.events.filter(x=>x.id!==id);save();closeSheet();render()}break;
     case 'new-plan':openPlan(null);break;
     case 'new-class':openClass(null);break;
+    case 'money-tab':ui.money.tab=el.dataset.v;render();break;
+    case 'pay-month':ui.money.month=ymShift(ui.money.month||ym(),Number(el.dataset.n));render();break;
+    case 'pay-show':ui.money.show=el.dataset.v;render();break;
+    case 'pay-venue':ui.money.venue=el.dataset.v;render();break;
+    case 'pay-open':openPay(id);break;
+    case 'pay-from-profile':ui.money.month=el.dataset.m;openPay(id);break;
+    case 'pay-undo':{const k=ui.money.month||ym();if(state.payments[k])delete state.payments[k][id];save();closeSheet();render();toast('Marked unpaid');break}
+    case 'quick-fee':{const v=Number($('#quickFee').value);if(v>0){state.settings.monthlyFee=v;save();render();toast('Monthly fee saved')}break}
+    case 'o2o-new':openO2o(null,el.dataset.d);break;
+    case 'msg-reset':['m1','m2','m3'].forEach(k=>delete state.settings['msg_'+k]);delete state.settings.msg_o2o;save();openSettings();toast('Wording reset');break;
+    case 'remind-all':openRemind(el.dataset.v);break;
+    case 'remind-one':openRemind(el.dataset.v||'monthly',el.dataset.k);break;
+    case 'o2o-slot':openO2o(null,el.dataset.d,el.dataset.t);break;
+    case 'o2o-sat':ui.money.sat=iso(addDays(parseISO(ui.money.sat),Number(el.dataset.n)));render();break;
+    case 'o2o-cal':{const o=state.oneToOnes.find(x=>x.id===id);if(o)shareIcs([o2oEvent(o)],`Coaching-OS-1-1-${o.date}.ics`,'1-1');break}
+    case 'o2o-cal-all':{const up=state.oneToOnes.filter(o=>o.date>=iso());shareIcs(up.map(o2oEvent),`Coaching-OS-1-1s-${iso()}.ics`,'1-1s');break}
+    case 'blk-open':openBlock(id);break;
+    case 'blk-book':{const b=blockById(id);ui.o2oD=null;openO2o(null);Object.assign(ui.o2oD,{studentId:b.studentId,name:b.name,payOpt:'block:'+b.id,bPaid:b.paid,bMethod:b.method,bPrice:b.price});
+      const last=blockSessions(b).slice(-1)[0];if(last){ui.o2oD.structure=o2oStruct(last);ui.o2oD.time=last.time;ui.o2oD.date=snapSat(iso(addDays(parseISO(last.date),7)))<iso()?snapSat(iso()):snapSat(iso(addDays(parseISO(last.date),7)));ui.o2oD.venueId=last.venueId}o2oDraw();break}
+    case 'blk-del':if(confirm('Delete this block? Its sessions stay booked as single lessons.')){state.oneToOnes.forEach(o=>{if(o.blockId===id){o.blockId=null;o.paid=false;o.price=0}});state.o2oBlocks=state.o2oBlocks.filter(b=>b.id!==id);save();closeSheet();render()}break;
+    case 'o2o-open':openO2o(id);break;
+    case 'o2o-del':if(confirm('Delete this 1-1?'+(state.oneToOnes.find(x=>x.id===id)?.blockId?' The session goes back on the block.':''))){state.oneToOnes=state.oneToOnes.filter(x=>x.id!==id);save();closeSheet();render()}break;
+    case 'goto-pay':ui.money.tab='monthly';ui.money.month=ym();ui.money.show='unpaid';go('money');break;
     case 'xl-open':openXl();break;
     case 'xl-go':xlGo();break;
     case 'cal-export':openCalExport();break;
