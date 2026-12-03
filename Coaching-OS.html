@@ -342,6 +342,16 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .prep-miss{font-size:11.5px;font-weight:800;color:#ffcf7a;margin-top:5px}
 .prep-miss.ok{color:var(--ok)}
 @media(max-width:420px){.prep-add{grid-template-columns:1fr 1fr}.prep-add input{grid-column:1/-1}}
+
+.belt-groups{display:grid;gap:8px;margin-top:12px}
+.belt-grp{border-radius:16px;border:1px solid var(--line);background:var(--panel2);border-left:4px solid var(--bc)}
+.belt-grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 12px}
+.belt-grp>summary::-webkit-details-marker{display:none}
+.bg-txt{flex:1;min-width:0}
+.bg-txt b{display:block;font-size:15px}
+.bg-txt small{font-size:11.5px;color:var(--muted);font-weight:700}
+.bg-n{font-family:var(--cond);font-size:28px;font-weight:900;color:var(--ok);line-height:1}
+.belt-grp[open]>summary .dd-car{transform:rotate(180deg)}
 .demo-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,178,61,.5);background:rgba(255,178,61,.08);font-size:12.5px;color:#ffd9a0}
 .empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 
@@ -1153,6 +1163,7 @@ function nextGrading(){const from=iso(addDays(new Date(),-14));return state.even
 function entryKey(){return nextGrading()?.id||'next'}
 function entered(){const k=entryKey();return state.students.filter(s=>s.enteredFor===k&&!s.ninja&&(s.belt|0)<BELTS.length-1)}
 function isEntered(s){return s.enteredFor&&s.enteredFor===entryKey()}
+function beltWord(i,plural){const n=BELTS[i].n;return n.includes('stripe')?n:n+' belt'+(plural?'s':'')}
 function prepItems(){if(!state.settings.prepItems)state.settings.prepItems=[{id:'licence',n:'Licences',who:'all'},{id:'suit',n:'White belt suits',who:'0'}];return state.settings.prepItems}
 function prepFor(s){return prepItems().filter(it=>it.who==='all'||Number(it.who)===(s.belt|0))}
 function prepOf(s){return s.prep&&s.prep.for===s.enteredFor?s.prep:{for:s.enteredFor}}
@@ -1178,7 +1189,9 @@ function gradingPanel(){
       ${g?`<button type="button" class="btn ghost sm" data-act="open-event" data-id="${g.id}">Details</button>`:`<button type="button" class="btn secondary sm" data-act="new-grading-event">+ Add grading</button>`}</div>
     <div class="entry-count"><b>${ent.length}</b><span>entered</span>${readyNotIn.length?`<button type="button" class="btn secondary sm" data-act="enter-ready">Enter all ready (${readyNotIn.length})</button>`:''}</div>
     ${ent.length?prepDropdown(ent):''}
-    ${ent.length?`<div class="list">${ent.map(s=>`<div class="row">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)} → ${beltHtml((s.belt|0)+1)}${isReady(s)?'':'<span class="badge near">Not all ticked</span>'}</div>${prepMissing(s).length?`<div class="prep-miss">Needs: ${prepMissing(s).map(esc).join(', ')}</div>`:'<div class="prep-miss ok">Prep done ✓</div>'}</div><button type="button" class="close" style="width:32px;height:32px;font-size:12px" data-act="enter" data-id="${s.id}" aria-label="Remove from grading">✕</button></div>`).join('')}</div>
+    ${ent.length?`<div class="belt-groups">${[...new Set(ent.map(s=>s.belt|0))].sort((a,b)=>a-b).map(b=>{const g=ent.filter(s=>(s.belt|0)===b),miss=g.filter(s=>prepMissing(s).length).length,key='belt_'+b;
+        return `<details class="belt-grp" data-prep-open="${key}" ${ui.prepOpen.has(key)?'open':''} style="--bc:${BELTS[b+1].c}"><summary><span class="bg-belt">${beltHtml(b+1,false)}</span><span class="bg-txt"><b>Taking ${esc(beltWord(b+1))}</b><small>${esc(beltWord(b,g.length>1))}${miss?` · ${miss} still need prep`:' · prep done ✓'}</small></span><span class="bg-n">${g.length}</span><span class="dd-car">▾</span></summary>
+          <div class="list" style="margin:0 8px 8px">${g.map(s=>`<div class="row">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)} → ${beltHtml((s.belt|0)+1)}${isReady(s)?'':'<span class="badge near">Not all ticked</span>'}</div>${prepMissing(s).length?`<div class="prep-miss">Needs: ${prepMissing(s).map(esc).join(', ')}</div>`:'<div class="prep-miss ok">Prep done ✓</div>'}</div><button type="button" class="close" style="width:32px;height:32px;font-size:12px" data-act="enter" data-id="${s.id}" aria-label="Remove from grading">✕</button></div>`).join('')}</div></details>`}).join('')}</div>
       <div class="btns"><button type="button" class="btn" data-act="confirm-results">Confirm results ›</button></div>`
       :'<div class="sub" style="font-size:13px;margin-top:10px">Tap <b>Enter</b> on a student below, or enter everyone who is ready.</div>'}
   </div>`;
