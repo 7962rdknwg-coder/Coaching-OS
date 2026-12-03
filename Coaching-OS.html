@@ -1085,8 +1085,8 @@ function classExportEvents(o){
     ev.push(['BEGIN:VEVENT',`UID:cos-event-${e.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${de}`,
       `SUMMARY:${icsEsc((e.type==='grading'?'🥋 ':e.type==='competition'?'🏆 ':'⛺ ')+e.title)}`,...(e.location?[`LOCATION:${icsEsc(e.location)}`]:[]),
       `DESCRIPTION:${icsEsc(`${(TIERS[e.tier]?.n?TIERS[e.tier].n+' ':'')+(EVENT_TYPES[e.type]?.n||'Event')} · ${levelsText(e)}${e.notes?'\n'+e.notes:''}`)}`,'TRANSP:TRANSPARENT','END:VEVENT'])})}
-  if(o.o2o){const end=iso(addDays(start,o.weeks*7));state.oneToOnes.filter(x=>x.date>=iso(start)&&x.date<end).forEach(x=>ev.push(o2oEvent(x)))}
-  return {ev,classes:n,events:ev.length-n};
+  const ne=ev.length;if(o.o2o){const end=iso(addDays(start,o.weeks*7));state.oneToOnes.filter(x=>x.date>=iso(start)&&x.date<end&&(!V||!x.venueId||V.has(x.venueId))).forEach(x=>ev.push(o2oEvent(x)))}
+  return {ev,classes:n,events:ne-n,o2o:ev.length-ne};
 }
 function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Apple Calendar</div><h2 style="font-size:26px">Add classes to calendar</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
@@ -1097,10 +1097,10 @@ function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
   <div class="ck-big" style="margin-top:12px"><label class="tog"><input type="checkbox" id="cePlans" ${o.plans?'checked':''}><span>Include class plans in the notes</span></label>
     <label class="tog"><input type="checkbox" id="ceEvents" ${o.events?'checked':''}><span>Include gradings, camps & competitions</span></label>
     <label class="tog"><input type="checkbox" id="ceO2o" ${o.o2o?'checked':''}><span>Include 1-1s</span></label></div>
-  <div class="filter-total" style="margin-top:14px"><div><b>${r.classes}</b> <span>class sessions</span>${r.events?`<div class="ft-parts">+ ${r.events} event${r.events>1?'s':''}</div>`:''}</div></div>
-  <div class="btns"><button type="button" class="btn" data-act="ce-add" ${r.ev.length?'':'disabled style="opacity:.5"'}>Add to Calendar</button><button type="button" class="btn ghost" data-act="ce-download" ${r.ev.length?'':'disabled style="opacity:.5"'}>Download .ics</button></div>
+  <div class="filter-total" style="margin-top:14px"><div><b>${r.classes}</b> <span>class sessions</span>${r.events||r.o2o?`<div class="ft-parts">${r.events?`+ ${r.events} event${r.events>1?'s':''}`:''}${r.events&&r.o2o?' · ':''}${r.o2o?`+ ${r.o2o} 1-1${r.o2o>1?'s':''}`:''}</div>`:''}</div></div>
+  <div class="btns"><button type="button" class="btn" data-act="ce-download" ${r.ev.length?'':'disabled style="opacity:.5"'}>Add to Calendar</button><button type="button" class="btn ghost" data-act="ce-add" ${r.ev.length?'':'disabled style="opacity:.5"'}>Share / Save file</button></div>
   <div id="ceHelp" class="ics-help">
-    <b>On iPhone, finish it off like this:</b>
+    <b>Using Share / Save file? Finish it off like this:</b>
     <ol><li>In the share sheet, tap <b>Save to Files</b> and save it (e.g. iCloud Drive).</li>
       <li>Open the <b>Files</b> app and tap the <b>Coaching-OS-Classes</b> file.</li>
       <li>Tap <b>Add All</b>, then choose which calendar.</li></ol>
@@ -1114,7 +1114,7 @@ function openCalExport(){openSheet(calExportSheet());
 function classIcs(){const {ev}=classExportEvents(calExpPrefs());
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coaching OS//Classes//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Coaching OS',...ev.flat(),'END:VCALENDAR'];
   return new Blob([lines.map(icsFold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'})}
-function ceDownload(){const url=URL.createObjectURL(classIcs()),a=document.createElement('a');a.href=url;a.download=`Coaching-OS-Classes-${iso()}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Calendar file downloaded')}
+function ceDownload(){if($('#ceHelp'))$('#ceHelp').style.display='none';const url=URL.createObjectURL(classIcs()),a=document.createElement('a');a.href=url;a.download=`Coaching-OS-Classes-${iso()}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Calendar file downloaded')}
 async function ceAdd(){
   const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const file=new File([classIcs()],`Coaching-OS-Classes-${iso()}.ics`,{type:'text/calendar'});
@@ -1466,7 +1466,7 @@ function o2oView(tabs){
     <div class="sat-box"><div class="head" style="margin:0"><div><div class="eyebrow">Saturday slots</div><h3 style="margin-top:4px">${satLabel(sat,true)}</h3></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="o2o-sat" data-n="-7" ${sat<=snapSat(today)?'disabled style="opacity:.4"':''}>‹</button><button type="button" class="btn ghost sm" data-act="o2o-sat" data-n="7">›</button></div></div>
       <div class="slots">${slotChips}${extra}</div></div>
     <div class="pay-stats"><div><b>${state.oneToOnes.filter(o=>o.date.startsWith(mk)).length}</b><span>this month</span></div><div><b>${gbp(o2oIncomeIn(mk))}</b><span>paid this month</span></div><div><b style="color:${owed?'var(--warn)':'#fff'}">${gbp(owed)}</b><span>${unS.length+unB.length} unpaid</span></div></div>
-    ${up.length?`<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="o2o-cal-all">📅 Add upcoming 1-1s to Calendar</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1s')}</div>`:''}
+    ${up.length?`<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="o2o-cal-all">📅 Add upcoming 1-1s to Calendar</button><button type="button" class="btn ghost sm" data-act="o2o-cal-all" data-m="share">Share</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1s')}</div>`:''}
     ${unS.length||unB.length?`<div class="sect">Waiting for payment<span>${unS.length+unB.length}</span></div><button type="button" class="btn secondary sm" style="margin-bottom:8px" data-act="remind-all" data-v="o2o">💬 Message outstanding 1-1 payments</button><div class="list">${unB.map(brow).join('')}${unS.sort((a,b)=>a.date.localeCompare(b.date)).map(row).join('')}</div>`:''}
     <div class="sect">Coming up<span>${up.length}</span></div><div class="list">${up.length?up.map(row).join(''):'<div class="empty" style="padding:14px">No 1-1s booked. Tap a free Saturday slot or <b>+ Book 1-1</b>.</div>'}</div>
     ${actB.filter(b=>b.paid).length?`<div class="sect">Active blocks<span>${actB.filter(b=>b.paid).length}</span></div><div class="list">${actB.filter(b=>b.paid).map(brow).join('')}</div>`:''}
@@ -1474,7 +1474,7 @@ function o2oView(tabs){
     <div class="sub" style="font-size:12px;margin-top:12px;line-height:1.45">Slot times, session length and prices are in Settings.</div>
   </div>`;
 }
-function icsHelpHtml(f){return `<b>On iPhone, finish it off like this:</b><ol><li>In the share sheet, tap <b>Save to Files</b>.</li><li>Open the <b>Files</b> app and tap the <b>${f}</b> file.</li><li>Tap <b>Add All</b> (or <b>Add</b>), then pick a calendar.</li></ol>`}
+function icsHelpHtml(f){return `<b>Using Share? Finish it off like this:</b><ol><li>In the share sheet, tap <b>Save to Files</b>.</li><li>Open the <b>Files</b> app and tap the <b>${f}</b> file.</li><li>Tap <b>Add All</b> (or <b>Add</b>), then pick a calendar.</li></ol>`}
 function o2oDraft(o,date,time){if(o){const d=JSON.parse(JSON.stringify(o));d.len=Math.max(15,toMin(o.end)-toMin(o.time));d.structure=o2oStruct(o);
     d.payOpt=o.blockId?'block:'+o.blockId:'single';const b=o.blockId?blockById(o.blockId):null;d.bPaid=!!b?.paid;d.bMethod=b?.method||'Cash';d.bPrice=b?.price??'';return d}
   return {id:'',studentId:'',name:'',date:snapSat(date||iso()),time:time||o2oSlots()[0],len:o2oLen(),venueId:state.venues[0]?.id||'',location:'',price:o2oPriceFor('single'),payOpt:'single',paid:false,method:'Cash',bPaid:false,bMethod:'Cash',bPrice:'',notes:'',structure:o2oDefStruct()}}
@@ -1492,7 +1492,7 @@ function o2oSheetHtml(d,justBooked){const isNew=!d.id,today=iso(),st=d.structure
   const methods=(nm,cur)=>`<div class="chips">${PAY_METHODS.map(m=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="${nm}" value="${m}" ${cur===m?'checked':''}><span>${m}</span></label>`).join('')}</div>`;
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'Book 1-1':'1-1 · '+satLabel(d.date,true)}</div><h2 style="font-size:26px">${isNew?'New 1-1':esc(o2oWho(d))}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
   ${justBooked?`<div class="booked-banner"><b>Booked ✓</b> Add it to your calendar:</div>`:''}
-  ${isNew?'':`<div class="btns" style="margin:0 0 14px"><button type="button" class="btn ${justBooked?'':'ghost'} sm" data-act="o2o-cal" data-id="${d.id}">📅 Add to Calendar</button>${!justBooked&&d.id&&(()=>{const o=state.oneToOnes.find(x=>x.id===d.id);return o&&!o2oPaid(o)&&(o.blockId||o.date<=today)})()?`<button type="button" class="btn ghost sm" data-act="remind-one" data-k="${d.blockId?'b:'+d.blockId:'o:'+d.id}" data-v="o2o">💬 Payment reminder</button>`:''}</div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1')}</div>`}
+  ${isNew?'':`<div class="btns" style="margin:0 0 14px"><button type="button" class="btn ${justBooked?'':'ghost'} sm" data-act="o2o-cal" data-id="${d.id}">📅 Add to Calendar</button><button type="button" class="btn ghost sm" data-act="o2o-cal" data-m="share" data-id="${d.id}">Share</button>${!justBooked&&d.id&&(()=>{const o=state.oneToOnes.find(x=>x.id===d.id);return o&&!o2oPaid(o)&&(o.blockId||o.date<=today)})()?`<button type="button" class="btn ghost sm" data-act="remind-one" data-k="${d.blockId?'b:'+d.blockId:'o:'+d.id}" data-v="o2o">💬 Payment reminder</button>`:''}</div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1')}</div>`}
   <form id="o2oForm" class="stack">
     <label>Student<select name="studentId" data-o2o="rr"><option value="">Someone not in the app…</option>${studs.map(s=>`<option value="${s.id}" ${d.studentId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
     ${d.studentId?'':`<label>Name<input name="name" data-o2o="rrblur" value="${esc(d.name||'')}" autocomplete="off"></label>`}
@@ -1569,13 +1569,13 @@ function o2oEvent(o){const t=x=>o.date.replace(/-/g,'')+'T'+x.replace(':','')+'0
   const desc=`1-1 · ${o2oWho(o)}${st.focus?'\nFocus: '+st.focus:''}\n\nSESSION\n${structLines(st).map((l,i)=>`${i+1}. ${l}`).join('\n')}\n\n${o.blockId?o2oTag(o)+(o2oPaid(o)?' (paid)':' (unpaid)'):gbp(o.price)+(o.paid?' (paid)':'')}${o.notes?'\n\n'+o.notes:''}`;
   return ['BEGIN:VEVENT',`UID:cos-o2o-${o.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART:${t(o.time)}`,`DTEND:${t(o.end)}`,`SUMMARY:${icsEsc('🥊 1-1 · '+o2oWho(o))}`,
     ...(o2oWhere(o)?[`LOCATION:${icsEsc(o2oWhere(o))}`]:[]),`DESCRIPTION:${icsEsc(desc)}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT30M',`DESCRIPTION:${icsEsc('1-1 with '+o2oWho(o)+' in 30 min')}`,'END:VALARM','END:VEVENT']}
-async function shareIcs(evs,fname,title){
+async function shareIcs(evs,fname,title,mode){
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coaching OS//1-1s//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',...evs.flat(),'END:VCALENDAR'];
   const blob=new Blob([lines.map(icsFold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
   const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const file=new File([blob],fname,{type:'text/calendar'});
-  if(iOS&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title});showIcsHelp();return}catch(e){if(e&&e.name==='AbortError')return}}
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Calendar file downloaded');if(iOS)showIcsHelp()}
+  if(mode==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title});showIcsHelp();return}catch(e){if(e&&e.name==='AbortError')return}}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);if(!iOS)toast('Calendar file downloaded – open it to add')}
 
 /* ---------- CALENDAR & EVENTS ---------- */
 function eventsOn(date){return state.events.filter(e=>date>=e.date&&date<=(e.endDate||e.date))}
@@ -2105,8 +2105,8 @@ document.addEventListener('click',async e=>{
     case 'remind-one':openRemind(el.dataset.v||'monthly',el.dataset.k);break;
     case 'o2o-slot':openO2o(null,el.dataset.d,el.dataset.t);break;
     case 'o2o-sat':ui.money.sat=iso(addDays(parseISO(ui.money.sat),Number(el.dataset.n)));render();break;
-    case 'o2o-cal':{const o=state.oneToOnes.find(x=>x.id===id);if(o)shareIcs([o2oEvent(o)],`Coaching-OS-1-1-${o.date}.ics`,'1-1');break}
-    case 'o2o-cal-all':{const up=state.oneToOnes.filter(o=>o.date>=iso());shareIcs(up.map(o2oEvent),`Coaching-OS-1-1s-${iso()}.ics`,'1-1s');break}
+    case 'o2o-cal':{const o=state.oneToOnes.find(x=>x.id===id);if(o)shareIcs([o2oEvent(o)],`Coaching-OS-1-1-${o.date}.ics`,'1-1',el.dataset.m);break}
+    case 'o2o-cal-all':{const up=state.oneToOnes.filter(o=>o.date>=iso());shareIcs(up.map(o2oEvent),`Coaching-OS-1-1s-${iso()}.ics`,'1-1s',el.dataset.m);break}
     case 'blk-open':openBlock(id);break;
     case 'blk-book':{const b=blockById(id);ui.o2oD=null;openO2o(null);Object.assign(ui.o2oD,{studentId:b.studentId,name:b.name,payOpt:'block:'+b.id,bPaid:b.paid,bMethod:b.method,bPrice:b.price});
       const last=blockSessions(b).slice(-1)[0];if(last){ui.o2oD.structure=o2oStruct(last);ui.o2oD.time=last.time;ui.o2oD.date=snapSat(iso(addDays(parseISO(last.date),7)))<iso()?snapSat(iso()):snapSat(iso(addDays(parseISO(last.date),7)));ui.o2oD.venueId=last.venueId}o2oDraw();break}
