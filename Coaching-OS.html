@@ -315,6 +315,33 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .prep-bars{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;font-size:12px}
 .prep-warn{margin-top:12px;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,93,108,.45);background:rgba(255,93,108,.08);font-size:12.5px;color:#ffc2c8;line-height:1.45}
 .prep-warn b{color:#fff}
+
+.prep-dd{margin-top:12px;border-radius:16px;border:1px solid rgba(255,178,61,.45);background:rgba(255,178,61,.06);overflow:hidden}
+.prep-dd.ok{border-color:rgba(94,242,164,.45);background:rgba(94,242,164,.05)}
+.prep-dd>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-size:13.5px;color:#ffdca3}
+.prep-dd.ok>summary{color:#c9ffe3}
+.prep-dd>summary b{color:#fff}
+.prep-dd summary::-webkit-details-marker{display:none}
+.dd-car{transition:transform .2s;color:var(--muted)}
+.prep-dd[open]>summary .dd-car{transform:rotate(180deg)}
+.prep-item{margin:0 10px 8px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.prep-item>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:800;font-size:14px}
+.prep-item>summary small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.prep-item>summary b{font-family:var(--cond);font-size:20px;color:#ffcf7a}
+.prep-item>summary b.ok{color:var(--ok)}
+.prep-item[open]{padding-bottom:6px}
+.prep-st{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;background:none;border:none;border-top:1px solid var(--line);color:#fff;text-align:left;font-size:14px}
+.prep-st .pk{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,178,61,.7);flex:0 0 auto;display:grid;place-items:center}
+.prep-st.on .pk{background:var(--ok);border-color:var(--ok)}
+.prep-st.on .pk::after{content:"✓";color:#042014;font-weight:900;font-size:12px}
+.prep-st .pn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prep-st.on .pn{color:var(--muted)}
+.prep-add{display:grid;grid-template-columns:1fr auto auto;gap:6px;padding:4px 10px 12px}
+.prep-add input,.prep-add select{margin:0;padding:9px 11px;font-size:13.5px}
+.prep-add select{padding-right:30px;max-width:150px}
+.prep-miss{font-size:11.5px;font-weight:800;color:#ffcf7a;margin-top:5px}
+.prep-miss.ok{color:var(--ok)}
+@media(max-width:420px){.prep-add{grid-template-columns:1fr 1fr}.prep-add input{grid-column:1/-1}}
 .demo-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,178,61,.5);background:rgba(255,178,61,.08);font-size:12.5px;color:#ffd9a0}
 .empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 
@@ -643,7 +670,7 @@ const TABS=[
   ['plans','Plans','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],
   ['merch','Merch','<path d="M6 3l-4 4 3 3 2-1v12h10V9l2 1 3-3-4-4h-3a3 3 0 0 1-6 0z"/>']
 ];
-const ui={tab:'home',xl:{range:'month',from:'',to:'',venues:[]},cls:{venue:'all'},reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venues:new Set(),levels:new Set(),belts:new Set(),show:'active'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
+const ui={tab:'home',prepOpen:new Set(),xl:{range:'month',from:'',to:'',venues:[]},cls:{venue:'all'},reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venues:new Set(),levels:new Set(),belts:new Set(),show:'active'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
 function navHtml(){return TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span></button>`).join('')}
 function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml()}
 function go(tab){ui.tab=tab;if(tab!=='grading'){ui.grade.select=false;ui.grade.sel.clear()}render();window.scrollTo({top:0,behavior:'smooth'})}
@@ -658,6 +685,7 @@ function render(){
   if(ui.tab==='grading'&&ui.grade.select)renderActionBar();
 }
 function afterRender(){
+  document.querySelectorAll('details[data-prep-open]').forEach(d=>d.addEventListener('toggle',()=>{d.open?ui.prepOpen.add(d.dataset.prepOpen):ui.prepOpen.delete(d.dataset.prepOpen)}));
   const s=$('#stuSearch');if(s)s.addEventListener('input',()=>{ui.stu.q=s.value;$('#stuList').innerHTML=studentListHtml()});
   const r=$('#regSearch');if(r)r.addEventListener('input',()=>{ui.reg.q=r.value;$('#regList').innerHTML=registerListHtml()});
   $('#stuBelt')?.addEventListener('change',e=>{ui.stu.belt=e.target.value;if(ui.stu.belt!=='any')ui.stu.level='all';render()});
@@ -773,7 +801,7 @@ function studentForm(s){
   <div class="sheet-head"><div style="display:flex;gap:12px;align-items:center;min-width:0">${isNew?'':avatar(s)}<div style="min-width:0"><div class="eyebrow">${isNew?'New student':'Student'}</div><h2 style="font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isNew?'Add student':esc(s.name)}</h2></div></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
   ${isNew?'':`<div class="pstats"><div><b>${att.length}</b><span>Classes attended</span></div><div><b>${classesSince(s)}</b><span>Classes since grading</span></div><div><b>${lastAttended(s)?fmt(lastAttended(s)):'—'}</b><span>Last seen</span></div></div>
   ${profileReqs(s)}
-  ${isEntered(s)?`<div class="eyebrow" style="margin-top:14px">Grading prep</div><div class="prep-row" style="margin-top:6px">${prepChips(s).replace(/data-act="prep"/g,'data-act="prep-profile"')}</div>`:''}
+  ${isEntered(s)?`<div class="eyebrow" style="margin-top:14px">Grading prep</div><div class="prep-row" style="margin-top:6px">${prepFor(s).map(it=>{const on=!!prepOf(s)[it.id];return `<button type="button" class="prep ${on?'on':''}" data-act="prep-profile" data-id="${s.id}" data-k="${it.id}">${on?'✓ ':''}${esc(it.n.replace(/s$/,''))}</button>`}).join('')}</div>`:''}
   ${(s.belt|0)<BELTS.length-1?`<div class="btns"><button type="button" class="btn ${isEntered(s)?'ghost':'secondary'}" data-act="enter-profile" data-id="${s.id}">${isEntered(s)?'Entered for next grading ✓':'Enter for next grading'}</button></div>`:''}
   ${isReady(s)&&false?`<div class="btns"><button type="button" class="btn" data-act="promote-one" data-id="${s.id}">Grade to ${esc(BELTS[(s.belt|0)+1].n)}</button></div>`:''}`}
   <form id="stuForm" class="stack" style="margin-top:18px" data-id="${isNew?'':s.id}">
@@ -1125,11 +1153,21 @@ function nextGrading(){const from=iso(addDays(new Date(),-14));return state.even
 function entryKey(){return nextGrading()?.id||'next'}
 function entered(){const k=entryKey();return state.students.filter(s=>s.enteredFor===k&&!s.ninja&&(s.belt|0)<BELTS.length-1)}
 function isEntered(s){return s.enteredFor&&s.enteredFor===entryKey()}
-function needsSuit(s){return (s.belt|0)===0}
+function prepItems(){if(!state.settings.prepItems)state.settings.prepItems=[{id:'licence',n:'Licences',who:'all'},{id:'suit',n:'White belt suits',who:'0'}];return state.settings.prepItems}
+function prepFor(s){return prepItems().filter(it=>it.who==='all'||Number(it.who)===(s.belt|0))}
 function prepOf(s){return s.prep&&s.prep.for===s.enteredFor?s.prep:{for:s.enteredFor}}
-function prepMissing(s){const p=prepOf(s),m=[];if(!p.licence)m.push('licence');if(needsSuit(s)&&!p.suit)m.push('suit');return m}
-function prepChips(s){const p=prepOf(s);
-  return `<button type="button" class="prep ${p.licence?'on':''}" data-act="prep" data-id="${s.id}" data-k="licence">${p.licence?'✓ ':''}Licence</button>${needsSuit(s)?`<button type="button" class="prep ${p.suit?'on':''}" data-act="prep" data-id="${s.id}" data-k="suit">${p.suit?'✓ ':''}New suit</button>`:''}`}
+function prepMissing(s){const p=prepOf(s);return prepFor(s).filter(it=>!p[it.id]).map(it=>it.n)}
+function whoLabel(w){return w==='all'?'Everyone':BELTS[Number(w)]?.n+' belts'}
+function prepDropdown(ent){
+  const items=prepItems(),miss=ent.filter(s=>prepMissing(s).length).length;
+  const sec=it=>{const who=ent.filter(s=>it.who==='all'||Number(it.who)===(s.belt|0)),done=who.filter(s=>prepOf(s)[it.id]).length;
+    return `<details class="prep-item" data-prep-open="${it.id}" ${ui.prepOpen.has(it.id)?'open':''}><summary><span>${esc(it.n)}<small>${esc(whoLabel(it.who))}</small></span><b class="${who.length&&done===who.length?'ok':''}">${done}/${who.length}</b></summary>
+      ${who.length?who.map(s=>{const on=!!prepOf(s)[it.id];return `<button type="button" class="prep-st ${on?'on':''}" data-act="prep" data-id="${s.id}" data-k="${it.id}"><span class="pk"></span><span class="pn">${esc(s.name)}</span>${beltHtml(s.belt,false)}</button>`}).join(''):'<div class="sub" style="font-size:12.5px;padding:8px 2px">Nobody entered needs this.</div>'}
+      ${['licence','suit'].includes(it.id)?'':`<button type="button" class="linkbtn" style="margin:8px 2px 2px;color:var(--bad)" data-act="prep-del" data-k="${it.id}">Remove “${esc(it.n)}”</button>`}</details>`};
+  return `<details class="prep-dd ${miss?'':'ok'}" data-prep-open="__main" ${ui.prepOpen.has('__main')?'open':''}><summary><div><b>Grading prep</b> · ${miss?`${miss} student${miss>1?'s':''} still to sort`:'all sorted ✓'}</div><span class="dd-car">▾</span></summary>
+    ${items.map(sec).join('')}
+    <div class="prep-add"><input id="prepName" placeholder="Add + e.g. Grading fee" autocomplete="off"><select id="prepWho"><option value="all">Everyone</option>${BELTS.slice(0,-1).map((b,i)=>`<option value="${i}">${esc(b.n)} belts</option>`).join('')}</select><button type="button" class="btn secondary sm" data-act="prep-add">Add +</button></div>
+  </details>`}
 function gradingPanel(){
   const g=nextGrading(),ent=entered().sort((a,b)=>(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name)),today=iso();
   const readyNotIn=state.students.filter(s=>s.active&&isReady(s)&&!isEntered(s)&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue)));
@@ -1139,10 +1177,8 @@ function gradingPanel(){
       <div class="sub" style="font-size:13px;margin-top:3px">${g?`${fmt(g.date,{weekday:'short',day:'numeric',month:'long'})} · ${when}${g.location?' · '+esc(g.location):''}`:'Add one so entries are linked to its date.'}</div></div>
       ${g?`<button type="button" class="btn ghost sm" data-act="open-event" data-id="${g.id}">Details</button>`:`<button type="button" class="btn secondary sm" data-act="new-grading-event">+ Add grading</button>`}</div>
     <div class="entry-count"><b>${ent.length}</b><span>entered</span>${readyNotIn.length?`<button type="button" class="btn secondary sm" data-act="enter-ready">Enter all ready (${readyNotIn.length})</button>`:''}</div>
-    ${ent.length?(()=>{const lic=ent.filter(s=>prepOf(s).licence).length,suitN=ent.filter(needsSuit),suits=suitN.filter(s=>prepOf(s).suit).length,miss=ent.filter(s=>prepMissing(s).length).length;
-      return `<div class="prep-sum ${miss?'':'ok'}"><div><b>Grading prep</b> · ${miss?`${miss} student${miss>1?'s':''} still to sort`:'all sorted ✓'}</div>
-        <div class="prep-bars"><span>Licences <b>${lic}/${ent.length}</b></span>${suitN.length?`<span>White belt suits <b>${suits}/${suitN.length}</b></span>`:''}</div></div>`})():''}
-    ${ent.length?`<div class="list">${ent.map(s=>`<div class="row">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)} → ${beltHtml((s.belt|0)+1)}${isReady(s)?'':'<span class="badge near">Not all ticked</span>'}</div><div class="prep-row">${prepChips(s)}</div></div><button type="button" class="close" style="width:32px;height:32px;font-size:12px" data-act="enter" data-id="${s.id}" aria-label="Remove from grading">✕</button></div>`).join('')}</div>
+    ${ent.length?prepDropdown(ent):''}
+    ${ent.length?`<div class="list">${ent.map(s=>`<div class="row">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)} → ${beltHtml((s.belt|0)+1)}${isReady(s)?'':'<span class="badge near">Not all ticked</span>'}</div>${prepMissing(s).length?`<div class="prep-miss">Needs: ${prepMissing(s).map(esc).join(', ')}</div>`:'<div class="prep-miss ok">Prep done ✓</div>'}</div><button type="button" class="close" style="width:32px;height:32px;font-size:12px" data-act="enter" data-id="${s.id}" aria-label="Remove from grading">✕</button></div>`).join('')}</div>
       <div class="btns"><button type="button" class="btn" data-act="confirm-results">Confirm results ›</button></div>`
       :'<div class="sub" style="font-size:13px;margin-top:10px">Tap <b>Enter</b> on a student below, or enter everyone who is ready.</div>'}
   </div>`;
@@ -1151,7 +1187,7 @@ function resultsSheet(){
   const g=nextGrading(),ent=entered().sort((a,b)=>(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name));
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Confirm results</div><h2 style="font-size:26px">${g?esc(g.title):'Grading'}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
     <label>Grading date<input type="date" id="gradeDate" value="${g?g.date:iso()}"></label>
-    ${(()=>{const m=ent.filter(s=>prepMissing(s).length);return m.length?`<div class="prep-warn"><b>Grading prep not finished:</b> ${m.map(s=>`${esc(s.name)} (${prepMissing(s).map(x=>x==='suit'?'new suit':'licence').join(', ')})`).join(' · ')}</div>`:''})()}
+    ${(()=>{const m=ent.filter(s=>prepMissing(s).length);return m.length?`<div class="prep-warn"><b>Grading prep not finished:</b> ${m.map(s=>`${esc(s.name)} (${prepMissing(s).map(esc).join(', ').toLowerCase()})`).join(' · ')}</div>`:''})()}
     <div class="sub" style="font-size:12.5px;margin-top:10px">Everyone below is ticked as <b style="color:var(--ok)">passed</b>. Untick anyone who didn't pass; they stay on their belt and keep their progress.</div>
     <div class="list" id="resultsList">${ent.map(s=>`<label class="row res-row"><input type="checkbox" class="res-pass" value="${s.id}" checked>${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)} → ${beltHtml((s.belt|0)+1)}</div></div><span class="res-label"></span></label>`).join('')}</div>
     <div class="res-sum" id="resSum"></div>
@@ -1667,6 +1703,8 @@ document.addEventListener('click',async e=>{
     case 'ninja-up':{const s=studentById(id);if(!confirm(`Move ${s.name} up to Beginners? They'll start their White belt requirements and can then be graded.`))return;s.ninja=false;s.belt=0;s.checks={};s.lastGrading=iso();save();openStudent(id);render();toast(`${s.name} moved up to Beginners`);break}
     case 'enter-profile':{const s=studentById(id);s.enteredFor=isEntered(s)?'':entryKey();save();openStudent(id);render();break}
     case 'prep-profile':{const s=studentById(id),p=prepOf(s);p[el.dataset.k]=!p[el.dataset.k];s.prep=p;save();openStudent(id);render();break}
+    case 'prep-add':{const n=($('#prepName').value||'').trim();if(!n){toast('Name the prep item');return}const it={id:uid('pi'),n,who:$('#prepWho').value};prepItems().push(it);ui.prepOpen.add('__main');ui.prepOpen.add(it.id);save();render();toast(`Added “${n}”`);break}
+    case 'prep-del':{const it=prepItems().find(x=>x.id===el.dataset.k);if(it&&confirm(`Remove “${it.n}” from grading prep?`)){state.settings.prepItems=prepItems().filter(x=>x.id!==it.id);save();render()}break}
     case 'prep':{const s=studentById(id),p=prepOf(s);p[el.dataset.k]=!p[el.dataset.k];s.prep=p;save();render();break}
     case 'enter':{const s=studentById(id);s.enteredFor=isEntered(s)?'':entryKey();save();render();break}
     case 'enter-ready':{const k=entryKey();let n=0;state.students.filter(s=>s.active&&isReady(s)&&!isEntered(s)&&(ui.grade.venue==='all'||s.venueIds.includes(ui.grade.venue))).forEach(s=>{s.enteredFor=k;n++});save();render();toast(`${n} entered`);break}
