@@ -881,9 +881,9 @@ function studentForm(s){
     <div><div class="flabel">Payment option</div>
       <div class="chips plan-chips" id="stuPlan">${[['s1','1× a week'],['su','Unlimited'],['f1','Family 1× a week'],['fu','Family unlimited'],['none',"Doesn't pay"]].map(([k,l])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="plan" value="${k}" ${planOf(s)===k?'checked':''}><span>${l}${k!=='none'&&planPrice(k)?` <small class="muted">${gbp(planPrice(k))}</small>`:''}</span></label>`).join('')}</div></div>
     <div id="famWrap" style="display:${planOf(s)[0]==='f'?'block':'none'}"><div class="flabel">Which family <span>· by surname</span></div>
-      <div class="chips" id="famChips">${(()=>{const sur=(s.name||'').trim().split(' ').slice(-1)[0]||'',fams=[...new Set(state.students.map(x=>String(x.family||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)),cur=String(s.family||'').trim()||sur;
+      <div class="chips" id="famChips">${(()=>{const sur=(s.name||'').trim().split(' ').slice(-1)[0]||'',fams=[...new Set(state.students.filter(x=>x.id!==s.id&&x.active!==false&&isFam(x)).map(x=>String(x.family).trim()))].sort((a,b)=>a.localeCompare(b)),cur=String(s.family||'').trim()||sur;
         const list=[...new Set([...(sur?[sur]:[]),...fams.filter(f=>sur&&f.toLowerCase()===sur.toLowerCase()?false:true)])];
-        return list.map(f=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="famPick" value="${esc(f)}" ${cur.toLowerCase()===f.toLowerCase()?'checked':''}><span>${esc(f)} family${state.students.filter(x=>x.id!==s.id&&isFam(x)&&x.family.trim().toLowerCase()===f.toLowerCase()).length?` <small class="muted">(${state.students.filter(x=>x.id!==s.id&&isFam(x)&&x.family.trim().toLowerCase()===f.toLowerCase()).map(x=>esc(x.name.split(' ')[0])).join(', ')})</small>`:''}</span></label>`).join('')})()}
+        return list.map(f=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="famPick" value="${esc(f)}" ${cur.toLowerCase()===f.toLowerCase()?'checked':''}><span>${esc(f)}${state.students.filter(x=>x.id!==s.id&&x.active!==false&&isFam(x)&&x.family.trim().toLowerCase()===f.toLowerCase()).length?` <small class="muted">(${state.students.filter(x=>x.id!==s.id&&x.active!==false&&isFam(x)&&x.family.trim().toLowerCase()===f.toLowerCase()).map(x=>esc(x.name.split(' ')[0])).join(', ')})</small>`:''}</span></label>`).join('')})()}
         <label class="tog" style="padding:9px 12px"><input type="radio" name="famPick" value="__other"><span>Other…</span></label></div>
       <input name="family" id="famOther" placeholder="Family surname" autocomplete="off" style="display:none;margin-top:8px"></div>
     <label>Own fee £ <span class="muted">(optional – leave blank for the standard price)</span><input name="fee" type="number" min="0" step="0.5" value="${s.fee??''}"></label>
@@ -918,7 +918,7 @@ function bindStudentForm(){
   f.addEventListener('submit',e=>{
     e.preventDefault();const fd=new FormData(f),name=String(fd.get('name')||'').trim();if(!name){toast('Add a name');return}
     const data={name,belt:Number(fd.get('belt'))||0,joined:fd.get('joined')||'',venueIds:fd.getAll('venue'),guardian:String(fd.get('guardian')||'').trim(),phone:String(fd.get('phone')||'').trim(),notes:String(fd.get('notes')||'').trim()};
-    {const pl=fd.get('plan')||'s1';data.paysMonthly=pl!=='none';if(pl!=='none')data.plan=pl;const fp=fd.get('famPick');data.family=fp&&fp!=='__other'?fp:String(fd.get('family')||'').trim();if(pl[0]==='f'&&!data.family)data.family=name.split(' ').slice(-1)[0]}
+    {const pl=fd.get('plan')||'s1';data.paysMonthly=pl!=='none';if(pl!=='none')data.plan=pl;const fp=fd.get('famPick');data.family=fp&&fp!=='__other'?fp:String(fd.get('family')||'').trim();if(pl[0]==='f'&&!data.family)data.family=name.split(' ').slice(-1)[0];if(pl[0]!=='f')data.family=''}
     data.fee=fd.get('fee')===''||fd.get('fee')==null?null:Number(fd.get('fee'));
     data.ninja=fd.get('ninja')==='on';if(data.ninja)data.belt=0;
     if(f.dataset.id){const s=studentById(f.dataset.id);Object.assign(s,data,{active:fd.get('active')==='on'});toast('Saved')}
@@ -1351,7 +1351,7 @@ function stuOrder(a,b){return (b.ninja?1:0)-(a.ninja?1:0)||(a.belt|0)-(b.belt|0)
 function payers(){return state.students.filter(s=>s.active&&s.paysMonthly!==false)}
 function units(){const m=new Map();payers().forEach(s=>{const k=payKey(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s)});
   return [...m.entries()].map(([key,mem])=>{mem.sort(stuOrder);const fam=key.startsWith('fam:'),plan=planOf(mem[0]),ov=mem.find(x=>x.fee!=null&&x.fee!=='');
-    return {key,members:mem,fam,plan,fee:ov?Number(ov.fee):planPrice(plan),name:fam?`${String(mem[0].family).trim()} family`:mem[0].name}}).sort((a,b)=>{const x=a.members[0],y=b.members[0];return (y.ninja?1:0)-(x.ninja?1:0)||(x.belt|0)-(y.belt|0)||a.name.localeCompare(b.name)})}
+    return {key,members:mem,fam,plan,fee:ov?Number(ov.fee):planPrice(plan),name:fam?`${String(mem[0].family).trim()} (${mem.map(m=>m.name.split(' ')[0]).join(', ')})`:mem[0].name,surname:fam?String(mem[0].family).trim():''}}).sort((a,b)=>{const x=a.members[0],y=b.members[0];return (y.ninja?1:0)-(x.ninja?1:0)||(x.belt|0)-(y.belt|0)||a.name.localeCompare(b.name)})}
 function unitOf(s){return units().find(u=>u.members.some(m=>m.id===s.id))||{key:s.id,members:[s],fam:false,plan:planOf(s),fee:planPrice(planOf(s)),name:s.name}}
 function feeOf(s){return unitOf(s).fee}
 function payFor(k,id){return state.payments[k]?.[id]||null}
@@ -1371,10 +1371,9 @@ function monthlyView(tabs){
   const all=units().filter(u=>M.venue==='all'||u.members.some(s=>s.venueIds.includes(M.venue)));
   const paid=all.filter(u=>payFor(k,u.key)),unpaid=all.filter(u=>!payFor(k,u.key));
   const expected=all.reduce((a,u)=>a+u.fee,0),received=paid.reduce((a,u)=>a+(Number(payFor(k,u.key).amount)||0),0);
-  const list=(M.show==='paid'?paid:M.show==='unpaid'?unpaid:all).filter(u=>!q||u.name.toLowerCase().includes(q)||u.members.some(s=>s.name.toLowerCase().includes(q)));
+  const list=(M.show==='paid'?paid:M.show==='unpaid'?unpaid:all).filter(u=>!q||u.name.toLowerCase().includes(q)||(u.fam&&'family'.startsWith(q))||u.members.some(s=>s.name.toLowerCase().includes(q)));
   const row=u=>{const p=payFor(k,u.key),s=u.members[0],ow=p?[]:owedMonths(u);
     return `<div class="row pay-row ${p?'paid':''}">${u.fam?`<div class="fam-av">${u.members.slice(0,3).map(m=>avatar(m)).join('')}</div>`:avatar(s)}<div class="rmain"><div class="rname">${esc(u.name)}</div>
-      ${u.fam?`<div class="fam-names">${u.members.map(m=>`${beltDot(m)}${esc(m.name.split(' ')[0])}`).join(' ')}</div>`:''}
       <div class="rmeta"><span class="plan-tag">${PLAN_SHORT[u.plan]||''}</span>${p?`<span class="badge ready">Paid ${gbp(p.amount)}</span><span>${esc(p.method||'')} · ${fmt(p.date)}</span>`:`<span>Due ${gbp(u.fee)}</span>${ow.length>1?`<span style="color:var(--warn)">${ow.length} months behind</span>`:''}`}</div></div>
       ${p?`<button type="button" class="btn ghost sm" data-act="pay-open" data-id="${esc(u.key)}">Edit</button>`:`<div style="display:flex;gap:6px">${ow.length?`<button type="button" class="btn ghost sm msg-btn" data-act="remind-one" data-k="m:${esc(u.key)}" title="Send reminder">💬</button>`:''}<button type="button" class="btn sm" data-act="pay-open" data-id="${esc(u.key)}">Paid?</button></div>`}</div>`};
   return `<div class="card">
@@ -1394,7 +1393,7 @@ function monthlyView(tabs){
 function beltDot(s){return `<i class="bdot" style="background:${s.ninja?'#ffd84a':BELTS[s.belt|0].c}"></i>`}
 function unitByKey(key){return units().find(u=>u.key===key)||(studentById(key)?unitOf(studentById(key)):null)}
 function paySheet(key){const u=unitByKey(key),k=ui.money.month||ym(),p=payFor(k,u.key);
-  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${ymLabel(k)} · ${PLANS.find(x=>x[0]===u.plan)?.[1]||''}</div><h2 style="font-size:26px">${esc(u.name)}</h2>${u.fam?`<div class="sub" style="font-size:13px">${u.members.map(m=>esc(m.name)).join(', ')}</div>`:''}</div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${ymLabel(k)} · ${PLANS.find(x=>x[0]===u.plan)?.[1]||''}</div><h2 style="font-size:26px">${esc(u.name)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
   <form id="payForm" class="stack">
     <div class="grid2"><label>Amount (£)<input name="amount" type="number" min="0" step="0.01" value="${p?p.amount:u.fee}" required></label><label>Date paid<input name="date" type="date" value="${p?p.date:iso()}"></label></div>
     <div><div class="sub" style="font-size:12px;font-weight:700">Method</div><div class="chips" style="margin-top:7px">${PAY_METHODS.map(m=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="method" value="${m}" ${(p?p.method:'Cash')===m?'checked':''}><span>${m}</span></label>`).join('')}</div></div>
@@ -1426,7 +1425,7 @@ function waLink(phone,text){let p=String(phone||'').replace(/[^\d+]/g,'');if(p.s
 function remindItems(kind){const out=[];
   if(kind==='monthly'){units().map(u=>({u,ow:owedMonths(u)})).filter(x=>x.ow.length).sort((a,b)=>b.ow.length-a.ow.length||stuOrder(a.u.members[0],b.u.members[0])).forEach(({u,ow})=>{
     const lead=u.members.find(m=>m.guardian||m.phone)||u.members[0],v=whoVars(lead.id),amt=gbp(u.fee*ow.length),g=ow.length>=3?'m3':'m'+ow.length;
-    if(u.fam){const fn=u.members.map(m=>m.name.split(' ')[0]);v.whose=(fn.length>1?fn.slice(0,-1).join(', ')+' and '+fn[fn.length-1]:fn[0])+"'s";if(!lead.guardian)v.name=u.name;v.phone=u.members.find(m=>m.phone)?.phone||''}
+    if(u.fam){const fn=u.members.map(m=>m.name.split(' ')[0]);v.whose=(fn.length>1?fn.slice(0,-1).join(', ')+' and '+fn[fn.length-1]:fn[0])+"'s";if(!lead.guardian)v.name=u.surname+' family';v.phone=u.members.find(m=>m.phone)?.phone||''}
     out.push({key:`m:${u.key}:${ow[ow.length-1]}`,ukey:u.key,group:g,who:u.name,phone:v.phone,sub:`${ow.length} month${ow.length>1?'s':''} · ${amt} · ${PLAN_SHORT[u.plan]||''}`,amount:u.fee*ow.length,
       text:fillMsg(msgTpl(g),{...v,months:monthList(ow),month:monthList(ow),count:ow.length,amount:amt,coach:coachSign()})})})}
   else{const today=iso();
