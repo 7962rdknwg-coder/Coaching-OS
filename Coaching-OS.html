@@ -736,18 +736,20 @@ const TABS=[
   ['grading','Grading','<path d="M2 12h20"/><path d="M8 12l-3 8M16 12l3 8"/><rect x="9" y="9" width="6" height="6" rx="1"/>'],
   ['calendar','Calendar','<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>'],
   ['plans','Plans','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],
-  ['money','Payments','<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>'],
-  ['merch','Merch','<path d="M6 3l-4 4 3 3 2-1v12h10V9l2 1 3-3-4-4h-3a3 3 0 0 1-6 0z"/>']
+  ['o2o','1-1s','<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M3 20v-1a5 5 0 0 1 10 0v1M11 20v-1a5 5 0 0 1 10 0v1"/>'],
+  ['merch','Merch','<path d="M6 3l-4 4 3 3 2-1v12h10V9l2 1 3-3-4-4h-3a3 3 0 0 1-6 0z"/>'],
+  ['money','Fees','<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>']
 ];
 const ui={tab:'home',money:{tab:'monthly',month:'',show:'unpaid',venue:'all',q:'',plans:new Set(),levels:new Set(),venues:new Set()},prepOpen:new Set(),xl:{range:'month',from:'',to:'',venues:[]},cls:{venue:'all'},reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venues:new Set(),levels:new Set(),belts:new Set(),show:'active'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
-function navHtml(){return TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span></button>`).join('')}
+function feesOn(){return !!state.settings.feesOn}
+function navHtml(){return TABS.filter(t=>t[0]!=='money'||feesOn()).map(([k,l,p])=>`<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span></button>`).join('')}
 function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml()}
 function go(tab){ui.tab=tab;if(tab!=='grading'){ui.grade.select=false;ui.grade.sel.clear()}render();window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)go(t.dataset.tab)});
 function render(){
   renderNav();
   const d=new Date();$('#todayDate').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});$('#todayDay').textContent=d.toLocaleDateString('en-GB',{weekday:'long'});
-  const v={home:viewHome,register:viewRegister,students:viewStudents,classes:viewClasses,grading:viewGrading,calendar:viewCalendar,money:viewMoney,plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
+  const v={home:viewHome,register:viewRegister,students:viewStudents,classes:viewClasses,grading:viewGrading,calendar:viewCalendar,money:viewMoney,o2o:()=>o2oView(''),plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
   $('#view').innerHTML=`<div class="screen">${v()}</div>`;
   afterRender();
   document.querySelector('.actionbar')?.remove();
@@ -802,7 +804,7 @@ function viewHome(){
     <div class="eyebrow">Today · ${new Date().toLocaleDateString('en-GB',{weekday:'long'})}</div>
     <div class="hero-title">${cls.length?`${cls.length} class${cls.length>1?'es':''}`:o2oOn(today).length?'':'No classes'}${o2oOn(today).length?`${cls.length?' · ':''}${o2oOn(today).length} 1-1${o2oOn(today).length>1?'s':''}`:''}</div>
     <div>${classRows}</div>
-    ${o2oOn(today).map(o=>`<div class="classrow"><div class="ctime" style="color:#c9b8ff">${esc(o.time)}</div><div class="cmain"><b>1-1 · ${esc(o2oWho(o))}</b><span>${esc(o.time)}–${esc(o.end)}${o2oWhere(o)?' · '+esc(o2oWhere(o)):''}${o2oStruct(o).focus?' · '+esc(o2oStruct(o).focus):''}</span></div><button type="button" class="btn ghost sm" data-act="o2o-open" data-id="${o.id}">${o2oPaid(o)?'Paid ✓':'Open'}</button></div>`).join('')}
+    ${o2oOn(today).map(o=>`<div class="classrow"><div class="ctime" style="color:#c9b8ff">${esc(o.time)}</div><div class="cmain"><b>1-1 · ${esc(o2oWho(o))}</b><span>${esc(o.time)}–${esc(o.end)}${o2oWhere(o)?' · '+esc(o2oWhere(o)):''}${o2oStruct(o).focus?' · '+esc(o2oStruct(o).focus):''}</span></div><button type="button" class="btn ghost sm" data-act="o2o-open" data-id="${o.id}">${feesOn()&&o2oPaid(o)?'Paid ✓':'Open'}</button></div>`).join('')}
   </div>
   <div class="stats">
     <button type="button" class="stat" data-tab="students"><div class="stat-v">${active.length}</div><div class="stat-k">Active students</div></button>
@@ -810,7 +812,7 @@ function viewHome(){
     <button type="button" class="stat" data-tab="grading"><div class="stat-v" style="color:${ready.length?'var(--ok)':'#fff'}">${ready.length}</div><div class="stat-k">Ready to grade</div></button>
     <button type="button" class="stat" data-tab="merch"><div class="stat-v">${openOrders}</div><div class="stat-k">Merch to hand out</div></button>
   </div>
-  ${(()=>{const u=unpaidNow();if(!u.length||!pricesSet())return '';const amt=u.reduce((a,x)=>a+x.fee,0);
+  ${(()=>{if(!feesOn())return '';const u=unpaidNow();if(!u.length||!pricesSet())return '';const amt=u.reduce((a,x)=>a+x.fee,0);
     return `<button type="button" class="card pay-alert" style="margin-top:14px" data-act="goto-pay"><div><div class="eyebrow">Payments · ${ymLabel(ym())}</div><h3 style="margin-top:4px">${u.length} not paid yet</h3><div class="sub" style="font-size:13px;margin-top:2px">${gbp(amt)} outstanding · tap to chase</div></div><span class="bg-n" style="color:var(--warn)">${u.length}</span></button>`})()}
   ${(()=>{const open=state.merch.orders.filter(o=>o.status!=='given').sort((a,b)=>a.date.localeCompare(b.date));if(!open.length)return '';
     const itemName=id=>state.merch.items.find(i=>i.id===id)?.name||'Removed item';
@@ -884,7 +886,7 @@ function studentForm(s){
     <div><div class="sub" style="font-size:12px;font-weight:700">Venues</div><div class="chips" style="margin-top:7px">${state.venues.map(v=>`<label class="tog" style="padding:9px 12px"><input type="checkbox" name="venue" value="${v.id}" ${s.venueIds.includes(v.id)?'checked':''}><span>${esc(v.name)}</span></label>`).join('')}</div></div>
     <div class="grid2"><label>Parent / guardian <span class="muted">(optional)</span><input name="guardian" value="${esc(s.guardian||'')}" autocomplete="off"></label>
       <label>Contact number <span class="muted">(optional)</span><input name="phone" type="tel" value="${esc(s.phone||'')}" autocomplete="off"></label></div>
-    <div><div class="flabel">Payment option</div>
+    ${feesOn()?`    <div><div class="flabel">Payment option</div>
       <div class="chips plan-chips" id="stuPlan">${[['s1','1× a week'],['su','Unlimited'],['f1','Family 1× a week'],['fu','Family unlimited'],['nj','Mini Ninjas'],['none',"Doesn't pay"]].map(([k,l])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="plan" value="${k}" ${planOf(s)===k?'checked':''}><span>${l}${k!=='none'&&planPrice(k)?` <small class="muted">${gbp(planPrice(k))}</small>`:''}</span></label>`).join('')}</div></div>
     <div id="famWrap" style="display:${planOf(s)[0]==='f'?'block':'none'}"><div class="flabel">Which family <span>· by surname</span></div>
       <div class="chips" id="famChips">${(()=>{const sur=(s.name||'').trim().split(' ').slice(-1)[0]||'',fams=[...new Set(state.students.filter(x=>x.id!==s.id&&x.active!==false&&isFam(x)).map(x=>String(x.family).trim()))].sort((a,b)=>a.localeCompare(b)),cur=String(s.family||'').trim()||sur;
@@ -893,12 +895,14 @@ function studentForm(s){
         <label class="tog" style="padding:9px 12px"><input type="radio" name="famPick" value="__other"><span>Other…</span></label></div>
       <input name="family" id="famOther" placeholder="Family surname" autocomplete="off" style="display:none;margin-top:8px"></div>
     <label>Own fee £ <span class="muted">(optional – leave blank for the standard price)</span><input name="fee" type="number" min="0" step="0.5" value="${s.fee??''}"></label>
+`:''}
     <label>Notes <span class="muted">(only what you need)</span><textarea name="notes">${esc(s.notes||'')}</textarea></label>
     <label class="tog"><input type="checkbox" name="ninja" ${s.ninja?'checked':''}><span>Mini Ninjas student</span></label>
     ${isNew?'':`<label class="tog"><input type="checkbox" name="active" ${s.active?'checked':''}><span>Active student</span></label>`}
     <div class="btns" style="margin-top:4px"><button type="submit" class="btn">${isNew?'Add student':'Save changes'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="delete-student" data-id="${s.id}">Delete</button>`}</div>
   </form>
   ${isNew?'':(()=>{const ms=[...Array(6)].map((_,i)=>ymShift(ym(),-5+i)),o=state.oneToOnes.filter(x=>x.studentId===s.id);
+    if(!feesOn())return o.length?`<div class="eyebrow" style="margin-top:22px">1-1s</div><div class="sub" style="font-size:13px;margin-top:6px">${o.length} 1-1${o.length>1?'s':''} booked${o.filter(x=>x.date>=iso()).length?` · next ${satLabel(o.filter(x=>x.date>=iso()).sort((a,b)=>a.date.localeCompare(b.date))[0].date,true)}`:''}</div>`:'';
     return `<div class="eyebrow" style="margin-top:22px">Payments</div>${s.paysMonthly!==false?`<div class="sub" style="font-size:13px;margin-top:6px">${esc(PLANS.find(x=>x[0]===planOf(s))?.[1]||'')}${isFam(s)?' · '+esc(unitOf(s).name):''} · ${gbp(feeOf(s))}/month</div><div class="pay-hist">${ms.map(k=>{const uk=unitOf(s).key,p=payFor(k,uk),cur=k===ym();return `<button type="button" class="ph ${p?'on':cur?'cur':''}" data-act="pay-from-profile" data-id="${esc(uk)}" data-m="${k}"><small>${ymLabel(k).slice(0,3)}</small>${p?'✓':'–'}</button>`}).join('')}</div>`:'<div class="sub" style="font-size:13px;margin-top:6px">Doesn\'t pay monthly.</div>'}
     ${o.length?`<div class="sub" style="font-size:13px;margin-top:8px">${o.length} 1-1${o.length>1?'s':''} · ${o.filter(x=>!x.blockId&&!x.paid&&x.date<=iso()).length} unpaid${state.o2oBlocks.filter(b=>b.studentId===s.id&&blockLeft(b)>0).map(b=>` · block ${b.size-blockLeft(b)}/${b.size}${b.paid?'':' (unpaid)'}`).join('')}</div>`:''}`})()}
   ${hist.length?`<div class="eyebrow" style="margin-top:22px">Grading history</div>${hist.map(g=>`<div class="hist"><span>${beltHtml(g.from,false)} → ${beltHtml(g.to)}</span><span>${fmt(g.date,{day:'numeric',month:'short',year:'numeric'})}</span></div>`).join('')}`:''}
@@ -916,7 +920,7 @@ function profileReqs(s){if(s.ninja)return `<div class="ninja-note"><b>Mini Ninja
 function openStudent(id){openSheet(studentForm(id?studentById(id):null));bindStudentForm()}
 function bindStudentForm(){
   const f=$('#stuForm');if(!f)return;
-  f.querySelector('[name=ninja]')?.addEventListener('change',e=>{const cur=f.querySelector('[name=plan]:checked')?.value;if(e.target.checked&&cur==='s1')f.querySelector('[name=plan][value=nj]').checked=true;if(!e.target.checked&&cur==='nj')f.querySelector('[name=plan][value=s1]').checked=true});
+  f.querySelector('[name=ninja]')?.addEventListener('change',e=>{const cur=f.querySelector('[name=plan]:checked')?.value;if(!cur)return;if(e.target.checked&&cur==='s1')f.querySelector('[name=plan][value=nj]').checked=true;if(!e.target.checked&&cur==='nj')f.querySelector('[name=plan][value=s1]').checked=true});
   $('#stuPlan')?.addEventListener('change',e=>{$('#famWrap').style.display=e.target.value[0]==='f'?'block':'none'});
   {let touched=false;const pickSur=()=>{if(touched)return;const sur=(f.querySelector('[name=name]').value||'').trim().split(' ').slice(-1)[0].toLowerCase();if(!sur)return;
     const r=[...f.querySelectorAll('[name=famPick]')].find(x=>x.value.toLowerCase()===sur);if(r)r.checked=true;else{const o=f.querySelector('[name=famPick][value=__other]');o.checked=true;$('#famOther').style.display='block';$('#famOther').value=(f.querySelector('[name=name]').value||'').trim().split(' ').slice(-1)[0]}};
@@ -925,8 +929,8 @@ function bindStudentForm(){
   f.addEventListener('submit',e=>{
     e.preventDefault();const fd=new FormData(f),name=String(fd.get('name')||'').trim();if(!name){toast('Add a name');return}
     const data={name,belt:Number(fd.get('belt'))||0,joined:fd.get('joined')||'',venueIds:fd.getAll('venue'),guardian:String(fd.get('guardian')||'').trim(),phone:String(fd.get('phone')||'').trim(),notes:String(fd.get('notes')||'').trim()};
-    {let pl=fd.get('plan')||'s1';if(pl==='nj'&&fd.get('ninja')!=='on')pl='s1';data.paysMonthly=pl!=='none';if(pl!=='none')data.plan=pl;const fp=fd.get('famPick');data.family=fp&&fp!=='__other'?fp:String(fd.get('family')||'').trim();if(pl[0]==='f'&&!data.family)data.family=name.split(' ').slice(-1)[0];if(pl[0]!=='f')data.family=''}
-    data.fee=fd.get('fee')===''||fd.get('fee')==null?null:Number(fd.get('fee'));
+    if(fd.has('plan')){let pl=fd.get('plan')||'s1';if(pl==='nj'&&fd.get('ninja')!=='on')pl='s1';data.paysMonthly=pl!=='none';if(pl!=='none')data.plan=pl;const fp=fd.get('famPick');data.family=fp&&fp!=='__other'?fp:String(fd.get('family')||'').trim();if(pl[0]==='f'&&!data.family)data.family=name.split(' ').slice(-1)[0];if(pl[0]!=='f')data.family=''}
+    if(fd.has('fee'))data.fee=fd.get('fee')===''?null:Number(fd.get('fee'));
     data.ninja=fd.get('ninja')==='on';if(data.ninja)data.belt=0;
     if(f.dataset.id){const s=studentById(f.dataset.id);Object.assign(s,data,{active:fd.get('active')==='on'});toast('Saved')}
     else{const s={id:uid('s'),...data,active:true,checks:{},lastGrading:null};state.students.push(s);
@@ -1368,11 +1372,7 @@ function o2oPrice(){return Number(state.settings.oneToOneFee)||0}
 function o2oOn(date){return state.oneToOnes.filter(o=>o.date===date).sort((a,b)=>a.time.localeCompare(b.time))}
 function o2oWho(o){return o.studentId?(studentById(o.studentId)?.name||'Removed student'):(o.name||'1-1')}
 function o2oWhere(o){return o.venueId?venueName(o.venueId):(o.location||'')}
-function viewMoney(){
-  const M=ui.money;if(!M.month)M.month=ym();
-  const tabs=`<div class="chips seg"><button type="button" class="chip ${M.tab==='monthly'?'on':''}" data-act="money-tab" data-v="monthly">Monthly fees</button><button type="button" class="chip ${M.tab==='o2o'?'on':''}" data-act="money-tab" data-v="o2o">1-1s</button></div>`;
-  return M.tab==='o2o'?o2oView(tabs):monthlyView(tabs);
-}
+function viewMoney(){const M=ui.money;if(!M.month)M.month=ym();if(!feesOn()){ui.tab='home';return viewHome()}return monthlyView('')}
 function monthlyView(tabs){
   const M=ui.money,k=M.month,q=M.q.trim().toLowerCase();
   const lvOf=s=>s.ninja?'ninjas':levelOf(s.belt).k;
@@ -1388,7 +1388,7 @@ function monthlyView(tabs){
       <div class="rmeta"><span class="plan-tag">${PLAN_SHORT[u.plan]||''}</span>${p?`<span class="badge ready">Paid ${gbp(p.amount)}</span><span>${esc(p.method||'')} · ${fmt(p.date)}</span>`:`<span>Due ${gbp(u.fee)}</span>${ow.length>1?`<span style="color:var(--warn)">${ow.length} months behind</span>`:''}`}</div></div>
       ${p?`<button type="button" class="btn ghost sm" data-act="pay-open" data-id="${esc(u.key)}">Edit</button>`:`<div style="display:flex;gap:6px">${ow.length?`<button type="button" class="btn ghost sm msg-btn" data-act="remind-one" data-k="m:${esc(u.key)}" title="Send reminder">💬</button>`:''}<button type="button" class="btn sm" data-act="pay-open" data-id="${esc(u.key)}">Paid?</button></div>`}</div>`};
   return `<div class="card">
-    <div class="head"><div><div class="eyebrow">Payments</div><h2 style="margin-top:4px">${ymLabel(k)}</h2></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="1">›</button></div></div>
+    <div class="head"><div><div class="eyebrow">Monthly fees</div><h2 style="margin-top:4px">${ymLabel(k)}</h2></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="1">›</button></div></div>
     ${tabs}
     ${pricesSet()?'':`<div class="prep-warn" style="margin-top:12px;border-color:rgba(255,178,61,.5);background:rgba(255,178,61,.08);color:#ffdca3"><b>Set your prices</b> for each payment option so the app knows what's due.<div style="margin-top:8px"><button type="button" class="btn sm" data-act="open-settings">Open Settings</button></div></div>`}
     <div class="pay-stats"><div><b>${gbp(received)}</b><span>received</span></div><div><b>${gbp(outstanding)}</b><span>outstanding</span></div><div><b>${paid.length}/${all.length}</b><span>paid</span></div></div>
@@ -1496,8 +1496,8 @@ function blockWho(b){return b.studentId?(studentById(b.studentId)?.name||'Remove
 function sameWho(x,sid,name){return sid?x.studentId===sid:(!x.studentId&&(x.name||'').toLowerCase()===String(name||'').toLowerCase()&&name)}
 function openBlocksFor(sid,name,exclude){return state.o2oBlocks.filter(b=>sameWho(b,sid,name)&&blockLeft(b,exclude)>0)}
 function o2oPaid(o){if(o.blockId){const b=blockById(o.blockId);return !!b?.paid}return !!o.paid}
-function o2oTag(o){if(o.blockId){const b=blockById(o.blockId);if(b){const n=blockSessions(b).findIndex(x=>x.id===o.id)+1;return `Block ${n}/${b.size}`}}return gbp(o.price)}
-function o2oStatus(o,today=iso()){return o2oPaid(o)?'<span style="color:var(--ok)">Paid ✓</span>':o.blockId?'<span style="color:var(--warn)">Block unpaid</span>':o.date<=today?'<span style="color:var(--warn)">Unpaid</span>':'Booked'}
+function o2oTag(o){if(o.blockId){const b=blockById(o.blockId);if(b){const n=blockSessions(b).findIndex(x=>x.id===o.id)+1;return `Block ${n}/${b.size}`}}return feesOn()?gbp(o.price):'Single'}
+function o2oStatus(o,today=iso()){if(!feesOn())return o.date<today?'Done':'Booked';return o2oPaid(o)?'<span style="color:var(--ok)">Paid ✓</span>':o.blockId?'<span style="color:var(--warn)">Block unpaid</span>':o.date<=today?'<span style="color:var(--warn)">Unpaid</span>':'Booked'}
 function o2oIncomeIn(mk){let t=0;state.oneToOnes.forEach(o=>{if(!o.blockId&&o.paid&&(o.paidDate||o.date).startsWith(mk))t+=Number(o.price)||0});
   state.o2oBlocks.forEach(b=>{if(b.paid&&(b.paidDate||b.bought).startsWith(mk))t+=Number(b.price)||0});return t}
 function o2oView(tabs){
@@ -1507,30 +1507,30 @@ function o2oView(tabs){
   const unS=state.oneToOnes.filter(o=>!o.blockId&&!o.paid&&o.date<=today),unB=state.o2oBlocks.filter(b=>!b.paid);
   const owed=unS.reduce((a,o)=>a+(Number(o.price)||0),0)+unB.reduce((a,b)=>a+(Number(b.price)||0),0);
   const actB=state.o2oBlocks.filter(b=>blockLeft(b)>0);
-  const row=o=>`<button type="button" class="row o2o-row ${o2oPaid(o)?'paid':(!o.blockId&&o.date<=today)?'due':''}" data-act="o2o-open" data-id="${o.id}">
+  const row=o=>`<button type="button" class="row o2o-row ${!feesOn()?(o.date<today?'paid':''):o2oPaid(o)?'paid':(!o.blockId&&o.date<=today)?'due':''}" data-act="o2o-open" data-id="${o.id}">
     <div class="ev-date" style="--ec:#c9b8ff"><b>${parseISO(o.date).getDate()}</b><span>${parseISO(o.date).toLocaleDateString('en-GB',{month:'short'})}</span></div>
     <div class="rmain"><div class="rname">${esc(o2oWho(o))}</div><div class="rmeta"><span>${esc(o.time)}–${esc(o.end)}</span>${o2oWhere(o)?`<span>${esc(o2oWhere(o))}</span>`:''}${o2oStruct(o).focus?`<span>${esc(o2oStruct(o).focus)}</span>`:o.focus?`<span>${esc(o.focus)}</span>`:''}</div></div>
     <div class="rside"><b style="font-family:var(--cond);font-size:18px;color:#fff">${o2oTag(o)}</b><div>${o2oStatus(o,today)}</div></div></button>`;
-  const brow=b=>{const used=b.size-blockLeft(b);return `<button type="button" class="row o2o-row ${b.paid?'paid':'due'}" data-act="blk-open" data-id="${b.id}">
+  const brow=b=>{const used=b.size-blockLeft(b);return `<button type="button" class="row o2o-row ${!feesOn()?'':b.paid?'paid':'due'}" data-act="blk-open" data-id="${b.id}">
     <div class="ev-date" style="--ec:#c9b8ff"><b>${b.size}</b><span>block</span></div>
     <div class="rmain"><div class="rname">${esc(blockWho(b))}</div><div class="rmeta"><span>${used} of ${b.size} used</span><span>${blockLeft(b)} left</span></div>
     <div class="lv-bar" style="margin-top:6px"><span style="width:${used/b.size*100}%;background:#c9b8ff"></span></div></div>
-    <div class="rside"><b style="font-family:var(--cond);font-size:18px;color:#fff">${gbp(b.price)}</b><div>${b.paid?'<span style="color:var(--ok)">Paid ✓</span>':'<span style="color:var(--warn)">Unpaid</span>'}</div></div></button>`};
+    ${feesOn()?`<div class="rside"><b style="font-family:var(--cond);font-size:18px;color:#fff">${gbp(b.price)}</b><div>${b.paid?'<span style="color:var(--ok)">Paid ✓</span>':'<span style="color:var(--warn)">Unpaid</span>'}</div></div>`:`<div class="rside"><b style="font-family:var(--cond);font-size:22px;color:#fff">${blockLeft(b)}</b><div>left</div></div>`}</button>`};
   const sat=M.sat,booked=o2oOn(sat);
   const slotChips=o2oSlots().map(t=>{const b=booked.find(o=>toMin(o.time)<=toMin(t)&&toMin(o.end)>toMin(t));const near=!b&&o2oAt(sat,t);return b?`<button type="button" class="slot taken" data-act="o2o-open" data-id="${b.id}"><b>${t}</b><span>${b.time===t?esc(o2oWho(b).split(' ')[0]):'↳ '+esc(o2oWho(b).split(' ')[0])}</span></button>`:near?`<button type="button" class="slot short" data-act="o2o-slot" data-d="${sat}" data-t="${t}"><b>${t}</b><span>Until ${near.time}</span></button>`:`<button type="button" class="slot" data-act="o2o-slot" data-d="${sat}" data-t="${t}"><b>${t}</b><span>Free</span></button>`}).join('');
   const extra=booked.filter(o=>!o2oSlots().some(t=>toMin(o.time)<=toMin(t)&&toMin(o.end)>toMin(t))).map(o=>`<button type="button" class="slot taken" data-act="o2o-open" data-id="${o.id}"><b>${o.time}</b><span>${esc(o2oWho(o).split(' ')[0])}</span></button>`).join('');
   return `<div class="card">
-    <div class="head"><div><div class="eyebrow">Payments</div><h2 style="margin-top:4px">1-1s</h2></div><button type="button" class="btn" data-act="o2o-new">+ Book 1-1</button></div>
+    <div class="head"><div><div class="eyebrow">Saturdays</div><h2 style="margin-top:4px">1-1s</h2></div><button type="button" class="btn" data-act="o2o-new">+ Book 1-1</button></div>
     ${tabs}
     <div class="sat-box"><div class="head" style="margin:0"><div><div class="eyebrow">Saturday slots</div><h3 style="margin-top:4px">${satLabel(sat,true)}</h3></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="o2o-sat" data-n="-7" ${sat<=snapSat(today)?'disabled style="opacity:.4"':''}>‹</button><button type="button" class="btn ghost sm" data-act="o2o-sat" data-n="7">›</button></div></div>
       <div class="slots">${slotChips}${extra}</div></div>
-    <div class="pay-stats"><div><b>${state.oneToOnes.filter(o=>o.date.startsWith(mk)).length}</b><span>this month</span></div><div><b>${gbp(o2oIncomeIn(mk))}</b><span>paid this month</span></div><div><b style="color:${owed?'var(--warn)':'#fff'}">${gbp(owed)}</b><span>${unS.length+unB.length} unpaid</span></div></div>
+    ${!feesOn()?`<div class="pay-stats"><div><b>${state.oneToOnes.filter(o=>o.date.startsWith(mk)).length}</b><span>this month</span></div><div><b>${up.length}</b><span>coming up</span></div><div><b>${actB.length}</b><span>active blocks</span></div></div>`:`<div class="pay-stats"><div><b>${state.oneToOnes.filter(o=>o.date.startsWith(mk)).length}</b><span>this month</span></div><div><b>${gbp(o2oIncomeIn(mk))}</b><span>paid this month</span></div><div><b style="color:${owed?'var(--warn)':'#fff'}">${gbp(owed)}</b><span>${unS.length+unB.length} unpaid</span></div></div>`}
     ${up.length?`<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="o2o-cal-all">📅 Add upcoming 1-1s to Calendar</button><button type="button" class="btn ghost sm" data-act="o2o-cal-all" data-m="share">Share</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1s')}</div>`:''}
-    ${unS.length||unB.length?`<div class="sect">Waiting for payment<span>${unS.length+unB.length}</span></div><button type="button" class="btn secondary sm" style="margin-bottom:8px" data-act="remind-all" data-v="o2o">💬 Message outstanding 1-1 payments</button><div class="list">${unB.map(brow).join('')}${unS.sort((a,b)=>a.date.localeCompare(b.date)).map(row).join('')}</div>`:''}
+    ${feesOn()&&(unS.length||unB.length)?`<div class="sect">Waiting for payment<span>${unS.length+unB.length}</span></div><button type="button" class="btn secondary sm" style="margin-bottom:8px" data-act="remind-all" data-v="o2o">💬 Message outstanding 1-1 payments</button><div class="list">${unB.map(brow).join('')}${unS.sort((a,b)=>a.date.localeCompare(b.date)).map(row).join('')}</div>`:''}
     <div class="sect">Coming up<span>${up.length}</span></div><div class="list">${up.length?up.map(row).join(''):'<div class="empty" style="padding:14px">No 1-1s booked. Tap a free Saturday slot or <b>+ Book 1-1</b>.</div>'}</div>
-    ${actB.filter(b=>b.paid).length?`<div class="sect">Active blocks<span>${actB.filter(b=>b.paid).length}</span></div><div class="list">${actB.filter(b=>b.paid).map(brow).join('')}</div>`:''}
+    ${(()=>{const ab=feesOn()?actB.filter(b=>b.paid):actB;return ab.length?`<div class="sect">Active blocks<span>${ab.length}</span></div><div class="list">${ab.map(brow).join('')}</div>`:''})()}
     ${past.length?`<div class="sect">Past<span>${past.length}</span></div><div class="list">${past.slice(0,15).map(row).join('')}</div>`:''}
-    <div class="sub" style="font-size:12px;margin-top:12px;line-height:1.45">Slot times, session length and prices are in Settings.</div>
+    <div class="sub" style="font-size:12px;margin-top:12px;line-height:1.45">Slot times${feesOn()?', session length and prices':' and session length'} are in Settings.</div>
   </div>`;
 }
 function icsHelpHtml(f){return `<b>Using Share? Finish it off like this:</b><ol><li>In the share sheet, tap <b>Save to Files</b>.</li><li>Open the <b>Files</b> app and tap the <b>${f}</b> file.</li><li>Tap <b>Add All</b> (or <b>Add</b>), then pick a calendar.</li></ol>`}
@@ -1551,7 +1551,7 @@ function o2oSheetHtml(d,justBooked){const isNew=!d.id,today=iso(),st=d.structure
   const methods=(nm,cur)=>`<div class="chips">${PAY_METHODS.map(m=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="${nm}" value="${m}" ${cur===m?'checked':''}><span>${m}</span></label>`).join('')}</div>`;
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${isNew?'Book 1-1':'1-1 · '+satLabel(d.date,true)}</div><h2 style="font-size:26px">${isNew?'New 1-1':esc(o2oWho(d))}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
   ${justBooked?`<div class="booked-banner"><b>Booked ✓</b> Add it to your calendar:</div>`:''}
-  ${isNew?'':`<div class="btns" style="margin:0 0 14px"><button type="button" class="btn ${justBooked?'':'ghost'} sm" data-act="o2o-cal" data-id="${d.id}">📅 Add to Calendar</button><button type="button" class="btn ghost sm" data-act="o2o-cal" data-m="share" data-id="${d.id}">Share</button>${!justBooked&&d.id&&(()=>{const o=state.oneToOnes.find(x=>x.id===d.id);return o&&!o2oPaid(o)&&(o.blockId||o.date<=today)})()?`<button type="button" class="btn ghost sm" data-act="remind-one" data-k="${d.blockId?'b:'+d.blockId:'o:'+d.id}" data-v="o2o">💬 Payment reminder</button>`:''}</div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1')}</div>`}
+  ${isNew?'':`<div class="btns" style="margin:0 0 14px"><button type="button" class="btn ${justBooked?'':'ghost'} sm" data-act="o2o-cal" data-id="${d.id}">📅 Add to Calendar</button><button type="button" class="btn ghost sm" data-act="o2o-cal" data-m="share" data-id="${d.id}">Share</button>${feesOn()&&!justBooked&&d.id&&(()=>{const o=state.oneToOnes.find(x=>x.id===d.id);return o&&!o2oPaid(o)&&(o.blockId||o.date<=today)})()?`<button type="button" class="btn ghost sm" data-act="remind-one" data-k="${d.blockId?'b:'+d.blockId:'o:'+d.id}" data-v="o2o">💬 Payment reminder</button>`:''}</div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1')}</div>`}
   <form id="o2oForm" class="stack">
     <label>Student<select name="studentId" data-o2o="rr"><option value="">Someone not in the app…</option>${studs.map(s=>`<option value="${s.id}" ${d.studentId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
     ${d.studentId?'':`<label>Name<input name="name" data-o2o="rrblur" value="${esc(d.name||'')}" autocomplete="off"></label>`}
@@ -1572,10 +1572,10 @@ function o2oSheetHtml(d,justBooked){const isNew=!d.id,today=iso(),st=d.structure
       ${step('mob','Mobility training')}
     </div>
 
-    <div><div class="flabel">Payment</div><div class="chips">${payOpts.map(([v,l])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="payOpt" data-o2o="rr" value="${v}" ${d.payOpt===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
-    ${!isBlockOpt?`<div class="grid2"><label>Price (£)<input name="price" type="number" min="0" step="0.5" value="${d.price??''}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="paid" ${d.paid?'checked':''}><span>Paid</span></label></div>${methods('method',d.method||'Cash')}`
+    <div><div class="flabel">${feesOn()?'Payment':'Booking type'}</div><div class="chips">${payOpts.map(([v,l])=>`<label class="tog" style="padding:9px 12px"><input type="radio" name="payOpt" data-o2o="rr" value="${v}" ${d.payOpt===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+    ${!isBlockOpt?(feesOn()?`<div class="grid2"><label>Price (£)<input name="price" type="number" min="0" step="0.5" value="${d.price??''}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="paid" ${d.paid?'checked':''}><span>Paid</span></label></div>${methods('method',d.method||'Cash')}`:'')
      :`<div class="st-box">${isNewBlock?`<div class="sub" style="font-size:13px">Starts a new <b>block of ${d.payOpt==='new4'?4:10}</b> — this is session 1.</div>`:curB?`<div class="sub" style="font-size:13px">Block of ${curB.size} · this will be session ${curB.size-blockLeft(curB,d.id)+1} of ${curB.size}.</div>`:''}
-        <div class="grid2" style="margin-top:8px"><label>Block price (£)<input name="bPrice" type="number" min="0" step="0.5" value="${isNewBlock&&d.bPrice===''?(o2oPriceFor(d.payOpt==='new4'?'block4':'block10')||''):d.bPrice}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="bPaid" ${d.bPaid?'checked':''}><span>Block paid</span></label></div>${methods('bMethod',d.bMethod||'Cash')}</div>`}
+        ${feesOn()?`<div class="grid2" style="margin-top:8px"><label>Block price (£)<input name="bPrice" type="number" min="0" step="0.5" value="${isNewBlock&&d.bPrice===''?(o2oPriceFor(d.payOpt==='new4'?'block4':'block10')||''):d.bPrice}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="bPaid" ${d.bPaid?'checked':''}><span>Block paid</span></label></div>${methods('bMethod',d.bMethod||'Cash')}`:''}</div>`}
     <label>Notes<textarea name="notes">${esc(d.notes||'')}</textarea></label>
     <div class="btns"><button type="submit" class="btn">${isNew?'Book 1-1':'Save'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="o2o-del" data-id="${d.id}">Delete</button>`}</div>
   </form>`}
@@ -1618,14 +1618,15 @@ function blockSheet(b){const ss=blockSessions(b);
   <div class="filter-total"><div><b>${ss.length} of ${b.size}</b> <span>sessions booked · ${blockLeft(b)} left</span></div></div>
   <div class="list" style="margin-top:10px">${ss.map((o,i)=>`<button type="button" class="row" data-act="o2o-open" data-id="${o.id}"><div class="rmain"><div class="rname">${i+1}. ${satLabel(o.date,true)}</div><div class="rmeta"><span>${o.time}–${o.end}</span>${o.date<iso()?'<span>Done</span>':''}</div></div></button>`).join('')}</div>
   <form id="blkForm" class="stack" style="margin-top:14px">
-    <div class="grid2"><label>Block price (£)<input name="price" type="number" min="0" step="0.5" value="${b.price}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="paid" ${b.paid?'checked':''}><span>Paid</span></label></div>
+    ${feesOn()?`    <div class="grid2"><label>Block price (£)<input name="price" type="number" min="0" step="0.5" value="${b.price}"></label><label class="tog" style="margin-top:18px"><input type="checkbox" name="paid" ${b.paid?'checked':''}><span>Paid</span></label></div>
     <div class="chips">${PAY_METHODS.map(m=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="method" value="${m}" ${(b.method||'Cash')===m?'checked':''}><span>${m}</span></label>`).join('')}</div>
-    <div class="btns"><button type="submit" class="btn">Save</button>${blockLeft(b)>0?`<button type="button" class="btn secondary" data-act="blk-book" data-id="${b.id}">+ Book next session</button>`:''}<button type="button" class="btn danger" data-act="blk-del" data-id="${b.id}">Delete block</button></div>${b.paid?'':`<button type="button" class="btn ghost sm" style="margin-top:6px" data-act="remind-one" data-k="b:${b.id}" data-v="o2o">💬 Payment reminder</button>`}
+`:''}
+    <div class="btns">${feesOn()?'<button type="submit" class="btn">Save</button>':''}${blockLeft(b)>0?`<button type="button" class="btn secondary" data-act="blk-book" data-id="${b.id}">+ Book next session</button>`:''}<button type="button" class="btn danger" data-act="blk-del" data-id="${b.id}">Delete block</button></div>${b.paid?'':`<button type="button" class="btn ghost sm" style="margin-top:6px" data-act="remind-one" data-k="b:${b.id}" data-v="o2o">💬 Payment reminder</button>`}
   </form>`}
 function openBlock(id){const b=blockById(id);if(!b)return;openSheet(blockSheet(b));$('#blkForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);
-  const paid=fd.get('paid')==='on';if(paid&&!b.paid)b.paidDate=iso();if(!paid)b.paidDate=null;Object.assign(b,{price:Number(fd.get('price'))||0,paid,method:fd.get('method')||'Cash'});save();closeSheet();render();toast('Block saved')})}
+  if(!fd.has('price'))return;const paid=fd.get('paid')==='on';if(paid&&!b.paid)b.paidDate=iso();if(!paid)b.paidDate=null;Object.assign(b,{price:Number(fd.get('price'))||0,paid,method:fd.get('method')||'Cash'});save();closeSheet();render();toast('Block saved')})}
 function o2oEvent(o){const t=x=>o.date.replace(/-/g,'')+'T'+x.replace(':','')+'00',st=o2oStruct(o);
-  const desc=`1-1 · ${o2oWho(o)}${st.focus?'\nFocus: '+st.focus:''}\n\nSESSION\n${structLines(st).map((l,i)=>`${i+1}. ${l}`).join('\n')}\n\n${o.blockId?o2oTag(o)+(o2oPaid(o)?' (paid)':' (unpaid)'):gbp(o.price)+(o.paid?' (paid)':'')}${o.notes?'\n\n'+o.notes:''}`;
+  const desc=`1-1 · ${o2oWho(o)}${st.focus?'\nFocus: '+st.focus:''}\n\nSESSION\n${structLines(st).map((l,i)=>`${i+1}. ${l}`).join('\n')}${feesOn()?'\n\n'+(o.blockId?o2oTag(o)+(o2oPaid(o)?' (paid)':' (unpaid)'):gbp(o.price)+(o.paid?' (paid)':'')):(o.blockId?'\n\n'+o2oTag(o):'')}${o.notes?'\n\n'+o.notes:''}`;
   return ['BEGIN:VEVENT',`UID:cos-o2o-${o.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART:${t(o.time)}`,`DTEND:${t(o.end)}`,`SUMMARY:${icsEsc('🥊 1-1 · '+o2oWho(o))}`,
     ...(o2oWhere(o)?[`LOCATION:${icsEsc(o2oWhere(o))}`]:[]),`DESCRIPTION:${icsEsc(desc)}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT30M',`DESCRIPTION:${icsEsc('1-1 with '+o2oWho(o)+' in 30 min')}`,'END:VALARM','END:VEVENT']}
 async function shareIcs(evs,fname,title,mode){
@@ -1662,7 +1663,7 @@ function viewCalendar(){
     ${selEv.map(eventRow).join('')}
     ${selCls.length?`<div class="sect">Classes<span>${selCls.length}</span></div>${selCls.map(c=>{const n=(state.attendance[regKey(sel,c.id)]||[]).length;return `<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px">${esc(c.time)}</div><div class="cmain"><b>${esc(c.name)}</b><span>${esc(c.time)}–${esc(classEnd(c))} · ${classLevelTag(c)} ${esc(venueName(c.venueId))}</span></div>${n?`<span class="count">${n}</span>`:''}${sel<=today?`<button type="button" class="btn ghost sm" data-act="open-register" data-session="${c.id}" data-date="${sel}">${n?'Edit':'Register'}</button>`:''}</div>`}).join('')}`:''}
     ${selPlans.length?`<div class="sect">Plans<span>${selPlans.length}</span></div>${selPlans.map(p=>`<button type="button" class="row" data-act="open-plan" data-id="${p.id}" style="margin-top:8px"><div class="rmain"><div class="rname">${esc(p.title||'Class plan')}</div><div class="rmeta">${p.classId?esc(sessionLabel(p.classId)):'Any class'}</div></div></button>`).join('')}`:''}
-    ${o2oOn(sel).length?`<div class="sect">1-1s<span>${o2oOn(sel).length}</span></div>${o2oOn(sel).map(o=>`<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px;color:#c9b8ff">${esc(o.time)}</div><div class="cmain"><b>${esc(o2oWho(o))}</b><span>${esc(o.time)}–${esc(o.end)}${o2oWhere(o)?' · '+esc(o2oWhere(o)):''}</span></div><button type="button" class="btn ghost sm" data-act="o2o-open" data-id="${o.id}">${o2oPaid(o)?'Paid ✓':o2oTag(o)}</button></div>`).join('')}`:''}
+    ${o2oOn(sel).length?`<div class="sect">1-1s<span>${o2oOn(sel).length}</span></div>${o2oOn(sel).map(o=>`<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px;color:#c9b8ff">${esc(o.time)}</div><div class="cmain"><b>${esc(o2oWho(o))}</b><span>${esc(o.time)}–${esc(o.end)}${o2oWhere(o)?' · '+esc(o2oWhere(o)):''}</span></div><button type="button" class="btn ghost sm" data-act="o2o-open" data-id="${o.id}">${feesOn()?(o2oPaid(o)?'Paid ✓':o2oTag(o)):'Open'}</button></div>`).join('')}`:''}
     ${!selEv.length&&!selCls.length&&!selPlans.length&&!o2oOn(sel).length?'<div class="sub" style="font-size:13px">Nothing on this day.</div>':''}
     <div class="btns"><button type="button" class="btn secondary sm" data-act="new-event" data-d="${sel}">+ Event on this day</button><button type="button" class="btn ghost sm" data-act="o2o-new" data-d="${sel}">+ 1-1</button></div>
   </div></div>
@@ -1923,7 +1924,9 @@ function settingsSheet(){
   </div>
   <div class="sub" style="font-size:12px;margin-top:8px;line-height:1.45">The PIN keeps people out of the app. Your phone's passcode is still the main protection for the data. Encryption can be added later.</div>
 
-  <div class="eyebrow" style="margin-top:24px">Payments</div>
+  <div class="eyebrow" style="margin-top:24px">Extras</div>
+  <label class="row" style="display:flex;margin-top:8px"><div class="rmain"><div class="rname">Monthly fees tracker</div><div class="rmeta">Optional. Adds a Fees tab for who's paid each month, with reminder messages.</div></div><input type="checkbox" id="setFeesOn" ${feesOn()?'checked':''} style="width:22px;height:22px;margin:0 0 0 12px;accent-color:var(--ember,#ff6a2b)"></label>
+  ${feesOn()?`  <div class="eyebrow" style="margin-top:24px">Payments</div>
   <div class="sub" style="font-size:12px;margin-top:6px">Monthly price for each option. Family prices are per family.</div>
   <div class="grid2" style="margin-top:8px">${PLANS.map(([k,l])=>`<label>${l} £<input type="number" class="setPlan" data-k="${k}" min="0" step="0.5" value="${planPrice(k)||''}"></label>`).join('')}</div>
   <div class="grid2"><label>Due on day<input type="number" id="setDue" min="1" max="28" value="${dueDay()}"></label></div>
@@ -1934,10 +1937,12 @@ function settingsSheet(){
   <label>1-1s<textarea id="setMsgO" rows="4">${esc(msgTpl('o2o'))}</textarea></label>
   <div class="grid2"><label>Sign off as<input id="setSign" value="${esc(coachSign())}" autocomplete="off"></label><div style="display:flex;align-items:end"><button type="button" class="btn ghost sm" data-act="msg-reset">Reset wording</button></div></div>
 
+`:''}
+
   <div class="eyebrow" style="margin-top:24px">1-1s (Saturdays)</div>
   <div class="grid3" style="margin-top:8px"><label>First slot<input type="time" id="setSlotFrom" value="${o2oSlots()[0]}"></label><label>Last slot<input type="time" id="setSlotTo" value="${o2oSlots().slice(-1)[0]}"></label><label>Every<select id="setSlotGap">${[15,30,60].map(n=>`<option value="${n}" ${(o2oSlots().length>1?toMin(o2oSlots()[1])-toMin(o2oSlots()[0]):30)===n?'selected':''}>${n} min</option>`).join('')}</select></label></div>
-  <div class="grid2"><label>Session length (min)<input type="number" id="setLen" min="15" step="5" value="${o2oLen()}"></label><label>Single lesson £<input type="number" id="setP1" min="0" step="0.5" value="${o2oPriceFor('single')||''}"></label></div>
-  <div class="grid2"><label>Block of 4 £<input type="number" id="setP4" min="0" step="0.5" value="${o2oPriceFor('block4')||''}"></label><label>Block of 10 £<input type="number" id="setP10" min="0" step="0.5" value="${o2oPriceFor('block10')||''}"></label></div>
+  <div class="grid2"><label>Session length (min)<input type="number" id="setLen" min="15" step="5" value="${o2oLen()}"></label>${feesOn()?`<label>Single lesson £<input type="number" id="setP1" min="0" step="0.5" value="${o2oPriceFor('single')||''}"></label>`:''}</div>
+  ${feesOn()?`  <div class="grid2"><label>Block of 4 £<input type="number" id="setP4" min="0" step="0.5" value="${o2oPriceFor('block4')||''}"></label><label>Block of 10 £<input type="number" id="setP10" min="0" step="0.5" value="${o2oPriceFor('block10')||''}"></label></div>`:''}
 
   <div class="eyebrow" style="margin-top:24px">Check-in reminder</div>
   <label class="row" style="display:flex">Flag students not seen for<select id="readyDays" style="width:auto;margin:0 0 0 auto">${[7,14,21,28].map(d=>`<option value="${d}" ${state.settings.readyDays===d?'selected':''}>${d} days</option>`).join('')}</select></label>
@@ -1959,6 +1964,7 @@ function settingsSheet(){
 }
 function openSettings(){openSheet(settingsSheet());
   $('#autoLock')?.addEventListener('change',e=>{state.settings.autoLockMin=Number(e.target.value);save();toast('Saved')});
+  $('#setFeesOn')?.addEventListener('change',e=>{state.settings.feesOn=e.target.checked;save();renderNav();render();openSettings();toast(e.target.checked?'Fees tab added':'Fees tab hidden – your records are kept')});
   document.querySelectorAll('.setPlan').forEach(t=>t.addEventListener('change',e=>{state.settings.planPrices={...(state.settings.planPrices||{}),[t.dataset.k]:Number(e.target.value)||0};save();toast('Saved');render()}));
   [['#setDue','payDueDay'],['#setLen','o2oLen']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings[k]=Number(e.target.value)||0;save();toast('Saved');render()}));
   [['#setP1','single'],['#setP4','block4'],['#setP10','block10']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings.o2oPrices={...(state.settings.o2oPrices||{}),[k]:Number(e.target.value)||0};save();toast('Saved')}));
