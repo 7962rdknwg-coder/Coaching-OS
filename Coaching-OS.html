@@ -353,7 +353,81 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .bg-n{font-family:var(--cond);font-size:28px;font-weight:900;color:var(--ok);line-height:1}
 .belt-grp[open]>summary .dd-car{transform:rotate(180deg)}
 
+
+/* side menu (replaces tab bars) */
+.nav,.bottom,#nav,#bottomNav{display:none!important}
+.app{padding-bottom:40px!important}
+.menubtn{flex:none}
+.drawer{position:fixed;inset:0;z-index:60;pointer-events:none}
+.drawer-back{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
+.drawer-panel{position:absolute;top:0;left:0;bottom:0;width:min(290px,84vw);background:linear-gradient(180deg,#1a120d,#110b08);border-right:1px solid var(--line);
+  transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));box-shadow:20px 0 60px -20px rgba(0,0,0,.8)}
+.drawer.open{pointer-events:auto}.drawer.open .drawer-back{opacity:1}.drawer.open .drawer-panel{transform:none}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}.drawer-head .logo{width:34px;height:34px}.drawer-head .brand{font-size:20px;flex:1}
+.drawer-x{width:36px;height:36px;font-size:14px}
+#drawerNav{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding-right:2px}
+#drawerNav .dg{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:16px 12px 6px}
+#drawerNav button,.drawer-foot button{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:1px solid transparent;color:#e9e0d8;border-radius:14px;padding:11px 12px;font:inherit;font-weight:750;font-size:15px;text-align:left;cursor:pointer}
+#drawerNav button .ic,.drawer-foot .ic{width:20px;height:20px;color:var(--muted);flex:none}
+#drawerNav button span{flex:1}
+#drawerNav button em{font-style:normal;font-size:11px;font-weight:900;min-width:22px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff}
+#drawerNav button:hover,.drawer-foot button:hover{background:rgba(255,255,255,.04)}
+#drawerNav button.active{background:rgba(255,107,44,.13);border-color:rgba(255,107,44,.4);color:var(--acc)}#drawerNav button.active .ic{color:var(--acc)}
+.drawer-foot{border-top:1px solid var(--line);padding-top:10px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px}.drawer-foot button{font-size:14px;color:var(--muted)}
+@media(max-width:820px){.top .brandwrap .logo{display:none}.top .brandwrap{gap:10px}}
+@media(max-width:420px){#lockBtn{display:none}}
+@media(min-width:1100px){
+  .top .brandwrap .logo{display:none}
+  .drawer{pointer-events:none}.drawer-back{display:none}
+  .drawer-panel{transform:none;pointer-events:auto;box-shadow:none;width:250px}
+  .drawer-x,.menubtn{display:none!important}
+  .app{margin-left:250px!important;max-width:calc(100vw - 250px)!important;padding-left:32px!important;padding-right:32px!important}
+  .app>*{max-width:1000px;margin-left:auto;margin-right:auto}
+}
+
 /* Payments */
+.tcats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.tcats button{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:12px;padding:8px 4px;color:#fff;font:inherit;cursor:pointer;text-align:center}
+.tcats b{display:block;font-family:var(--cond);font-size:22px;font-weight:900}.tcats span{display:block;font-size:10px;font-weight:800;line-height:1.15}.tcats small{display:block;font-size:9px;color:var(--muted);margin-top:2px;line-height:1.15}
+.tcats button.on{background:color-mix(in srgb,var(--pc) 16%,transparent);border-color:var(--pc)}
+@media(max-width:620px){.tcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.task-row{display:flex;align-items:center;gap:12px;border-left:4px solid var(--pc);padding:10px 12px}
+.task-row .tbody{flex:1;min-width:0;background:none;border:0;color:inherit;text-align:left;font:inherit;padding:0;cursor:pointer}
+.tcheck{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid var(--pc);background:transparent;cursor:pointer;position:relative}
+.tcheck.on{background:var(--pc)}.tcheck.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#111;font-weight:900;font-size:14px}
+.task-row.done{opacity:.55}.task-row.done .rname{text-decoration:line-through}
+.tbal{display:grid;gap:7px}.tb-row{display:grid;grid-template-columns:120px 1fr 26px;gap:8px;align-items:center;font-size:12px;color:#e9e0d8}.tb-row div{height:8px;border-radius:5px;background:rgba(255,255,255,.05)}.tb-row i{display:block;height:100%;border-radius:5px;background:var(--pc);min-width:2px}.tb-row b{text-align:right}
+.tdef{border-left:3px solid var(--pc);padding:4px 0 4px 10px}.tdef b{color:#fff;margin-right:6px}.tdef em{font-style:normal;color:var(--pc);font-weight:800;font-size:12px}.tdef span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.tcat-pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.tcat-pick label{position:relative;margin:0}.tcat-pick input{position:absolute;opacity:0}.tcat-pick span{display:block;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:12px;padding:8px 10px;background:var(--panel2);cursor:pointer}
+.tcat-pick b{display:block;font-size:13px;color:#fff}.tcat-pick small{font-size:11px;color:var(--muted)}.tcat-pick input:checked+span{background:color-mix(in srgb,var(--pc) 18%,transparent);border-color:var(--pc)}
+
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:14px}
+.pipe button{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:12px;padding:8px 2px;color:#fff;font:inherit;cursor:pointer;text-align:center}
+.pipe button b{display:block;font-family:var(--cond);font-size:22px;font-weight:900}.pipe button span{font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;line-height:1.1;display:block}
+.pipe button.on{background:color-mix(in srgb,var(--pc) 16%,transparent);border-color:var(--pc)}
+.pipe7{grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:620px){.pipe7{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sch-log{display:grid;gap:8px}.sch-log>div{display:grid;grid-template-columns:70px 1fr;gap:8px;font-size:13px}.sch-log span{color:var(--muted);font-size:12px}.sch-log p{margin:0;color:#e9e0d8}
+.lead-row{border-left:4px solid var(--pc)}.stage-tag{color:var(--pc)!important;font-weight:800}
+.mk-src{display:grid;gap:12px}.mk-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}.mk-top b{color:#fff}.mk-top span{color:var(--muted);font-size:12px}.mk-top em{font-style:normal;color:var(--ok);font-weight:800}
+.mk-bar{position:relative;height:9px;border-radius:5px;background:rgba(255,255,255,.05);margin-top:6px}.mk-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#c9b8ff}.mk-bar i.j{background:var(--ok)}
+@media(max-width:420px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.acc-lines{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:6px 14px}
+.acc-lines>div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.acc-lines>div:first-child{border-top:0}
+.acc-lines>div b{font-weight:800;color:#fff;white-space:nowrap}.acc-lines .tot{font-weight:900}.acc-lines .tot span{color:#fff}.acc-lines .big b{font-size:20px;font-family:var(--cond)}
+.acc-lines .hd{padding-top:14px}.acc-lines .hd span{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc,#ff6a2b)}
+.exp-row.future{opacity:.55}
+.pm-chart{display:grid;gap:7px}.pm-row{display:grid;grid-template-columns:34px 1fr 74px;gap:8px;align-items:center;font-size:12px;color:var(--muted)}.pm-row b{text-align:right;font-size:13px}
+.pm-bars{display:grid;gap:3px}.pm-bars i{display:block;height:7px;border-radius:4px;min-width:2px}.pm-bars i.in,.pm-key i.in{background:var(--ok)}.pm-bars i.out,.pm-key i.out{background:#ff8f6b}
+.pm-key{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:8px}.pm-key i{display:inline-block;width:10px;height:7px;border-radius:3px;margin-right:5px}
+.medal-box{margin-top:12px;display:grid;gap:8px}
+.medal-main,.medal-out{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,rgba(255,200,60,.12),rgba(255,200,60,.03));border:1px solid rgba(255,200,60,.35);border-radius:16px;padding:10px 12px}
+.medal-main b,.medal-out b{display:block;color:#fff}.medal-main span,.medal-out span{font-size:12px;color:var(--muted)}.medal-out{border-color:rgba(255,178,61,.6)}.medal-out .md{font-size:24px}.medal-out .rmain{flex:1}
+.medal-board{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);padding:0 4px}.medal-board b,.medal-dots{color:#ffd166;letter-spacing:2px;font-weight:900}.medal-dots.sm{font-size:10px}
+.badge.trial{background:rgba(120,200,255,.15);color:#9fd8ff;border-color:rgba(120,200,255,.4)}.badge.medal{background:rgba(255,200,60,.15);color:#ffd166;border-color:rgba(255,200,60,.45)}
+.trial-box{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;background:rgba(120,200,255,.08);border:1px solid rgba(120,200,255,.35);border-radius:16px;padding:10px 12px}.trial-box b{display:block;color:#fff}.trial-box span{font-size:12px;color:var(--muted)}
+
 .bd-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 .bd-table th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;padding:4px 4px 6px;font-weight:800}
 .bd-table th:first-child,.bd-table td:first-child{text-align:left}
@@ -537,6 +611,7 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 <div class="app">
   <div class="top">
     <div class="brandwrap">
+      <button type="button" class="iconbtn menubtn" id="menuBtn" data-act="drawer-open" aria-label="Menu" title="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0c04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 10 8l4 6 3-4 4 10z"/><path d="M8.5 10.5 10 8l1.6 2.4"/></svg></div>
       <div><div class="brand">COACHING OS</div><div class="tag">REGISTER · GRADE · PLAN · GROW</div></div>
     </div>
@@ -552,6 +627,14 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
   <main id="view"></main>
 </div>
 <div class="bottom" id="bottomNav"></div>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-back" data-act="drawer-close"></div>
+  <aside class="drawer-panel">
+    <div class="drawer-head"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0c04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 10 8l4 6 3-4 4 10z"/><path d="M8.5 10.5 10 8l1.6 2.4"/></svg></div><div class="brand">COACHING OS</div><button type="button" class="iconbtn drawer-x" data-act="drawer-close" aria-label="Close menu">✕</button></div>
+    <nav id="drawerNav"></nav>
+    <div class="drawer-foot"><button type="button" data-act="drawer-settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Settings</span></button><button type="button" data-act="drawer-lock"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>
+  </aside>
+</div>
 <div class="sheet" id="sheet"><div class="sheet-card" id="sheetBody"></div></div>
 <div class="toast" id="toast"></div>
 <div id="live" class="live" aria-hidden="true">
@@ -591,7 +674,7 @@ const EVENT_TYPES={grading:{n:'Grading',c:'#5ef2a4'},competition:{n:'Competition
 const defaultState=()=>({
   version:1,
   venues:[{id:'v_np',name:'Newbury Park'},{id:'v_sj',name:'St Johns'},{id:'v_gh',name:'Gants Hill'}],
-  classes:[],students:[],attendance:{},gradings:[],plans:[],events:[],payments:{},oneToOnes:[],o2oBlocks:[],
+  classes:[],students:[],attendance:{},gradings:[],plans:[],events:[],payments:{},oneToOnes:[],o2oBlocks:[],accounts:{income:[],expenses:[]},medals:{rounds:{},awards:[]},marketing:{magnets:[],leads:[]},tasks:[],taskLog:[],
   merch:{items:[],orders:[]},
   settings:{pinHash:null,pinSalt:null,autoLockMin:5,readyDays:14}
 });
@@ -601,7 +684,7 @@ function normalise(s){
   const d=defaultState();
   for(const k of Object.keys(d))if(s[k]==null)s[k]=d[k];
   (s.plans||[]).forEach(p=>{if(p.generated&&/ · (Red rotation \d+|Structure \d|Basic punches|Combinations|Pair techniques|Stances|Blocks|Punches|Kicks)/.test(p.title||''))p.title=p.title.split(' · ')[0]});
-  s.events=s.events||[];s.payments=s.payments||{};s.oneToOnes=s.oneToOnes||[];s.o2oBlocks=s.o2oBlocks||[];s.classes.forEach(c=>{if(!c.level)c.level='all';if(!c.end)c.end=fromMin(toMin(c.time)+(Number(c.duration)||60))});
+  s.events=s.events||[];s.payments=s.payments||{};s.oneToOnes=s.oneToOnes||[];s.o2oBlocks=s.o2oBlocks||[];s.accounts=s.accounts||{income:[],expenses:[]};s.medals=s.medals||{rounds:{},awards:[]};s.marketing=s.marketing||{magnets:[],leads:[]};s.tasks=s.tasks||[];s.taskLog=s.taskLog||[];s.classes.forEach(c=>{if(!c.level)c.level='all';if(!c.end)c.end=fromMin(toMin(c.time)+(Number(c.duration)||60))});
   s.merch.items=s.merch.items||[];s.merch.orders=s.merch.orders||[];
   s.settings={...d.settings,...s.settings};
   s.students.forEach(st=>{st.checks=st.checks||{};st.venueIds=st.venueIds||[];if(st.active==null)st.active=true});
@@ -650,7 +733,7 @@ function lastAttended(s){const a=attendanceFor(s.id);return a[a.length-1]||null}
 function checksDone(s){const r=reqsFor(s.belt);return r.type==='goals'?(s.goals||[]).filter(g=>g.done).length:r.items.filter(([k])=>reqMet(s,k)).length}
 const NINJA_GROUP={k:'ninjas',n:'Mini Ninjas',c:'#ff7ad9'};
 function groupOf(s){return s.ninja?NINJA_GROUP:levelOf(s.belt)}
-function isReady(s){return !s.ninja&&(s.belt|0)<BELTS.length-1&&checksDone(s)===reqTotal(s)}
+function isReady(s){return !s.ninja&&!s.trial&&(s.belt|0)<BELTS.length-1&&checksDone(s)===reqTotal(s)}
 function progDots(s){if(s.ninja)return '<span class="muted" style="font-size:11px">Grades from Beginners</span>';const r=reqsFor(s.belt);
   if(r.type==='goals')return (s.goals||[]).length?`<div class="prog">${s.goals.slice(0,6).map(g=>`<i class="${g.done?'on':''}"></i>`).join('')}</div>`:'<span class="muted" style="font-size:11px">No goals set</span>';
   return `<div class="prog">${r.items.map(([k])=>`<i class="${reqMet(s,k)?'on':(r.type==='rating'&&Number(s.checks?.[k])>0?'part':'')}"></i>`).join('')}</div>`}
@@ -738,18 +821,31 @@ const TABS=[
   ['plans','Plans','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],
   ['o2o','1-1s','<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M3 20v-1a5 5 0 0 1 10 0v1M11 20v-1a5 5 0 0 1 10 0v1"/>'],
   ['merch','Merch','<path d="M6 3l-4 4 3 3 2-1v12h10V9l2 1 3-3-4-4h-3a3 3 0 0 1-6 0z"/>'],
-  ['money','Fees','<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>']
+  ['admin','Admin','<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>'],
+  ['marketing','Marketing','<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>'],
+  ['money','Accounts','<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>']
 ];
-const ui={tab:'home',money:{tab:'monthly',month:'',show:'unpaid',venue:'all',q:'',plans:new Set(),levels:new Set(),venues:new Set()},prepOpen:new Set(),xl:{range:'month',from:'',to:'',venues:[]},cls:{venue:'all'},reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venues:new Set(),levels:new Set(),belts:new Set(),show:'active'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
+const ui={tab:'home',tk:{show:'today',cats:new Set()},mk:{tab:'leads',show:'open',q:''},money:{tab:'income',month:'',show:'unpaid',venue:'all',q:'',plans:new Set(),levels:new Set(),venues:new Set()},prepOpen:new Set(),xl:{range:'month',from:'',to:'',venues:[]},cls:{venue:'all'},reg:{session:null,date:iso(),q:'',others:false},stu:{q:'',venues:new Set(),levels:new Set(),belts:new Set(),show:'active'},cal:{month:null,sel:null},grade:{venue:'all',select:false,sel:new Set()},plans:{show:'upcoming'}};
 function feesOn(){return !!state.settings.feesOn}
 function navHtml(){return TABS.filter(t=>t[0]!=='money'||feesOn()).map(([k,l,p])=>`<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span></button>`).join('')}
-function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml()}
-function go(tab){ui.tab=tab;if(tab!=='grading'){ui.grade.select=false;ui.grade.sel.clear()}render();window.scrollTo({top:0,behavior:'smooth'})}
+const NAV_GROUPS=[[null,['home']],['Classes',['register','classes','plans','grading']],['People',['students','o2o']],['Organise',['admin','calendar','merch']],['Grow',['marketing','money']]];
+function navBadge(k){try{if(k==='register'){const t=todaysClasses();return t.length?String(t.length):''}if(k==='grading'){const n=state.students.filter(s=>s.active&&isReady(s)).length;return n?String(n):''}
+  if(k==='o2o'){const n=o2oOn(snapSat(iso())).length;return n?String(n):''}if(k==='admin'){const n=tasksDue().length;return n?String(n):''}if(k==='marketing'){const n=(state.marketing?.leads||[]).filter(l=>l.follow&&l.follow<=iso()&&!['joined','lost'].includes(l.stage)).length+(state.marketing?.schools||[]).filter(s=>s.nextDate&&s.nextDate<=iso()&&!['running','no'].includes(s.stage)).length;return n?String(n):''}if(k==='merch'){const n=state.merch.orders.filter(o=>o.status!=='given').length;return n?String(n):''}}catch(e){}return ''}
+function drawerHtml(){const T=Object.fromEntries(TABS.map(t=>[t[0],t]));
+  return NAV_GROUPS.map(([g,ks])=>{const items=ks.filter(k=>T[k]&&(k!=='money'||feesOn()));if(!items.length)return '';
+    return `${g?`<div class="dg">${g}</div>`:''}${items.map(k=>{const [,l,p]=T[k],b=navBadge(k);return `<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span>${b?`<em>${b}</em>`:''}</button>`}).join('')}`}).join('')}
+function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml();$('#drawerNav').innerHTML=drawerHtml()}
+function openDrawer(){$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false')}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true')}
+function go(tab){closeDrawer();ui.tab=tab;if(tab!=='grading'){ui.grade.select=false;ui.grade.sel.clear()}render();window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)go(t.dataset.tab)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('open'))closeDrawer()});
+{let sx=null,sy=0,open=false;document.addEventListener('touchstart',e=>{const t=e.touches[0];open=$('#drawer').classList.contains('open');sx=(open||t.clientX<24)&&!$('#sheet').classList.contains('open')?t.clientX:null;sy=t.clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);if(dy<60){if(!open&&dx>50)openDrawer();if(open&&dx<-50)closeDrawer()}sx=null},{passive:true})}
 function render(){
   renderNav();
   const d=new Date();$('#todayDate').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});$('#todayDay').textContent=d.toLocaleDateString('en-GB',{weekday:'long'});
-  const v={home:viewHome,register:viewRegister,students:viewStudents,classes:viewClasses,grading:viewGrading,calendar:viewCalendar,money:viewMoney,o2o:()=>o2oView(''),plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
+  const v={home:viewHome,register:viewRegister,students:viewStudents,classes:viewClasses,grading:viewGrading,calendar:viewCalendar,money:viewMoney,admin:viewAdmin,marketing:viewMarketing,o2o:()=>o2oView(''),plans:viewPlans,merch:viewMerch}[ui.tab]||viewHome;
   $('#view').innerHTML=`<div class="screen">${v()}</div>`;
   afterRender();
   document.querySelector('.actionbar')?.remove();
@@ -757,6 +853,7 @@ function render(){
 }
 function afterRender(){
   document.querySelectorAll('details[data-prep-open]').forEach(d=>d.addEventListener('toggle',()=>{d.open?ui.prepOpen.add(d.dataset.prepOpen):ui.prepOpen.delete(d.dataset.prepOpen)}));
+  const ms=$('#mkSearch');if(ms)ms.addEventListener('input',()=>{ui.mk.q=ms.value;const v=ms.value;render();const n=$('#mkSearch');n.focus();n.setSelectionRange(v.length,v.length)});
   const ps=$('#paySearch');if(ps)ps.addEventListener('input',()=>{ui.money.q=ps.value;const v=ps.value;render();const n=$('#paySearch');n.focus();n.setSelectionRange(v.length,v.length)});
   const s=$('#stuSearch');if(s)s.addEventListener('input',()=>{ui.stu.q=s.value;$('#stuList').innerHTML=studentListHtml()});
   const r=$('#regSearch');if(r)r.addEventListener('input',()=>{ui.reg.q=r.value;$('#regList').innerHTML=registerListHtml()});
@@ -820,6 +917,14 @@ function viewHome(){
       ${open.slice(0,5).map(o=>{const s=studentById(o.studentId);return `<div class="ho-row">${s?avatar(s):'<span class="avatar">?</span>'}<div class="rmain"><div class="rname">${esc(s?.name||'Removed student')}</div><div class="rmeta"><span>${o.qty>1?o.qty+' × ':''}${esc(itemName(o.itemId))}${o.size?' · '+esc(o.size):''}</span><span>${fmt(o.date)}</span></div></div><button type="button" class="btn sm" data-act="order-given" data-id="${o.id}">Hand out</button></div>`}).join('')}
       ${open.length>5?`<button type="button" class="linkbtn" style="margin-top:10px" data-tab="merch">+ ${open.length-5} more</button>`:''}</div>`})()}
   ${(()=>{const up=state.events.filter(e=>(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);return up.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Calendar</div><h3 style="margin-top:4px">Coming up</h3></div><button type="button" class="linkbtn" data-tab="calendar">Calendar ›</button></div>${up.map(eventRow).join('')}</div>`:''})()}
+  ${(()=>{const out=medalOut();return out.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Medals</div><h3 style="margin-top:4px">🏅 To come back</h3></div><span class="bg-n">${out.length}</span></div>
+    <div class="list">${out.map(a=>{const s=studentById(a.studentId);return `<div class="ho-row">${s?avatar(s):''}<div class="rmain"><div class="rname">${esc(s?.name||'?')}</div><div class="rmeta"><span>${esc(sessionLabel(a.classId))}</span><span>won ${fmt(a.date)}</span></div></div><button type="button" class="btn ghost sm" data-act="medal-back" data-id="${a.id}">Back ✓</button></div>`}).join('')}</div></div>`:''})()}
+  ${(()=>{const d=tasksDue().sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'99').localeCompare(b.time||'99'));return d.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Admin</div><h3 style="margin-top:4px">Today's tasks</h3></div><button type="button" class="linkbtn" data-tab="admin">Admin ›</button></div><div class="list">${d.slice(0,6).map(taskRow).join('')}</div>${d.length>6?`<button type="button" class="linkbtn" style="margin-top:8px" data-tab="admin">+ ${d.length-6} more</button>`:''}</div>`:''})()}
+  ${(()=>{const M=state.marketing||{},td=iso(),ls=(M.leads||[]).filter(l=>l.follow&&l.follow<=td&&!['joined','lost'].includes(l.stage)),ss=(M.schools||[]).filter(s=>s.nextDate&&s.nextDate<=td&&!['running','no'].includes(s.stage));
+    return ls.length+ss.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Marketing</div><h3 style="margin-top:4px">Follow up today</h3></div><button type="button" class="linkbtn" data-tab="marketing">Marketing ›</button></div>
+    <div class="list">${ls.slice(0,5).map(leadRow).join('')}${ss.slice(0,3).map(s=>`<button type="button" class="row lead-row" data-act="sch-open" data-id="${s.id}" style="--pc:${schStage(s.stage)[2]}"><div class="rmain"><div class="rname">🏫 ${esc(s.name)}</div><div class="rmeta"><span class="stage-tag">${schStage(s.stage)[1]}</span>${s.next?`<span>${esc(s.next)}</span>`:''}</div></div></button>`).join('')}</div></div>`:''})()}
+  ${(()=>{const t=state.students.filter(s=>s.active&&s.trial);return t.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Free trials</div><h3 style="margin-top:4px">${t.length} on trial</h3></div></div>
+    <div class="list">${t.map(s=>studentRow(s,`${trialSessions(s)} session${trialSessions(s)===1?'':'s'}`)).join('')}</div></div>`:''})()}
   ${ready.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Grading</div><h3 style="margin-top:4px">Ready to grade</h3></div><button type="button" class="linkbtn" data-tab="grading">See all ›</button></div>
     <div class="list">${ready.slice(0,5).map(s=>studentRow(s)).join('')}</div></div>`:''}
   ${away.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Check in</div><h3 style="margin-top:4px">Not seen for ${state.settings.readyDays}+ days</h3></div><span class="badge away">${away.length}</span></div>
@@ -834,7 +939,7 @@ function studentRow(s,side){
   const done=checksDone(s),ready=isReady(s),l=lastAttended(s);
   return `<button type="button" class="row" data-act="open-student" data-id="${s.id}">${avatar(s)}
     <div class="rmain"><div class="rname">${esc(s.name)}</div>
-      <div class="rmeta">${beltHtml(s.belt)}${s.ninja?'<span class="lvl" style="--lc:#ff7ad9">Mini Ninja</span>':''}<span>${s.venueIds.map(venueName).map(esc).join(' · ')||'No venue'}</span></div></div>
+      <div class="rmeta">${beltHtml(s.belt)}${s.trial?'<span class="badge trial">Free trial</span>':''}${s.ninja?'<span class="lvl" style="--lc:#ff7ad9">Mini Ninja</span>':''}<span>${s.venueIds.map(venueName).map(esc).join(' · ')||'No venue'}</span></div></div>
     <div class="rside">${!s.active?'<span class="badge inactive">Inactive</span>':ready?'<span class="badge ready">Ready</span>':progDots(s)}
       <div style="margin-top:5px">${side||(l?`Seen ${fmt(l)}`:'Not seen yet')}</div></div></button>`;
 }
@@ -874,6 +979,8 @@ function studentForm(s){
   const att=isNew?[]:attendanceFor(s.id),hist=isNew?[]:state.gradings.filter(g=>g.studentId===s.id).sort((a,b)=>b.date.localeCompare(a.date));
   return `<div class="grab"></div>
   <div class="sheet-head"><div style="display:flex;gap:12px;align-items:center;min-width:0">${isNew?'':avatar(s)}<div style="min-width:0"><div class="eyebrow">${isNew?'New student':'Student'}</div><h2 style="font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isNew?'Add student':esc(s.name)}</h2></div></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  ${!isNew&&s.trial?`<div class="trial-box"><div><b>Free trial</b><span>${trialSessions(s)} session${trialSessions(s)===1?'':'s'} so far</span></div><button type="button" class="btn sm" data-act="trial-join" data-id="${s.id}">Joined ✓ make member</button></div>`:''}
+  ${!isNew?(()=>{const won=medals().awards.filter(a=>a.studentId===s.id),k=won.filter(a=>a.kept).length,held=medalHeldBy(s.id);return won.length?`<div class="sub" style="font-size:13px;margin-top:10px">🏅 Medal won ${won.length} time${won.length>1?'s':''}${k?` · kept ${k} 🏆`:''}${held.length?' · <b style="color:var(--warn)">has a medal to bring back</b>':''}</div>`:''})():''}
   ${isNew?'':`<div class="pstats"><div><b>${att.length}</b><span>Classes attended</span></div><div><b>${classesSince(s)}</b><span>Classes since grading</span></div><div><b>${lastAttended(s)?fmt(lastAttended(s)):'—'}</b><span>Last seen</span></div></div>
   ${profileReqs(s)}
   ${isEntered(s)?`<div class="eyebrow" style="margin-top:14px">Grading prep</div><div class="prep-row" style="margin-top:6px">${prepFor(s).map(it=>{const on=!!prepOf(s)[it.id];return `<button type="button" class="prep ${on?'on':''}" data-act="prep-profile" data-id="${s.id}" data-k="${it.id}">${on?'✓ ':''}${esc(it.n.replace(/s$/,''))}</button>`}).join('')}</div>`:''}
@@ -898,6 +1005,7 @@ function studentForm(s){
 `:''}
     <label>Notes <span class="muted">(only what you need)</span><textarea name="notes">${esc(s.notes||'')}</textarea></label>
     <label class="tog"><input type="checkbox" name="ninja" ${s.ninja?'checked':''}><span>Mini Ninjas student</span></label>
+    <label class="tog"><input type="checkbox" name="trial" ${s.trial?'checked':''}><span>Free trial <small class="muted">(not a member yet)</small></span></label>
     ${isNew?'':`<label class="tog"><input type="checkbox" name="active" ${s.active?'checked':''}><span>Active student</span></label>`}
     <div class="btns" style="margin-top:4px"><button type="submit" class="btn">${isNew?'Add student':'Save changes'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="delete-student" data-id="${s.id}">Delete</button>`}</div>
   </form>
@@ -931,7 +1039,7 @@ function bindStudentForm(){
     const data={name,belt:Number(fd.get('belt'))||0,joined:fd.get('joined')||'',venueIds:fd.getAll('venue'),guardian:String(fd.get('guardian')||'').trim(),phone:String(fd.get('phone')||'').trim(),notes:String(fd.get('notes')||'').trim()};
     if(fd.has('plan')){let pl=fd.get('plan')||'s1';if(pl==='nj'&&fd.get('ninja')!=='on')pl='s1';data.paysMonthly=pl!=='none';if(pl!=='none')data.plan=pl;const fp=fd.get('famPick');data.family=fp&&fp!=='__other'?fp:String(fd.get('family')||'').trim();if(pl[0]==='f'&&!data.family)data.family=name.split(' ').slice(-1)[0];if(pl[0]!=='f')data.family=''}
     if(fd.has('fee'))data.fee=fd.get('fee')===''?null:Number(fd.get('fee'));
-    data.ninja=fd.get('ninja')==='on';if(data.ninja)data.belt=0;
+    data.ninja=fd.get('ninja')==='on';data.trial=fd.get('trial')==='on';if(data.ninja)data.belt=0;
     if(f.dataset.id){const s=studentById(f.dataset.id);Object.assign(s,data,{active:fd.get('active')==='on'});toast('Saved')}
     else{const s={id:uid('s'),...data,active:true,checks:{},lastGrading:null};state.students.push(s);
       if(f.dataset.markSession){const k=regKey(f.dataset.markDate,f.dataset.markSession);(state.attendance[k]=state.attendance[k]||[]).push(s.id)}
@@ -961,11 +1069,11 @@ function registerListHtml(){
   const mainIds=new Set(main.map(s=>s.id));
   const others=state.students.filter(s=>s.active&&!mainIds.has(s.id)&&!present.has(s.id)).filter(match).sort(bySort);
   const row=s=>`<div class="row reg-row ${present.has(s.id)?'on':''}" data-act="toggle-present" data-id="${s.id}" role="button" tabindex="0">${avatar(s)}
-      <div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)}${isReady(s)?'<span class="badge ready">Ready</span>':''}</div></div><span class="tick"></span></div>`;
+      <div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)}${s.trial?`<span class="badge trial">Free trial${trialSessions(s)?' · '+trialSessions(s):''}</span>`:''}${isReady(s)?'<span class="badge ready">Ready</span>':''}${medalHeldBy(s.id).length?'<span class="badge medal">🏅 bring medal back</span>':''}${cls&&medalWins(cls.id,s.id)?`<span class="medal-dots sm">${'●'.repeat(medalWins(cls.id,s.id))}${'○'.repeat(3-medalWins(cls.id,s.id))}</span>`:''}</div></div><span class="tick"></span></div>`;
   const showOthers=ui.reg.others||q;
   return `${main.length?main.map(row).join(''):`<div class="empty">${state.students.length?(cls&&cls.level!=='all'?`No ${esc(classLevelName(cls)).toLowerCase()} students at this venue yet.`:'No students linked to this venue yet.'):'No students yet.'}</div>`}
     ${others.length?`<div class="sect"><span style="color:var(--acc);letter-spacing:.18em">Other ${cls&&cls.level!=='all'?'levels & ':''}venues</span><button type="button" class="linkbtn" data-act="reg-others">${showOthers?'Hide':`Show ${others.length}`}</button></div>${showOthers?others.map(row).join(''):''}`:''}
-    <button type="button" class="btn ghost" style="width:100%;margin-top:12px" data-act="reg-add">+ New student (marks them present)</button>`;
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn ghost" style="flex:1" data-act="reg-add">+ New student</button><button type="button" class="btn secondary" style="flex:1" data-act="reg-trial">+ Free trial</button></div>`;
 }
 function viewRegister(){
   if(!ui.reg.session||(!String(ui.reg.session).startsWith('venue:')&&!classById(ui.reg.session)))ui.reg.session=defaultSession(ui.reg.date);
@@ -984,6 +1092,7 @@ function viewRegister(){
     </div>
     <div class="reg-counter"><div><b id="regCount">${present}</b> <span>present</span></div><span>${esc(sessionLabel(ui.reg.session))}</span></div>
     <div class="search" style="margin-top:12px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="regSearch" type="search" placeholder="Find a student" value="${esc(ui.reg.q)}" autocomplete="off"></div>
+    ${String(ui.reg.session).startsWith('venue:')?'':medalBox()}
     <div class="list" id="regList">${registerListHtml()}</div></div>`;
 }
 function togglePresent(id,el){
@@ -1099,7 +1208,7 @@ function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').re
 function icsFold(line){const out=[];let cur='',bytes=0;for(const ch of line){const b=new TextEncoder().encode(ch).length;if(bytes+b>(out.length?74:75)){out.push(cur);cur='';bytes=0}cur+=ch;bytes+=b}out.push(cur);return out.join('\r\n ')}
 function icsStamp(){return new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
 const CAL_EXP_KEY='coachingOS_calExport';
-function calExpPrefs(){let p={};try{p=JSON.parse(localStorage.getItem(CAL_EXP_KEY)||'{}')||{}}catch(e){}return {weeks:p.weeks||2,venues:p.venues||[],plans:p.plans!==false,events:p.events!==false,o2o:p.o2o!==false}}
+function calExpPrefs(){let p={};try{p=JSON.parse(localStorage.getItem(CAL_EXP_KEY)||'{}')||{}}catch(e){}return {weeks:p.weeks||2,venues:p.venues||[],plans:p.plans!==false,events:p.events!==false,o2o:p.o2o!==false,tasks:p.tasks!==false}}
 function classExportEvents(o){
   const ev=[],start=new Date(),V=o.venues.length?new Set(o.venues):null;
   for(let i=0;i<o.weeks*7;i++){const d=addDays(start,i),ds=iso(d);
@@ -1118,8 +1227,9 @@ function classExportEvents(o){
     ev.push(['BEGIN:VEVENT',`UID:cos-event-${e.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${de}`,
       `SUMMARY:${icsEsc((e.type==='grading'?'🥋 ':e.type==='competition'?'🏆 ':'⛺ ')+e.title)}`,...(e.location?[`LOCATION:${icsEsc(e.location)}`]:[]),
       `DESCRIPTION:${icsEsc(`${(TIERS[e.tier]?.n?TIERS[e.tier].n+' ':'')+(EVENT_TYPES[e.type]?.n||'Event')} · ${levelsText(e)}${e.notes?'\n'+e.notes:''}`)}`,'TRANSP:TRANSPARENT','END:VEVENT'])})}
+  const nt=ev.length;if(o.tasks){const end=iso(addDays(start,o.weeks*7));tasks().filter(t=>!t.done&&t.date&&t.date>=iso(start)&&t.date<end).forEach(t=>ev.push(taskEvent(t)))}const ntk=ev.length-nt;
   const ne=ev.length;if(o.o2o){const end=iso(addDays(start,o.weeks*7));state.oneToOnes.filter(x=>x.date>=iso(start)&&x.date<end&&(!V||!x.venueId||V.has(x.venueId))).forEach(x=>ev.push(o2oEvent(x)))}
-  return {ev,classes:n,events:ne-n,o2o:ev.length-ne};
+  return {ev,classes:n,events:nt-n,tasks:ntk,o2o:ev.length-ne};
 }
 function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Apple Calendar</div><h2 style="font-size:26px">Add classes to calendar</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
@@ -1129,8 +1239,9 @@ function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
   <div class="chips">${state.venues.map(v=>`<label class="tog" style="padding:9px 12px"><input type="checkbox" class="ceVenue" value="${v.id}" ${o.venues.includes(v.id)?'checked':''}><span>${esc(v.name)}</span></label>`).join('')}</div>
   <div class="ck-big" style="margin-top:12px"><label class="tog"><input type="checkbox" id="cePlans" ${o.plans?'checked':''}><span>Include class plans in the notes</span></label>
     <label class="tog"><input type="checkbox" id="ceEvents" ${o.events?'checked':''}><span>Include gradings, camps & competitions</span></label>
-    <label class="tog"><input type="checkbox" id="ceO2o" ${o.o2o?'checked':''}><span>Include 1-1s</span></label></div>
-  <div class="filter-total" style="margin-top:14px"><div><b>${r.classes}</b> <span>class sessions</span>${r.events||r.o2o?`<div class="ft-parts">${r.events?`+ ${r.events} event${r.events>1?'s':''}`:''}${r.events&&r.o2o?' · ':''}${r.o2o?`+ ${r.o2o} 1-1${r.o2o>1?'s':''}`:''}</div>`:''}</div></div>
+    <label class="tog"><input type="checkbox" id="ceO2o" ${o.o2o?'checked':''}><span>Include 1-1s</span></label>
+    <label class="tog"><input type="checkbox" id="ceTasks" ${o.tasks?'checked':''}><span>Include admin tasks</span></label></div>
+  <div class="filter-total" style="margin-top:14px"><div><b>${r.classes}</b> <span>class sessions</span>${r.events||r.o2o||r.tasks?`<div class="ft-parts">${r.events?`+ ${r.events} event${r.events>1?'s':''}`:''}${r.events&&r.o2o?' · ':''}${r.o2o?`+ ${r.o2o} 1-1${r.o2o>1?'s':''}`:''}${r.tasks?` · + ${r.tasks} task${r.tasks>1?'s':''}`:''}</div>`:''}</div></div>
   <div class="btns"><button type="button" class="btn" data-act="ce-download" ${r.ev.length?'':'disabled style="opacity:.5"'}>Add to Calendar</button><button type="button" class="btn ghost" data-act="ce-add" ${r.ev.length?'':'disabled style="opacity:.5"'}>Share / Save file</button></div>
   <div id="ceHelp" class="ics-help">
     <b>Using Share / Save file? Finish it off like this:</b>
@@ -1140,9 +1251,9 @@ function calExportSheet(){const o=calExpPrefs(),r=classExportEvents(o);
   </div>
   <div class="sub" style="font-size:12px;margin-top:10px;line-height:1.45">Tip: make a "Coaching" calendar in the Calendar app and add these to it, so old ones are easy to clear.</div>`}
 function openCalExport(){openSheet(calExportSheet());
-  const upd=()=>{const p={weeks:Number($('#ceWeeks').value),venues:[...document.querySelectorAll('.ceVenue:checked')].map(c=>c.value),plans:$('#cePlans').checked,events:$('#ceEvents').checked,o2o:$('#ceO2o').checked};
+  const upd=()=>{const p={weeks:Number($('#ceWeeks').value),venues:[...document.querySelectorAll('.ceVenue:checked')].map(c=>c.value),plans:$('#cePlans').checked,events:$('#ceEvents').checked,o2o:$('#ceO2o').checked,tasks:$('#ceTasks').checked};
     try{localStorage.setItem(CAL_EXP_KEY,JSON.stringify(p))}catch(e){}openCalExport()};
-  $('#ceWeeks').addEventListener('change',upd);document.querySelectorAll('.ceVenue,#cePlans,#ceEvents,#ceO2o').forEach(c=>c.addEventListener('change',upd));
+  $('#ceWeeks').addEventListener('change',upd);document.querySelectorAll('.ceVenue,#cePlans,#ceEvents,#ceO2o,#ceTasks').forEach(c=>c.addEventListener('change',upd));
 }
 function classIcs(){const {ev}=classExportEvents(calExpPrefs());
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coaching OS//Classes//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Coaching OS',...ev.flat(),'END:VCALENDAR'];
@@ -1359,7 +1470,7 @@ function isFam(s){return planOf(s)[0]==='f'&&String(s.family||'').trim()}
 function famKey(n){return 'fam:'+String(n).trim().toLowerCase().replace(/\s+/g,' ')}
 function payKey(s){return isFam(s)?famKey(s.family):s.id}
 function stuOrder(a,b){return (b.ninja?1:0)-(a.ninja?1:0)||(a.belt|0)-(b.belt|0)||a.name.localeCompare(b.name)}
-function payers(){return state.students.filter(s=>s.active&&s.paysMonthly!==false)}
+function payers(){return state.students.filter(s=>s.active&&!s.trial&&s.paysMonthly!==false)}
 function units(){const m=new Map();payers().forEach(s=>{const k=payKey(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s)});
   return [...m.entries()].map(([key,mem])=>{mem.sort(stuOrder);const fam=key.startsWith('fam:'),plan=planOf(mem[0]),ov=mem.find(x=>x.fee!=null&&x.fee!=='');
     return {key,members:mem,fam,plan,fee:ov?Number(ov.fee):planPrice(plan),name:fam?`${String(mem[0].family).trim()} (${mem.map(m=>m.name.split(' ')[0]).join(', ')})`:mem[0].name,surname:fam?String(mem[0].family).trim():''}}).sort((a,b)=>{const R={f1:0,fu:1},x=a.members[0],y=b.members[0];return (R[a.plan]??2)-(R[b.plan]??2)||(y.ninja?1:0)-(x.ninja?1:0)||(x.belt|0)-(y.belt|0)||a.name.localeCompare(b.name)})}
@@ -1372,7 +1483,6 @@ function o2oPrice(){return Number(state.settings.oneToOneFee)||0}
 function o2oOn(date){return state.oneToOnes.filter(o=>o.date===date).sort((a,b)=>a.time.localeCompare(b.time))}
 function o2oWho(o){return o.studentId?(studentById(o.studentId)?.name||'Removed student'):(o.name||'1-1')}
 function o2oWhere(o){return o.venueId?venueName(o.venueId):(o.location||'')}
-function viewMoney(){const M=ui.money;if(!M.month)M.month=ym();if(!feesOn()){ui.tab='home';return viewHome()}return monthlyView('')}
 function monthlyView(tabs){
   const M=ui.money,k=M.month,q=M.q.trim().toLowerCase();
   const lvOf=s=>s.ninja?'ninjas':levelOf(s.belt).k;
@@ -1637,6 +1747,353 @@ async function shareIcs(evs,fname,title,mode){
   if(mode==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title});showIcsHelp();return}catch(e){if(e&&e.name==='AbortError')return}}
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);if(!iOS)toast('Calendar file downloaded – open it to add')}
 
+/* ---------- ACCOUNTS: income, expenses, profit ---------- */
+const EXP_CATS=[['hall','Hall hire','direct'],['coach','Assistant coaches','direct'],['grading','Grading costs','direct'],['equipment','Equipment','direct'],['merch','Merch stock','direct'],
+  ['insurance','Insurance','overhead'],['licence','Licences & memberships','overhead'],['travel','Travel & fuel','overhead'],['marketing','Marketing','overhead'],['phone','Phone & software','overhead'],['other','Other','overhead']];
+const INC_CATS=[['grading','Grading fees'],['merch','Merch sales'],['events','Camps & competitions'],['other','Other']];
+function expCat(k){return EXP_CATS.find(c=>c[0]===k)||EXP_CATS[EXP_CATS.length-1]}
+function incCat(k){return INC_CATS.find(c=>c[0]===k)||INC_CATS[INC_CATS.length-1]}
+function acct(){state.accounts=state.accounts||{income:[],expenses:[]};return state.accounts}
+function monthRange(k){return [k+'-01',iso(addDays(parseISO(ymShift(k,1)+'-01'),-1))]}
+function expOcc(e,from,to,capToday=true){const end=[to,e.until||'9999',capToday?iso():'9999'].sort()[0],out=[];
+  if(!e.repeat||e.repeat==='none'){if(e.date>=from&&e.date<=end)out.push(e.date);return out}
+  let d=parseISO(e.date),n=0;while(n<600){const s=iso(d);if(s>end)break;if(s>=from)out.push(s);d=e.repeat==='weekly'?addDays(d,7):new Date(d.getFullYear(),d.getMonth()+1,Math.min(parseISO(e.date).getDate(),28),12);n++}return out}
+function sumRange(from,to){const A=acct();
+  let fees=0;for(const k of Object.keys(state.payments))for(const p of Object.values(state.payments[k]||{}))if(p&&p.date>=from&&p.date<=to)fees+=Number(p.amount)||0;
+  let o2o=0;state.oneToOnes.forEach(o=>{if(!o.blockId&&o.paid){const d=o.paidDate||o.date;if(d>=from&&d<=to)o2o+=Number(o.price)||0}});
+  state.o2oBlocks.forEach(b=>{if(b.paid){const d=b.paidDate||b.bought;if(d>=from&&d<=to)o2o+=Number(b.price)||0}});
+  const other={};A.income.forEach(i=>{if(i.date>=from&&i.date<=to)other[i.cat]=(other[i.cat]||0)+(Number(i.amount)||0)});
+  const exp={};A.expenses.forEach(e=>{const n=expOcc(e,from,to).length;if(n)exp[e.cat]=(exp[e.cat]||0)+n*(Number(e.amount)||0)});
+  const otherT=Object.values(other).reduce((a,b)=>a+b,0),rev=fees+o2o+otherT;
+  const direct=Object.entries(exp).filter(([k])=>expCat(k)[2]==='direct').reduce((a,[,v])=>a+v,0),over=Object.entries(exp).filter(([k])=>expCat(k)[2]!=='direct').reduce((a,[,v])=>a+v,0);
+  return {fees,o2o,other,otherT,rev,exp,direct,over,gross:rev-direct,net:rev-direct-over}}
+function viewMoney(){const M=ui.money;if(!M.month)M.month=ym();if(!feesOn()){ui.tab='home';return viewHome()}
+  if(!['income','expenses','profit'].includes(M.tab))M.tab='income';
+  const tabs=`<div class="chips seg">${[['income','Income'],['expenses','Expenses'],['profit','Profit']].map(([k,l])=>`<button type="button" class="chip ${M.tab===k?'on':''}" data-act="money-tab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  return M.tab==='expenses'?expensesView(tabs):M.tab==='profit'?profitView(tabs):monthlyView(tabs)+otherIncomeCard()}
+function otherIncomeCard(){const k=ui.money.month,[f,t]=monthRange(k),r=sumRange(f,t),list=acct().income.filter(i=>i.date>=f&&i.date<=t).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">${ymLabel(k)}</div><h3 style="margin-top:4px">Other income</h3></div><button type="button" class="btn sm" data-act="inc-new">+ Add</button></div>
+    <div class="acc-lines"><div><span>Monthly fees received</span><b>${gbp(r.fees)}</b></div><div><span>1-1s paid</span><b>${gbp(r.o2o)}</b></div>${INC_CATS.map(([c,l])=>r.other[c]?`<div><span>${l}</span><b>${gbp(r.other[c])}</b></div>`:'').join('')}<div class="tot"><span>Total income</span><b>${gbp(r.rev)}</b></div></div>
+    ${list.length?`<div class="list" style="margin-top:10px">${list.map(i=>`<button type="button" class="row" data-act="inc-open" data-id="${i.id}"><div class="rmain"><div class="rname">${esc(incCat(i.cat)[1])}</div><div class="rmeta"><span>${fmt(i.date)}</span>${i.note?`<span>${esc(i.note)}</span>`:''}</div></div><div class="rside"><b style="font-family:var(--cond);font-size:20px;color:var(--ok)">+${gbp(i.amount)}</b></div></button>`).join('')}</div>`:'<div class="sub" style="font-size:13px;margin-top:10px">Add grading fees, merch sales, camps and anything else here.</div>'}
+  </div>`}
+function monthNav(k){return `<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="1">›</button></div>`}
+function expensesView(tabs){const k=ui.money.month,[f,t]=monthRange(k),A=acct();
+  const occ=[];A.expenses.forEach(e=>expOcc(e,f,t,false).forEach(d=>occ.push({e,d,future:d>iso()})));occ.sort((a,b)=>a.d.localeCompare(b.d));
+  const paidSoFar=occ.filter(o=>!o.future).reduce((a,o)=>a+(Number(o.e.amount)||0),0),all=occ.reduce((a,o)=>a+(Number(o.e.amount)||0),0);
+  const byCat={};occ.forEach(o=>{byCat[o.e.cat]=(byCat[o.e.cat]||0)+(Number(o.e.amount)||0)});
+  const rec=A.expenses.filter(e=>e.repeat&&e.repeat!=='none'&&(!e.until||e.until>=iso()));
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Expenses</div><h2 style="margin-top:4px">${ymLabel(k)}</h2></div>${monthNav(k)}</div>
+    ${tabs}
+    <div class="pay-stats"><div><b>${gbp(paidSoFar)}</b><span>so far</span></div><div><b>${gbp(all)}</b><span>whole month</span></div><div><b>${occ.length}</b><span>items</span></div></div>
+    <button type="button" class="btn" style="width:100%;margin-top:14px" data-act="exp-new">+ Add expense</button>
+    ${Object.keys(byCat).length?`<div class="acc-lines" style="margin-top:14px">${EXP_CATS.filter(([c])=>byCat[c]).map(([c,l,ty])=>`<div><span>${l} <small class="muted">${ty==='direct'?'class cost':'overhead'}</small></span><b>${gbp(byCat[c])}</b></div>`).join('')}<div class="tot"><span>Total</span><b>${gbp(all)}</b></div></div>`:''}
+    <div class="sect">This month<span>${occ.length}</span></div>
+    <div class="list">${occ.length?occ.map(o=>`<button type="button" class="row exp-row ${o.future?'future':''}" data-act="exp-open" data-id="${o.e.id}"><div class="ev-date" style="--ec:#ff8f6b"><b>${parseISO(o.d).getDate()}</b><span>${parseISO(o.d).toLocaleDateString('en-GB',{month:'short'})}</span></div>
+      <div class="rmain"><div class="rname">${esc(expCat(o.e.cat)[1])}${o.e.venueId?' · '+esc(venueName(o.e.venueId)):''}</div><div class="rmeta">${o.e.repeat&&o.e.repeat!=='none'?`<span>↻ ${o.e.repeat}</span>`:''}${o.e.note?`<span>${esc(o.e.note)}</span>`:''}${o.future?'<span>Upcoming</span>':''}</div></div>
+      <div class="rside"><b style="font-family:var(--cond);font-size:20px;color:#ff8f6b">−${gbp(o.e.amount)}</b></div></button>`).join(''):'<div class="empty" style="padding:14px">No expenses this month. Add hall hire as weekly and it fills in every week for you.</div>'}</div>
+    ${rec.length?`<div class="sect">Repeating<span>${rec.length}</span></div><div class="list">${rec.map(e=>`<button type="button" class="row" data-act="exp-open" data-id="${e.id}"><div class="rmain"><div class="rname">${esc(expCat(e.cat)[1])}${e.venueId?' · '+esc(venueName(e.venueId)):''}</div><div class="rmeta"><span>${gbp(e.amount)} ${e.repeat==='weekly'?'every '+parseISO(e.date).toLocaleDateString('en-GB',{weekday:'long'}):'monthly'}</span><span>from ${fmt(e.date)}${e.until?' to '+fmt(e.until):''}</span></div></div></button>`).join('')}</div>`:''}
+  </div>`}
+function expSheet(e){const isNew=!e;e=e||{date:iso(),cat:'hall',amount:'',note:'',venueId:'',repeat:'none',until:''};
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Expenses</div><h2 style="font-size:26px">${isNew?'Add expense':esc(expCat(e.cat)[1])}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <form id="expForm" class="stack" data-id="${isNew?'':e.id}">
+    <div><div class="flabel">Category</div><div class="chips">${EXP_CATS.map(([c,l])=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="cat" value="${c}" ${e.cat===c?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+    <div class="grid2"><label>Amount (£)<input name="amount" type="number" min="0" step="0.01" value="${e.amount}" required></label><label>Date<input name="date" type="date" value="${e.date}" required></label></div>
+    <div><div class="flabel">Repeats</div><div class="chips">${[['none','Just once'],['weekly','Every week'],['monthly','Every month']].map(([v,l])=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="repeat" value="${v}" ${(e.repeat||'none')===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+    <div class="grid2"><label>Venue <span class="muted">(optional)</span><select name="venueId"><option value="">—</option>${state.venues.map(v=>`<option value="${v.id}" ${e.venueId===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><label>Stop repeating on <span class="muted">(optional)</span><input name="until" type="date" value="${e.until||''}"></label></div>
+    <label>Note<input name="note" value="${esc(e.note||'')}" placeholder="e.g. Tuesday hall, 2 hours" autocomplete="off"></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Add expense':'Save'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="exp-del" data-id="${e.id}">Delete</button>`}</div>
+    ${!isNew&&e.repeat&&e.repeat!=='none'?'<div class="sub" style="font-size:12px">Changing this changes every week/month it repeats. To change the price from now on, set "Stop repeating" here and add a new one.</div>':''}
+  </form>`}
+function openExp(id){const e=id?acct().expenses.find(x=>x.id===id):null;openSheet(expSheet(e));$('#expForm').addEventListener('submit',ev=>{ev.preventDefault();const fd=new FormData(ev.target);
+  const d={cat:fd.get('cat')||'other',amount:Number(fd.get('amount'))||0,date:fd.get('date')||iso(),repeat:fd.get('repeat')||'none',venueId:fd.get('venueId')||'',until:fd.get('until')||'',note:String(fd.get('note')||'').trim()};
+  if(e)Object.assign(e,d);else acct().expenses.push({id:uid('exp'),...d});save();closeSheet();render();toast(e?'Saved':'Expense added')})}
+function incSheet(i){const isNew=!i;i=i||{date:iso(),cat:'grading',amount:'',note:''};
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Income</div><h2 style="font-size:26px">${isNew?'Add income':esc(incCat(i.cat)[1])}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <form id="incForm" class="stack"><div><div class="flabel">Type</div><div class="chips">${INC_CATS.map(([c,l])=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="cat" value="${c}" ${i.cat===c?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+    <div class="grid2"><label>Amount (£)<input name="amount" type="number" min="0" step="0.01" value="${i.amount}" required></label><label>Date<input name="date" type="date" value="${i.date}" required></label></div>
+    <label>Note<input name="note" value="${esc(i.note||'')}" placeholder="e.g. December grading, 18 students" autocomplete="off"></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Add income':'Save'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="inc-del" data-id="${i.id}">Delete</button>`}</div></form>`}
+function openInc(id){const i=id?acct().income.find(x=>x.id===id):null;openSheet(incSheet(i));$('#incForm').addEventListener('submit',ev=>{ev.preventDefault();const fd=new FormData(ev.target);
+  const d={cat:fd.get('cat')||'other',amount:Number(fd.get('amount'))||0,date:fd.get('date')||iso(),note:String(fd.get('note')||'').trim()};
+  if(i)Object.assign(i,d);else acct().income.push({id:uid('inc'),...d});save();closeSheet();render();toast(i?'Saved':'Income added')})}
+function taxYearStart(d=new Date()){const y=d.getMonth()>3||(d.getMonth()===3&&d.getDate()>=6)?d.getFullYear():d.getFullYear()-1;return y}
+function profitView(tabs){const M=ui.money;M.pp=M.pp||'month';let from,to,label;
+  if(M.pp==='month'){[from,to]=monthRange(M.month);label=ymLabel(M.month)}
+  else if(M.pp==='year'){const y=Number(M.month.slice(0,4));from=y+'-01-01';to=y+'-12-31';label=String(y)}
+  else{const y=M.ty||taxYearStart();M.ty=y;from=y+'-04-06';to=(y+1)+'-04-05';label=`Tax year ${y}/${String(y+1).slice(2)}`}
+  const r=sumRange(from,to),pct=x=>r.rev?Math.round(x/r.rev*100)+'%':'–';
+  const months=[];if(M.pp!=='month'){let k=from.slice(0,7);while(k<=to.slice(0,7)&&k<=ym()){const [a,b]=monthRange(k),x=sumRange(a<from?from:a,b>to?to:b);months.push([k,x]);k=ymShift(k,1)}}
+  const mx=Math.max(1,...months.map(([,x])=>Math.max(x.rev,x.direct+x.over)));
+  const line=(l,v,cls='',sub='')=>`<div class="${cls}"><span>${l}${sub?` <small class="muted">${sub}</small>`:''}</span><b>${v<0?'−'+gbp(-v):gbp(v)}</b></div>`;
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Profit</div><h2 style="margin-top:4px">${label}</h2></div>${M.pp==='month'?monthNav(M.month):M.pp==='year'?`<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-12">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="12">›</button></div>`:`<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="ty-shift" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="ty-shift" data-n="1">›</button></div>`}</div>
+    ${tabs}
+    <div class="chips" style="margin-top:10px">${[['month','Month'],['year','Calendar year'],['tax','Tax year']].map(([v,l])=>`<button type="button" class="chip ${M.pp===v?'on':''}" data-act="pp" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="pay-stats"><div><b>${gbp(r.rev)}</b><span>income</span></div><div><b style="color:${r.gross<0?'var(--warn)':'#fff'}">${r.gross<0?'−'+gbp(-r.gross):gbp(r.gross)}</b><span>gross profit</span></div><div><b style="color:${r.net<0?'var(--warn)':'var(--ok)'}">${r.net<0?'−'+gbp(-r.net):gbp(r.net)}</b><span>net profit</span></div></div>
+    <div class="acc-lines" style="margin-top:14px">
+      <div class="hd"><span>Income</span></div>
+      ${line('Monthly fees',r.fees)}${line('1-1s',r.o2o)}${INC_CATS.map(([c,l])=>r.other[c]?line(l,r.other[c]):'').join('')}
+      ${line('Total income',r.rev,'tot')}
+      <div class="hd"><span>Class costs</span></div>
+      ${EXP_CATS.filter(c=>c[2]==='direct'&&r.exp[c[0]]).map(([c,l])=>line(l,-r.exp[c])).join('')||'<div><span class="muted">None</span><b></b></div>'}
+      ${line('Gross profit',r.gross,'tot',pct(r.gross)+' of income')}
+      <div class="hd"><span>Overheads</span></div>
+      ${EXP_CATS.filter(c=>c[2]!=='direct'&&r.exp[c[0]]).map(([c,l])=>line(l,-r.exp[c])).join('')||'<div><span class="muted">None</span><b></b></div>'}
+      ${line('Net profit',r.net,'tot big',pct(r.net)+' of income')}
+    </div>
+    ${months.length?`<div class="sect">Month by month</div><div class="pm-chart">${months.map(([k,x])=>`<div class="pm-row"><span>${ymLabel(k).slice(0,3)}</span><div class="pm-bars"><i class="in" style="width:${x.rev/mx*100}%"></i><i class="out" style="width:${(x.direct+x.over)/mx*100}%"></i></div><b style="color:${x.net<0?'var(--warn)':'var(--ok)'}">${x.net<0?'−'+gbp(-x.net):gbp(x.net)}</b></div>`).join('')}</div><div class="pm-key"><span><i class="in"></i>Income</span><span><i class="out"></i>Expenses</span><span>Net profit →</span></div>`:''}
+    <div class="sub" style="font-size:12px;margin-top:14px;line-height:1.45">Gross profit = income minus class costs (hall hire, coaches, grading costs, equipment, merch stock). Net profit = gross profit minus overheads. Repeating expenses count up to today. These are your own records, not tax advice: profit here is before tax.</div>
+  </div>`}
+
+/* ---------- MEDALS (per class; win it 3 times to keep it, then everyone resets) ---------- */
+function medals(){state.medals=state.medals||{rounds:{},awards:[]};return state.medals}
+function medalRound(cid){return medals().rounds[cid]||0}
+function medalWins(cid,sid){const r=medalRound(cid);return medals().awards.filter(a=>a.classId===cid&&a.round===r&&a.studentId===sid).length}
+function medalOut(cid){return medals().awards.filter(a=>(!cid||a.classId===cid)&&!a.returned&&!a.kept)}
+function medalHeldBy(sid){return medals().awards.filter(a=>a.studentId===sid&&!a.returned&&!a.kept)}
+function medalBox(){const cid=ui.reg.session,date=ui.reg.date,M=medals(),r=medalRound(cid);
+  const today=M.awards.find(a=>a.classId===cid&&a.date===date),out=medalOut(cid).filter(a=>a!==today);
+  const board=Object.entries(M.awards.filter(a=>a.classId===cid&&a.round===r).reduce((o,a)=>(o[a.studentId]=(o[a.studentId]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]);
+  const kept=M.awards.filter(a=>a.classId===cid&&a.kept).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  return `<div class="medal-box">
+    ${out.map(a=>`<div class="medal-out"><span class="md">🏅</span><div class="rmain"><b>${esc(studentById(a.studentId)?.name||'?')} has the medal</b><span>Won ${fmt(a.date)} – needs to bring it back</span></div><button type="button" class="btn sm" data-act="medal-back" data-id="${a.id}">Returned ✓</button></div>`).join('')}
+    <div class="medal-main"><div><div class="eyebrow">Medal</div>${today?`<b>${esc(studentById(today.studentId)?.name||'?')}</b><span>${today.kept?'won it a 3rd time and keeps it! 🏆':`won today · ${medalWins(cid,today.studentId)}/3`}</span>`:`<b>Not awarded yet</b><span>Win it 3 times to keep it</span>`}</div>
+      ${today?`<button type="button" class="btn ghost sm" data-act="medal-undo" data-id="${today.id}">Undo</button>`:`<button type="button" class="btn sm" data-act="medal-pick">🏅 Award medal</button>`}</div>
+    ${board.length?`<div class="medal-board">${board.map(([sid,n])=>`<span>${esc((studentById(sid)?.name||'?').split(' ')[0])} <b>${'●'.repeat(n)}${'○'.repeat(Math.max(0,3-n))}</b></span>`).join('')}</div>`:kept&&!today?`<div class="medal-board"><span>Last kept by ${esc(studentById(kept.studentId)?.name||'?')} (${fmt(kept.date)}) – everyone's back to zero</span></div>`:''}
+  </div>`}
+function openMedalPick(){const cid=ui.reg.session,present=new Set(state.attendance[regKey(ui.reg.date,cid)]||[]);
+  const list=[...present].map(studentById).filter(Boolean).sort((a,b)=>medalWins(cid,b.id)-medalWins(cid,a.id)||a.name.localeCompare(b.name));
+  openSheet(`<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${esc(sessionLabel(cid))}</div><h2 style="font-size:26px">Award medal</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="sub" style="font-size:13px">Who's won it today? Win it 3 times to keep it – then everyone goes back to zero.</div>
+  <div class="list" style="margin-top:12px">${list.length?list.map(s=>{const w=medalWins(cid,s.id);return `<button type="button" class="row" data-act="medal-give" data-id="${s.id}">${avatar(s)}<div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta">${beltHtml(s.belt)}</div></div><div class="rside"><b class="medal-dots">${'●'.repeat(w)}${'○'.repeat(3-w)}</b><div>${w===2?'<span style="color:var(--warn)">Would keep it!</span>':w+'/3'}</div></div></button>`}).join(''):'<div class="empty">Tick who\'s here on the register first.</div>'}</div>`)}
+function giveMedal(sid){const cid=ui.reg.session,M=medals(),r=medalRound(cid);
+  medalOut(cid).forEach(a=>{a.returned=true;a.returnedDate=ui.reg.date});
+  const wins=medalWins(cid,sid)+1,a={id:uid('md'),classId:cid,round:r,date:ui.reg.date,studentId:sid,returned:false,kept:wins>=3};M.awards.push(a);
+  if(a.kept){M.rounds[cid]=r+1}save();closeSheet();render();
+  const n=studentById(sid)?.name.split(' ')[0]||'';toast(a.kept?`🏆 ${n} keeps the medal! Everyone's back to zero`:`🏅 Medal to ${n} (${wins}/3)`)}
+
+/* ---------- FREE TRIALS ---------- */
+function trialSessions(s){return attendanceFor(s.id).length}
+
+/* ---------- MARKETING: lead magnets + leads ---------- */
+const LEAD_STAGES=[['new','New','#9fd8ff'],['contacted','Contacted','#c9b8ff'],['trial','Trial booked','#ffd166'],['trialled','Trial done','#ffb38a'],['joined','Joined','#5ef2a4'],['lost','Not now','#8a7d74']];
+const MAG_STATUS=[['idea','Idea'],['planned','Planned'],['active','Running'],['done','Done']];
+const MAG_TYPES=['Starter pack / big offer','Free trial class','Bring a friend','Holiday camp','Workshop','Free belt / uniform offer','Giveaway','Referral reward','Other'];
+const GEN_TYPES=['Social media','Facebook','Instagram','Leaflets','Banners','Word of mouth','Other'];
+const SCH_STAGES=[['todo','To contact','#9fd8ff'],['contacted','Contacted','#c9b8ff'],['meeting','Meeting set','#ffd166'],['proposal','Proposal sent','#ffb38a'],['agreed','Agreed','#7ee0a8'],['running','Running','#5ef2a4'],['no','Not now','#8a7d74']];
+function schStage(k){return SCH_STAGES.find(s=>s[0]===k)||SCH_STAGES[0]}
+const KIND={gen:{one:'lead source',title:'Generating leads',types:GEN_TYPES,ph:'e.g. Instagram reels – kids class clips',what:'e.g. 2 reels a week showing class highlights',where:'e.g. Instagram, local Facebook groups',how:'e.g. Film on Tuesdays, edit on CapCut, post Thu & Sun 6pm'},
+  magnet:{one:'lead magnet',title:'Lead magnets',types:MAG_TYPES,ph:'e.g. Bring a friend week – Newbury Park',what:'e.g. Free first class + free belt if they join in 2 weeks',where:'e.g. Newbury Park hall',how:'e.g. Tell students a week before, hand out invite cards'}};
+function mkt(){state.marketing=state.marketing||{magnets:[],leads:[]};state.marketing.schools=state.marketing.schools||[];return state.marketing}
+const MK_TEMPLATES={
+  magnet:[{name:'Starter pack – £120 for £90',type:'Starter pack / big offer',what:'Free suit, free month of training, free first grading and a free 1-1 – worth £120, yours for £90',how:'Offer after the free trial class; limited spaces each month to keep it special',where:'All venues'},
+    {name:'Free trial class',type:'Free trial class',what:'First class free, no commitment',how:'Book in via WhatsApp, add them on the register as a free trial, follow up the next day'},
+    {name:'Bring a friend week',type:'Bring a friend',what:'Students bring a friend free for a week',how:'Tell classes the week before, hand out invite cards, collect parent numbers on the night'},
+    {name:'Holiday camp',type:'Holiday camp',what:'Half-term / holiday karate camp open to non-members',how:'Post 3 weeks before, leaflets to schools, offer the starter pack at the end'},
+    {name:'Referral reward',type:'Referral reward',what:'Refer a friend who joins and get a free month',how:'Mention at the end of class every couple of weeks'}],
+  gen:[{name:'Facebook – local groups',type:'Facebook',what:'Posts in local parent & community groups',how:'Class photos/videos + the current offer, twice a week'},
+    {name:'Instagram – reels',type:'Instagram',what:'Short clips of classes, gradings and competition wins',how:'Film in class (with permission), post 2–3 a week'},
+    {name:'Leaflets – school gates',type:'Leaflets',what:'Leaflet with the current offer and a QR/WhatsApp link',where:'School gates at pick-up',how:'Print run, hand out 3:15 pick-up'},
+    {name:'Banners – venues',type:'Banners',what:'Banner on the venue railings/fence',where:'Outside each venue',how:'Ask the venue, include phone/QR and class times'},
+    {name:'Word of mouth',type:'Word of mouth',what:'Students and parents telling friends',how:'Ask happy parents, pair with the referral reward'}]};
+function kindOf(m){return m.kind==='gen'?'gen':'magnet'}
+function stage(k){return LEAD_STAGES.find(s=>s[0]===k)||LEAD_STAGES[0]}
+function magById(id){return mkt().magnets.find(m=>m.id===id)}
+function leadsFor(mid){return mkt().leads.filter(l=>l.magnetId===mid)}
+function viewMarketing(){const U=ui.mk=ui.mk||{tab:'leads',show:'open',q:''};
+  const tabs=`<div class="chips seg">${[['leads','Leads'],['gen','Generating leads'],['magnets','Lead magnets'],['schools','School clubs'],['results','Results']].map(([k,l])=>`<button type="button" class="chip ${U.tab===k?'on':''}" data-act="mk-tab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  return U.tab==='magnets'?magnetsView(tabs,'magnet'):U.tab==='gen'?magnetsView(tabs,'gen'):U.tab==='schools'?schoolsView(tabs):U.tab==='results'?resultsView(tabs):leadsView(tabs)}
+function leadsView(tabs){const U=ui.mk,L=mkt().leads,today=iso(),q=U.q.trim().toLowerCase();
+  const open=L.filter(l=>!['joined','lost'].includes(l.stage)),due=open.filter(l=>l.follow&&l.follow<=today);
+  let list=U.show==='open'?open:U.show==='due'?due:U.show==='all'?L:L.filter(l=>l.stage===U.show);
+  list=list.filter(l=>!q||(l.name+' '+(l.parent||'')+' '+(l.phone||'')).toLowerCase().includes(q)).sort((a,b)=>(a.follow||'9999').localeCompare(b.follow||'9999')||b.date.localeCompare(a.date));
+  const counts=Object.fromEntries(LEAD_STAGES.map(([k])=>[k,L.filter(l=>l.stage===k).length]));
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Marketing</div><h2 style="margin-top:4px">Leads</h2></div><button type="button" class="btn" data-act="lead-new">+ Lead</button></div>
+    ${tabs}
+    <div class="pipe">${LEAD_STAGES.map(([k,l,c])=>`<button type="button" class="${U.show===k?'on':''}" data-act="mk-show" data-v="${k}" style="--pc:${c}"><b>${counts[k]}</b><span>${l}</span></button>`).join('')}</div>
+    <div class="chips" style="margin-top:12px">${[['open',`Open (${open.length})`],['due',`Follow up today (${due.length})`],['all','All']].map(([v,l])=>`<button type="button" class="chip ${U.show===v?'on':''}" data-act="mk-show" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="search" style="margin-top:10px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="mkSearch" type="search" placeholder="Find a lead" value="${esc(U.q)}" autocomplete="off"></div>
+    <div class="list">${list.length?list.map(leadRow).join(''):`<div class="empty">${L.length?'Nobody here.':'No leads yet. Add one when someone enquires, or from a lead magnet.'}</div>`}</div>
+  </div>`}
+function leadRow(l){const [,sl,sc]=stage(l.stage),m=magById(l.magnetId),late=l.follow&&l.follow<=iso()&&!['joined','lost'].includes(l.stage);
+  return `<button type="button" class="row lead-row" data-act="lead-open" data-id="${l.id}" style="--pc:${sc}"><div class="rmain"><div class="rname">${esc(l.name)}${l.age?` <small class="muted">${esc(l.age)}</small>`:''}</div>
+    <div class="rmeta"><span class="stage-tag">${sl}</span>${m?`<span>${esc(m.name)}</span>`:l.source?`<span>${esc(l.source)}</span>`:''}<span>${fmt(l.date)}</span></div></div>
+    <div class="rside">${l.follow&&!['joined','lost'].includes(l.stage)?`<div style="color:${late?'var(--warn)':'var(--muted)'}">${late?'Follow up':'Next'} ${l.follow===iso()?'today':fmt(l.follow)}</div>`:''}</div></button>`}
+function leadSheet(l){const isNew=!l;l=l||{name:'',parent:'',phone:'',age:'',date:iso(),magnetId:'',source:'',stage:'new',follow:iso(addDays(new Date(),1)),notes:'',venueId:''};
+  const mags=mkt().magnets.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Lead</div><h2 style="font-size:26px">${isNew?'New lead':esc(l.name)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  ${!isNew&&l.phone?`<div class="btns" style="margin:0 0 12px"><a class="btn ghost sm" href="${waLink(l.phone,'')}" target="_blank">WhatsApp</a><a class="btn ghost sm" href="tel:${esc(l.phone)}">Call</a></div>`:''}
+  <form id="leadForm" class="stack">
+    <div class="grid2"><label>Name<input name="name" value="${esc(l.name)}" required autocomplete="off"></label><label>Age <span class="muted">(optional)</span><input name="age" value="${esc(l.age||'')}" autocomplete="off"></label></div>
+    <div class="grid2"><label>Parent / guardian<input name="parent" value="${esc(l.parent||'')}" autocomplete="off"></label><label>Phone<input name="phone" type="tel" value="${esc(l.phone||'')}" autocomplete="off"></label></div>
+    <div class="grid2"><label>Where they came from<select name="magnetId"><option value="">—</option>${[['magnet','Lead magnets'],['gen','Lead sources']].map(([k,g])=>{const it=mags.filter(m=>kindOf(m)===k);return it.length?`<optgroup label="${g}">${it.map(m=>`<option value="${m.id}" ${l.magnetId===m.id?'selected':''}>${esc(m.name)}</option>`).join('')}</optgroup>`:''}).join('')}<option value="__other" ${!l.magnetId&&l.source?'selected':''}>Other…</option></select></label><label>Or how they heard<input name="source" list="srcList" value="${esc(l.source||'')}" placeholder="e.g. Word of mouth" autocomplete="off"><datalist id="srcList">${GEN_TYPES.filter(t=>t!=='Other').map(t=>`<option value="${t}">`).join('')}</datalist></label></div>
+    <div class="grid2"><label>Date<input name="date" type="date" value="${l.date}"></label><label>Venue<select name="venueId"><option value="">—</option>${state.venues.map(v=>`<option value="${v.id}" ${l.venueId===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label></div>
+    <div><div class="flabel">Stage</div><div class="chips">${LEAD_STAGES.map(([k,lb])=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="stage" value="${k}" ${l.stage===k?'checked':''}><span>${lb}</span></label>`).join('')}</div></div>
+    <label>Next follow-up<input name="follow" type="date" value="${l.follow||''}"></label>
+    <label>Notes<textarea name="notes">${esc(l.notes||'')}</textarea></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Add lead':'Save'}</button>${isNew?'':`${l.studentId?'':`<button type="button" class="btn secondary" data-act="lead-trial" data-id="${l.id}">Add as free trial</button>`}<button type="button" class="btn danger" data-act="lead-del" data-id="${l.id}">Delete</button>`}</div>
+  </form>`}
+function openLead(id,magnetId){const l=id?mkt().leads.find(x=>x.id===id):null;openSheet(leadSheet(l));if(!l&&magnetId)$('#leadForm [name=magnetId]').value=magnetId;
+  $('#leadForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),mid=fd.get('magnetId');
+    const d={name:String(fd.get('name')).trim(),age:String(fd.get('age')||'').trim(),parent:String(fd.get('parent')||'').trim(),phone:String(fd.get('phone')||'').trim(),magnetId:mid&&mid!=='__other'?mid:'',source:String(fd.get('source')||'').trim(),
+      date:fd.get('date')||iso(),venueId:fd.get('venueId')||'',stage:fd.get('stage')||'new',follow:fd.get('follow')||'',notes:String(fd.get('notes')||'').trim()};
+    if(!d.name){toast('Add a name');return}if(l)Object.assign(l,d);else mkt().leads.push({id:uid('lead'),...d});save();closeSheet();render();toast(l?'Saved':'Lead added')})}
+function leadToTrial(id){const l=mkt().leads.find(x=>x.id===id);if(!l)return;
+  const s={id:uid('s'),name:l.name,belt:0,venueIds:l.venueId?[l.venueId]:[],guardian:l.parent||'',phone:l.phone||'',notes:l.notes||'',active:true,trial:true,joined:iso(),checks:{},history:[]};
+  state.students.push(s);l.studentId=s.id;if(['new','contacted'].includes(l.stage))l.stage='trial';save();closeSheet();render();toast(l.name.split(' ')[0]+' added as a free trial')}
+function magnetsView(tabs,kind){const K=KIND[kind],M=mkt().magnets.filter(m=>kindOf(m)===kind),today=iso();
+  const groups=[['active','Running'],['planned','Planned'],['idea','Ideas'],['done','Done']];
+  const row=m=>{const ls=leadsFor(m.id),j=ls.filter(l=>l.stage==='joined').length;return `<button type="button" class="row mag-row" data-act="mag-open" data-id="${m.id}">
+    <div class="rmain"><div class="rname">${esc(m.name)}</div><div class="rmeta">${m.type?`<span>${esc(m.type)}</span>`:''}${m.where?`<span>📍 ${esc(m.where)}</span>`:''}${m.date?`<span>📅 ${fmt(m.date)}${m.end&&m.end!==m.date?' – '+fmt(m.end):''}${m.date>today?'':''}</span>`:''}${m.repeat?`<span>↻ ${esc(m.repeat)}</span>`:''}</div></div>
+    <div class="rside"><b style="font-family:var(--cond);font-size:22px;color:#fff">${ls.length}</b><div>lead${ls.length===1?'':'s'}${j?` · <span style="color:var(--ok)">${j} joined</span>`:''}</div></div></button>`};
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Marketing</div><h2 style="margin-top:4px">${K.title}</h2></div><button type="button" class="btn" data-act="mag-new" data-v="${kind}">+ Add</button></div>
+    ${tabs}
+    ${(()=>{const have=new Set(M.map(m=>m.name.toLowerCase())),t=MK_TEMPLATES[kind].filter(x=>!have.has(x.name.toLowerCase()));return t.length?`<div class="flabel" style="margin-top:14px">Quick add</div><div class="chips">${t.map(x=>`<button type="button" class="chip" data-act="mk-tpl" data-k="${kind}" data-v="${esc(x.name)}">+ ${esc(x.name)}</button>`).join('')}</div>`:''})()}
+    ${M.length?groups.map(([k,l])=>{const it=M.filter(m=>(m.status||'idea')===k).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));return it.length?`<div class="sect">${l}<span>${it.length}</span></div><div class="list">${it.map(row).join('')}</div>`:''}).join('')
+      :`<div class="empty" style="margin-top:14px">${kind==='gen'?'How are you getting your name out? Add each way you generate leads – posts, ads, flyers, stalls, school demos – with what, where, when and how.':'No lead magnets yet. Add the offers that pull people in – free trial, bring a friend, holiday camps – with what, where, when and how.'}</div>`}
+  </div>`}
+function magSheet(m,kind){const isNew=!m;m=m||{kind,name:'',type:'',status:'planned',where:'',date:'',end:'',repeat:'',what:'',how:'',cost:'',notes:''};
+  const ls=isNew?[]:leadsFor(m.id);
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">${KIND[kindOf(m)].title}</div><h2 style="font-size:26px">${isNew?'New '+KIND[kindOf(m)].one:esc(m.name)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  ${isNew?'':`<div class="filter-total"><div><b>${ls.length}</b> <span>leads · ${ls.filter(l=>['trial','trialled','joined'].includes(l.stage)).length} trials · ${ls.filter(l=>l.stage==='joined').length} joined${Number(m.cost)&&ls.filter(l=>l.stage==='joined').length?` · ${gbp(Number(m.cost)/ls.filter(l=>l.stage==='joined').length)} per member`:''}</span></div></div>
+    <div class="btns" style="margin:10px 0 14px"><button type="button" class="btn secondary sm" data-act="lead-from-mag" data-id="${m.id}">+ Add a lead from this</button>${m.date?`<button type="button" class="btn ghost sm" data-act="mag-cal" data-id="${m.id}">📅 Add to Calendar</button>`:''}</div>`}
+  <form id="magForm" class="stack">
+    <label>Name<input name="name" value="${esc(m.name)}" placeholder="${KIND[kindOf(m)].ph}" required autocomplete="off"></label>
+    <div class="grid2"><label>Type<select name="type"><option value="">—</option>${KIND[kindOf(m)].types.map(t=>`<option ${m.type===t?'selected':''}>${t}</option>`).join('')}</select></label><label>Status<select name="status">${MAG_STATUS.map(([k,l])=>`<option value="${k}" ${(m.status||'idea')===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
+    <label>What <span class="muted">– ${kindOf(m)==='gen'?'what you put out':'the offer'}</span><textarea name="what" rows="2" placeholder="${KIND[kindOf(m)].what}">${esc(m.what||'')}</textarea></label>
+    <label>Where<input name="where" value="${esc(m.where||'')}" placeholder="${KIND[kindOf(m)].where}" autocomplete="off"></label>
+    <div class="grid3"><label>When – from<input name="date" type="date" value="${m.date||''}"></label><label>To<input name="end" type="date" value="${m.end||''}"></label><label>Repeats<input name="repeat" value="${esc(m.repeat||'')}" placeholder="e.g. each term" autocomplete="off"></label></div>
+    <label>How <span class="muted">– steps / what you need</span><textarea name="how" rows="3" placeholder="${KIND[kindOf(m)].how}">${esc(m.how||'')}</textarea></label>
+    <div class="grid2"><label>Cost £ <span class="muted">(optional)</span><input name="cost" type="number" min="0" step="0.01" value="${m.cost||''}"></label><div></div></div>
+    <label>Notes / what worked<textarea name="notes" rows="2">${esc(m.notes||'')}</textarea></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Add':'Save'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="mag-del" data-id="${m.id}">Delete</button>`}</div>
+  </form>
+  ${ls.length?`<div class="sect">Leads from this<span>${ls.length}</span></div><div class="list">${ls.map(leadRow).join('')}</div>`:''}`}
+function openMag(id,kind){const m=id?magById(id):null;openSheet(magSheet(m,kind||'magnet'));$('#magForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);
+  const d={name:String(fd.get('name')).trim(),type:fd.get('type')||'',status:fd.get('status')||'idea',what:String(fd.get('what')||'').trim(),where:String(fd.get('where')||'').trim(),date:fd.get('date')||'',end:fd.get('end')||'',repeat:String(fd.get('repeat')||'').trim(),how:String(fd.get('how')||'').trim(),cost:fd.get('cost')||'',notes:String(fd.get('notes')||'').trim()};
+  if(!d.name){toast('Add a name');return}if(m)Object.assign(m,d);else mkt().magnets.push({id:uid('mag'),kind:kind||'magnet',...d});save();closeSheet();render();toast(m?'Saved':'Added')})}
+function magEvent(m){const d=x=>x.replace(/-/g,''),end=iso(addDays(parseISO(m.end||m.date),1));
+  return ['BEGIN:VEVENT',`UID:cos-mag-${m.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${d(m.date)}`,`DTEND;VALUE=DATE:${d(end)}`,`SUMMARY:${icsEsc('📣 '+m.name)}`,...(m.where?[`LOCATION:${icsEsc(m.where)}`]:[]),
+    `DESCRIPTION:${icsEsc([m.what&&'WHAT: '+m.what,m.how&&'HOW: '+m.how,m.notes].filter(Boolean).join('\n\n'))}`,'END:VEVENT']}
+
+function schoolsView(tabs){const U=ui.mk,S=mkt().schools,today=iso();U.sshow=U.sshow||'open';
+  const open=S.filter(s=>!['running','no'].includes(s.stage)),due=open.filter(s=>s.nextDate&&s.nextDate<=today);
+  const list=(U.sshow==='open'?open:U.sshow==='due'?due:U.sshow==='all'?S:S.filter(s=>s.stage===U.sshow)).sort((a,b)=>(a.nextDate||'9999').localeCompare(b.nextDate||'9999')||a.name.localeCompare(b.name));
+  const counts=Object.fromEntries(SCH_STAGES.map(([k])=>[k,S.filter(s=>s.stage===k).length]));
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Marketing</div><h2 style="margin-top:4px">School clubs</h2></div><button type="button" class="btn" data-act="sch-new">+ School</button></div>
+    ${tabs}
+    <div class="pipe pipe7">${SCH_STAGES.map(([k,l,c])=>`<button type="button" class="${U.sshow===k?'on':''}" data-act="mk-sshow" data-v="${k}" style="--pc:${c}"><b>${counts[k]}</b><span>${l}</span></button>`).join('')}</div>
+    <div class="chips" style="margin-top:12px">${[['open',`In progress (${open.length})`],['due',`Chase today (${due.length})`],['all','All']].map(([v,l])=>`<button type="button" class="chip ${U.sshow===v?'on':''}" data-act="mk-sshow" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="list">${list.length?list.map(s=>{const [,sl,sc]=schStage(s.stage),late=s.nextDate&&s.nextDate<=today&&!['running','no'].includes(s.stage);
+      return `<button type="button" class="row lead-row" data-act="sch-open" data-id="${s.id}" style="--pc:${sc}"><div class="rmain"><div class="rname">${esc(s.name)}</div><div class="rmeta"><span class="stage-tag">${sl}</span>${s.area?`<span>📍 ${esc(s.area)}</span>`:''}${s.contact?`<span>${esc(s.contact)}${s.role?' · '+esc(s.role):''}</span>`:''}</div>${s.next?`<div class="rmeta"><span>Next: ${esc(s.next)}</span></div>`:''}</div>
+        <div class="rside">${s.nextDate&&!['running','no'].includes(s.stage)?`<div style="color:${late?'var(--warn)':'var(--muted)'}">${s.nextDate===today?'Today':fmt(s.nextDate)}</div>`:''}${s.stage==='running'&&s.when?`<div>${esc(s.when)}</div>`:''}</div></button>`}).join(''):`<div class="empty">${S.length?'Nothing here.':'Add schools you want to start an after-school club at, and track each one from first contact to running.'}</div>`}</div>
+  </div>`}
+function schSheet(s){const isNew=!s;s=s||{name:'',area:'',contact:'',role:'',phone:'',email:'',stage:'todo',next:'',nextDate:'',when:'',where:'',what:'',how:'',notes:'',log:[]};
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">School club</div><h2 style="font-size:26px">${isNew?'New school':esc(s.name)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  ${!isNew&&(s.phone||s.email)?`<div class="btns" style="margin:0 0 12px">${s.phone?`<a class="btn ghost sm" href="tel:${esc(s.phone)}">Call</a>`:''}${s.email?`<a class="btn ghost sm" href="mailto:${esc(s.email)}">Email</a>`:''}${s.nextDate?`<button type="button" class="btn ghost sm" data-act="sch-cal" data-id="${s.id}">📅 Follow-up to Calendar</button>`:''}</div>`:''}
+  <form id="schForm" class="stack">
+    <div class="grid2"><label>School<input name="name" value="${esc(s.name)}" required autocomplete="off"></label><label>Area<input name="area" value="${esc(s.area||'')}" autocomplete="off"></label></div>
+    <div class="grid2"><label>Contact<input name="contact" value="${esc(s.contact||'')}" placeholder="e.g. Mrs Patel" autocomplete="off"></label><label>Role<input name="role" value="${esc(s.role||'')}" placeholder="e.g. Head, PE lead, office" autocomplete="off"></label></div>
+    <div class="grid2"><label>Phone<input name="phone" type="tel" value="${esc(s.phone||'')}" autocomplete="off"></label><label>Email<input name="email" type="email" value="${esc(s.email||'')}" autocomplete="off"></label></div>
+    <div><div class="flabel">Stage</div><div class="chips">${SCH_STAGES.map(([k,l])=>`<label class="tog" style="padding:8px 11px"><input type="radio" name="stage" value="${k}" ${s.stage===k?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+    <div class="grid2"><label>Next step<input name="next" value="${esc(s.next||'')}" placeholder="e.g. Call office, send proposal" autocomplete="off"></label><label>By<input name="nextDate" type="date" value="${s.nextDate||''}"></label></div>
+    <div class="st-box"><div class="eyebrow">The club</div>
+      <label style="margin-top:8px">What <span class="muted">– the offer</span><textarea name="what" rows="2" placeholder="e.g. 45-min after-school karate, Years 1–6, £x per term">${esc(s.what||'')}</textarea></label>
+      <div class="grid2"><label>Where<input name="where" value="${esc(s.where||'')}" placeholder="e.g. School hall" autocomplete="off"></label><label>When<input name="when" value="${esc(s.when||'')}" placeholder="e.g. Wednesdays 3:30pm" autocomplete="off"></label></div>
+      <label>How <span class="muted">– steps</span><textarea name="how" rows="3" placeholder="e.g. Email head → free taster assembly → letters home → start after half term">${esc(s.how||'')}</textarea></label></div>
+    <label>Add to history <span class="muted">(what happened)</span><input name="logText" placeholder="e.g. Spoke to office, emailing head" autocomplete="off"></label>
+    <label>Notes<textarea name="notes" rows="2">${esc(s.notes||'')}</textarea></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Add school':'Save'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="sch-del" data-id="${s.id}">Delete</button>`}</div>
+  </form>
+  ${s.log&&s.log.length?`<div class="sect">History</div><div class="sch-log">${s.log.slice().reverse().map(x=>`<div><span>${fmt(x.date)}</span><p>${esc(x.text)}</p></div>`).join('')}</div>`:''}`}
+function openSchool(id){const s=id?mkt().schools.find(x=>x.id===id):null;openSheet(schSheet(s));$('#schForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);
+  const d={};['name','area','contact','role','phone','email','next','when','where','what','how','notes'].forEach(k=>d[k]=String(fd.get(k)||'').trim());d.stage=fd.get('stage')||'todo';d.nextDate=fd.get('nextDate')||'';
+  if(!d.name){toast('Add the school name');return}const lt=String(fd.get('logText')||'').trim();
+  let t=s;if(t){if(t.stage!==d.stage)(t.log=t.log||[]).push({date:iso(),text:'Stage → '+schStage(d.stage)[1]});Object.assign(t,d)}else{t={id:uid('sch'),log:[{date:iso(),text:'Added'}],...d};mkt().schools.push(t)}
+  if(lt)(t.log=t.log||[]).push({date:iso(),text:lt});save();closeSheet();render();toast(s?'Saved':'School added')})}
+function schEvent(s){const d=s.nextDate.replace(/-/g,''),e=iso(addDays(parseISO(s.nextDate),1)).replace(/-/g,'');
+  return ['BEGIN:VEVENT',`UID:cos-sch-${s.id}-${d}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${e}`,`SUMMARY:${icsEsc('🏫 '+s.name+(s.next?' – '+s.next:''))}`,
+    `DESCRIPTION:${icsEsc([s.contact&&('Contact: '+s.contact+(s.role?' ('+s.role+')':'')),s.phone&&'Phone: '+s.phone,s.email&&'Email: '+s.email,s.notes].filter(Boolean).join('\n'))}`,'END:VEVENT']}
+
+function resultsView(tabs){const {magnets,leads}=mkt(),U=ui.mk;U.rp=U.rp||'all';
+  const from=U.rp==='month'?ym()+'-01':U.rp==='3m'?ymShift(ym(),-2)+'-01':U.rp==='year'?ym().slice(0,4)+'-01-01':'0000';
+  const L=leads.filter(l=>l.date>=from),j=L.filter(l=>l.stage==='joined').length,tr=L.filter(l=>['trial','trialled','joined'].includes(l.stage)).length;
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+  const src={};L.forEach(l=>{const k=l.magnetId?'m:'+l.magnetId:'s:'+(l.source||'Not recorded');(src[k]=src[k]||[]).push(l)});
+  const rows=Object.entries(src).map(([k,ls])=>{const m=k.startsWith('m:')?magById(k.slice(2)):null,jj=ls.filter(l=>l.stage==='joined').length;return {name:m?m.name:k.slice(2),n:ls.length,t:ls.filter(l=>['trial','trialled','joined'].includes(l.stage)).length,j:jj,cost:m&&Number(m.cost)?Number(m.cost):0}}).sort((a,b)=>b.j-a.j||b.n-a.n);
+  const mx=Math.max(1,...rows.map(r=>r.n));
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Marketing</div><h2 style="margin-top:4px">Results</h2></div></div>
+    ${tabs}
+    <div class="chips" style="margin-top:10px">${[['month','This month'],['3m','3 months'],['year','This year'],['all','All time']].map(([v,l])=>`<button type="button" class="chip ${U.rp===v?'on':''}" data-act="mk-rp" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="pay-stats"><div><b>${L.length}</b><span>leads</span></div><div><b>${tr}</b><span>trials · ${pct(tr,L.length)}</span></div><div><b style="color:var(--ok)">${j}</b><span>joined · ${pct(j,L.length)}</span></div></div>
+    ${(()=>{const S=mkt().schools;return S.length?`<div class="sect">School clubs</div><div class="acc-lines">${SCH_STAGES.filter(([k])=>S.some(s=>s.stage===k)).map(([k,l])=>`<div><span>${l}</span><b>${S.filter(s=>s.stage===k).length}</b></div>`).join('')}</div>`:''})()}
+    ${(()=>{const by={};L.forEach(l=>{const m=magById(l.magnetId),t=m&&kindOf(m)==='gen'?m.type:(!m&&l.source&&GEN_TYPES.includes(l.source)?l.source:'');if(t){(by[t]=by[t]||[]).push(l)}});const ks=Object.keys(by);return ks.length?`<div class="sect">By advertising type</div><div class="acc-lines">${ks.sort((a,b)=>by[b].length-by[a].length).map(t=>`<div><span>${esc(t)}</span><b>${by[t].length} lead${by[t].length>1?'s':''} · <span style="color:var(--ok)">${by[t].filter(l=>l.stage==='joined').length} joined</span></b></div>`).join('')}</div>`:''})()}
+    <div class="sect">Where leads come from</div>
+    ${rows.length?`<div class="mk-src">${rows.map(r=>`<div class="mk-r"><div class="mk-top"><b>${esc(r.name)}</b><span>${r.n} lead${r.n===1?'':'s'} · ${r.t} trial${r.t===1?'':'s'} · <em>${r.j} joined</em>${r.cost&&r.j?` · ${gbp(r.cost/r.j)}/member`:''}</span></div><div class="mk-bar"><i style="width:${r.n/mx*100}%"></i><i class="j" style="width:${r.j/mx*100}%"></i></div></div>`).join('')}</div>
+      <div class="pm-key"><span><i style="background:#c9b8ff"></i>Leads</span><span><i class="in"></i>Joined</span></div>`:'<div class="empty" style="padding:14px">Results show here once you add leads and say where they came from.</div>'}
+  </div>`}
+
+/* ---------- ADMIN TASKS ---------- */
+const TASK_CATS=[
+  ['system','System building','Improve efficiency','Automations, systems, templates, organisation, curriculum','#6fb8ff'],
+  ['business','Business building','Increase revenue','Marketing, ads, lead generation, new classes, sales, 1-1s, partnerships','#5ef2a4'],
+  ['fun','Fun work','Improve quality','Student improvement, coaching quality, creative ideas, merch design, experimenting, my training','#ffd166'],
+  ['box','Box ticking','Improve relationships','Emails, scheduling, payments, paperwork, communication','#c9b8ff'],
+  ['fire','Firefighting','Improve stability','Complaints, injuries, last-minute issues, cancellations, problems – stay close to neutral and don’t drop so much when things go wrong','#ff7a59']];
+function tcat(k){return TASK_CATS.find(c=>c[0]===k)||TASK_CATS[3]}
+function tasks(){state.tasks=state.tasks||[];return state.tasks}
+function tasksOn(date){return tasks().filter(t=>!t.done&&t.date===date).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
+function tasksDue(){const d=iso();return tasks().filter(t=>!t.done&&t.date&&t.date<=d)}
+function nextRepeat(t){const d=parseISO(t.date);return iso(t.repeat==='daily'?addDays(d,1):t.repeat==='weekly'?addDays(d,7):t.repeat==='weekdays'?addDays(d,d.getDay()===5?3:d.getDay()===6?2:1):new Date(d.getFullYear(),d.getMonth()+1,d.getDate(),12))}
+function taskRow(t){const [,cl,,,cc]=tcat(t.cat),late=t.date&&t.date<iso()&&!t.done;
+  return `<div class="row task-row ${t.done?'done':''}" style="--pc:${cc}"><button type="button" class="tcheck ${t.done?'on':''}" data-act="task-done" data-id="${t.id}" aria-label="Done"></button>
+    <button type="button" class="rmain tbody" data-act="task-open" data-id="${t.id}"><div class="rname">${esc(t.title)}</div><div class="rmeta"><span class="stage-tag">${cl}</span>${t.date?`<span style="${late?'color:var(--warn)':''}">${t.date===iso()?'Today':late?'Overdue · '+fmt(t.date):fmt(t.date)}${t.time?' · '+t.time:''}</span>`:''}${t.repeat&&t.repeat!=='none'?`<span>↻ ${t.repeat}</span>`:''}${t.mins?`<span>${t.mins} min</span>`:''}</div></button></div>`}
+function viewAdmin(){const U=ui.tk=ui.tk||{show:'today',cats:new Set()},T=tasks(),today=iso(),ws=iso(weekStart()),we=iso(addDays(weekStart(),6));
+  const f=t=>!U.cats.size||U.cats.has(t.cat);
+  const open=T.filter(t=>!t.done&&f(t));
+  const lists={today:open.filter(t=>t.date&&t.date<=today),week:open.filter(t=>t.date&&t.date<=we),later:open.filter(t=>!t.date||t.date>we),done:T.filter(t=>t.done&&f(t)).sort((a,b)=>(b.doneDate||'').localeCompare(a.doneDate||''))};
+  const list=lists[U.show].slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'99').localeCompare(b.time||'99'));
+  const doneWk=T.filter(t=>t.doneDate&&t.doneDate>=ws&&t.doneDate<=we).concat((state.taskLog||[]).filter(x=>x.date>=ws&&x.date<=we));
+  const bal=TASK_CATS.map(c=>[c,doneWk.filter(t=>t.cat===c[0]).length]),bmax=Math.max(1,...bal.map(b=>b[1]));
+  return `<div class="card">
+    <div class="head"><div><div class="eyebrow">Admin</div><h2 style="margin-top:4px">Tasks</h2></div><button type="button" class="btn" data-act="task-new">+ Task</button></div>
+    <div class="tcats">${TASK_CATS.map(([k,l,p,,c])=>`<button type="button" class="${U.cats.has(k)?'on':''}" data-act="task-cat" data-v="${k}" style="--pc:${c}"><b>${open.filter(t=>t.cat===k).length+(U.cats.size&&!U.cats.has(k)?0:0)}</b><span>${l}</span><small>${p}</small></button>`).join('')}</div>
+    <div class="chips" style="margin-top:12px">${[['today',`Today (${lists.today.length})`],['week',`This week (${lists.week.length})`],['later',`Later (${lists.later.length})`],['done','Done']].map(([v,l])=>`<button type="button" class="chip ${U.show===v?'on':''}" data-act="task-show" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="list">${list.length?list.slice(0,U.show==='done'?30:200).map(taskRow).join(''):`<div class="empty" style="padding:14px">${U.show==='today'?'Nothing due today 🎉':'Nothing here.'}</div>`}</div>
+    ${lists.week.filter(t=>t.date).length?`<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="task-cal-week">📅 Add this week's tasks to Calendar</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-tasks')}</div>`:''}
+    <div class="sect">This week's balance<span>${doneWk.length} done</span></div>
+    <div class="tbal">${bal.map(([c,n])=>`<div class="tb-row" style="--pc:${c[4]}"><span>${c[1]}</span><div><i style="width:${n/bmax*100}%"></i></div><b>${n}</b></div>`).join('')}</div>
+    <details class="msg-group" style="margin-top:12px"><summary><div><b>What each type means</b><span>Your five types of admin work</span></div></summary>
+      <div class="stack" style="margin-top:10px">${TASK_CATS.map(([k,l,p,d,c])=>`<div class="tdef" style="--pc:${c}"><b>${l}</b><em>${p}</em><span>${esc(d)}</span></div>`).join('')}</div></details>
+  </div>`}
+function taskSheet(t,date){const isNew=!t;t=t||{title:'',cat:ui.tk?.cats?.size===1?[...ui.tk.cats][0]:'box',date:date||iso(),time:'',mins:'',repeat:'none',notes:''};
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Admin</div><h2 style="font-size:26px">${isNew?'New task':esc(t.title)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  ${!isNew&&t.date?`<div class="btns" style="margin:0 0 12px"><button type="button" class="btn ghost sm" data-act="task-cal" data-id="${t.id}">📅 Add to Calendar</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-task')}</div>`:''}
+  <form id="taskForm" class="stack">
+    <label>Task<input name="title" value="${esc(t.title)}" placeholder="e.g. Set up WhatsApp welcome template" required autocomplete="off"></label>
+    <div><div class="flabel">Type</div><div class="tcat-pick">${TASK_CATS.map(([k,l,p,,c])=>`<label style="--pc:${c}"><input type="radio" name="cat" value="${k}" ${t.cat===k?'checked':''}><span><b>${l}</b><small>${p}</small></span></label>`).join('')}</div></div>
+    <div class="grid3"><label>Date<input name="date" type="date" value="${t.date||''}"></label><label>Time <span class="muted">(optional)</span><input name="time" type="time" value="${t.time||''}"></label><label>Minutes<input name="mins" type="number" min="5" step="5" value="${t.mins||''}" placeholder="30"></label></div>
+    <label>Repeats<select name="repeat">${[['none','Doesn’t repeat'],['daily','Every day'],['weekdays','Every weekday'],['weekly','Every week'],['monthly','Every month']].map(([v,l])=>`<option value="${v}" ${(t.repeat||'none')===v?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label>Notes<textarea name="notes" rows="3">${esc(t.notes||'')}</textarea></label>
+    <div class="btns"><button type="submit" class="btn">${isNew?'Add task':'Save'}</button>${isNew?'':`<button type="button" class="btn danger" data-act="task-del" data-id="${t.id}">Delete</button>`}</div>
+  </form>`}
+function openTask(id,date){const t=id?tasks().find(x=>x.id===id):null;openSheet(taskSheet(t,date));$('#taskForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);
+  const d={title:String(fd.get('title')).trim(),cat:fd.get('cat')||'box',date:fd.get('date')||'',time:fd.get('time')||'',mins:fd.get('mins')?Number(fd.get('mins')):'',repeat:fd.get('repeat')||'none',notes:String(fd.get('notes')||'').trim()};
+  if(!d.title){toast('Add a task');return}if(d.repeat!=='none'&&!d.date)d.date=iso();if(t)Object.assign(t,d);else tasks().push({id:uid('tk'),done:false,...d});save();closeSheet();render();toast(t?'Saved':'Task added')})}
+function toggleTask(id){const t=tasks().find(x=>x.id===id);if(!t)return;
+  if(!t.done&&t.repeat&&t.repeat!=='none'&&t.date){(state.taskLog=state.taskLog||[]).push({id:t.id,cat:t.cat,date:iso(),title:t.title});t.date=nextRepeat(t);save();render();toast('Done ✓ next: '+fmt(t.date));return}
+  t.done=!t.done;t.doneDate=t.done?iso():null;save();render();if(t.done)toast('Done ✓')}
+function taskEvent(t){const dd=t.date.replace(/-/g,''),st=o=>dd+'T'+o.replace(':','')+'00',mins=Number(t.mins)||30;
+  const rr={daily:'FREQ=DAILY',weekdays:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',weekly:'FREQ=WEEKLY',monthly:'FREQ=MONTHLY'}[t.repeat];
+  return ['BEGIN:VEVENT',`UID:cos-task-${t.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,...(t.time?[`DTSTART:${st(t.time)}`,`DTEND:${st(fromMin(toMin(t.time)+mins))}`]:[`DTSTART;VALUE=DATE:${dd}`,`DTEND;VALUE=DATE:${iso(addDays(parseISO(t.date),1)).replace(/-/g,'')}`]),
+    ...(rr?['RRULE:'+rr]:[]),`SUMMARY:${icsEsc(t.title)}`,`CATEGORIES:${icsEsc(tcat(t.cat)[1])}`,`DESCRIPTION:${icsEsc(tcat(t.cat)[1]+' – '+tcat(t.cat)[2]+(t.notes?'\n\n'+t.notes:''))}`,
+    ...(t.time?['BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT10M',`DESCRIPTION:${icsEsc(t.title)}`,'END:VALARM']:[]),'END:VEVENT']}
+
 /* ---------- CALENDAR & EVENTS ---------- */
 function eventsOn(date){return state.events.filter(e=>date>=e.date&&date<=(e.endDate||e.date))}
 function eligibleFor(e){const lv=e.levels&&e.levels.length?e.levels:LEVELS.map(l=>l.k);return state.students.filter(s=>s.active&&!s.ninja&&lv.includes(levelOf(s.belt).k))}
@@ -1649,23 +2106,24 @@ function viewCalendar(){
   for(let d=1;d<=days;d++){const date=new Date(y,mo,d,12),ds=iso(date),ev=eventsOn(ds),nc=todaysClasses(date).length;
     const main=ev[0]?EVENT_TYPES[ev[0].type]?.c:null;
     cells.push(`<button type="button" class="cd ${ds===today?'today':''} ${ds===ui.cal.sel?'sel':''} ${ev.length?'has-ev':''}" data-act="cal-day" data-d="${ds}" style="${main?`--ec:${main}`:''}">
-      <span class="cdn">${d}</span><span class="cdots">${ev.slice(0,3).map(e=>`<i style="background:${EVENT_TYPES[e.type]?.c}"></i>`).join('')}${o2oOn(ds).length?'<i style="background:#c9b8ff"></i>':''}${nc&&!ev.length?'<i class="cl"></i>':''}</span></button>`)}
+      <span class="cdn">${d}</span><span class="cdots">${ev.slice(0,3).map(e=>`<i style="background:${EVENT_TYPES[e.type]?.c}"></i>`).join('')}${o2oOn(ds).length?'<i style="background:#c9b8ff"></i>':''}${tasksOn(ds).length?'<i style="background:#6fb8ff;border-radius:2px"></i>':''}${nc&&!ev.length?'<i class="cl"></i>':''}</span></button>`)}
   const sel=ui.cal.sel,sd=parseISO(sel),selEv=eventsOn(sel),selCls=todaysClasses(sd),selPlans=state.plans.filter(p=>p.date===sel);
   const upcoming=state.events.filter(e=>(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,12);
   return `<div class="cal-layout"><div class="card cal-card">
     <div class="head"><div><div class="eyebrow">Calendar</div><h2 style="margin-top:4px">${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2></div><button type="button" class="btn sm" data-act="new-event" data-d="${sel}">+ Event</button></div>
     <div class="cal-nav"><button type="button" class="btn ghost sm" id="calPrev">‹ Prev</button><button type="button" class="btn ghost sm" data-act="cal-today">Today</button><button type="button" class="btn ghost sm" id="calNext">Next ›</button></div>
     <div class="cgrid">${['M','T','W','T','F','S','S'].map(d=>`<div class="cdow">${d}</div>`).join('')}${cells.join('')}</div>
-    <div class="cal-legend">${Object.values(EVENT_TYPES).map(t=>`<span><i style="background:${t.c}"></i>${t.n}</span>`).join('')}<span><i style="background:#c9b8ff"></i>1-1s</span><span><i class="cl"></i>Classes</span></div>
+    <div class="cal-legend">${Object.values(EVENT_TYPES).map(t=>`<span><i style="background:${t.c}"></i>${t.n}</span>`).join('')}<span><i style="background:#c9b8ff"></i>1-1s</span><span><i style="background:#6fb8ff;border-radius:2px"></i>Tasks</span><span><i class="cl"></i>Classes</span></div>
   </div>
   <div class="card day-card">
     <div class="eyebrow">${sel===today?'Today':sd.toLocaleDateString('en-GB',{weekday:'long'})}</div><h3 style="margin:4px 0 8px">${sd.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</h3>
     ${selEv.map(eventRow).join('')}
     ${selCls.length?`<div class="sect">Classes<span>${selCls.length}</span></div>${selCls.map(c=>{const n=(state.attendance[regKey(sel,c.id)]||[]).length;return `<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px">${esc(c.time)}</div><div class="cmain"><b>${esc(c.name)}</b><span>${esc(c.time)}–${esc(classEnd(c))} · ${classLevelTag(c)} ${esc(venueName(c.venueId))}</span></div>${n?`<span class="count">${n}</span>`:''}${sel<=today?`<button type="button" class="btn ghost sm" data-act="open-register" data-session="${c.id}" data-date="${sel}">${n?'Edit':'Register'}</button>`:''}</div>`}).join('')}`:''}
     ${selPlans.length?`<div class="sect">Plans<span>${selPlans.length}</span></div>${selPlans.map(p=>`<button type="button" class="row" data-act="open-plan" data-id="${p.id}" style="margin-top:8px"><div class="rmain"><div class="rname">${esc(p.title||'Class plan')}</div><div class="rmeta">${p.classId?esc(sessionLabel(p.classId)):'Any class'}</div></div></button>`).join('')}`:''}
+    ${tasksOn(sel).length?`<div class="sect">Admin tasks<span>${tasksOn(sel).length}</span></div><div class="list">${tasksOn(sel).map(taskRow).join('')}</div>`:''}
     ${o2oOn(sel).length?`<div class="sect">1-1s<span>${o2oOn(sel).length}</span></div>${o2oOn(sel).map(o=>`<div class="classrow"><div class="ctime" style="font-size:22px;min-width:56px;color:#c9b8ff">${esc(o.time)}</div><div class="cmain"><b>${esc(o2oWho(o))}</b><span>${esc(o.time)}–${esc(o.end)}${o2oWhere(o)?' · '+esc(o2oWhere(o)):''}</span></div><button type="button" class="btn ghost sm" data-act="o2o-open" data-id="${o.id}">${feesOn()?(o2oPaid(o)?'Paid ✓':o2oTag(o)):'Open'}</button></div>`).join('')}`:''}
-    ${!selEv.length&&!selCls.length&&!selPlans.length&&!o2oOn(sel).length?'<div class="sub" style="font-size:13px">Nothing on this day.</div>':''}
-    <div class="btns"><button type="button" class="btn secondary sm" data-act="new-event" data-d="${sel}">+ Event on this day</button><button type="button" class="btn ghost sm" data-act="o2o-new" data-d="${sel}">+ 1-1</button></div>
+    ${!selEv.length&&!selCls.length&&!selPlans.length&&!o2oOn(sel).length&&!tasksOn(sel).length?'<div class="sub" style="font-size:13px">Nothing on this day.</div>':''}
+    <div class="btns"><button type="button" class="btn secondary sm" data-act="new-event" data-d="${sel}">+ Event on this day</button><button type="button" class="btn ghost sm" data-act="o2o-new" data-d="${sel}">+ 1-1</button><button type="button" class="btn ghost sm" data-act="task-new" data-d="${sel}">+ Task</button></div>
   </div></div>
   <div class="card"><div class="eyebrow">Coming up</div><h3 style="margin:4px 0 4px">Events</h3>
     ${upcoming.length?upcoming.map(eventRow).join(''):'<div class="empty" style="padding:14px">No upcoming events. Add gradings, camps and competitions with <b>+ Event</b>.</div>'}</div>`;
@@ -1925,7 +2383,7 @@ function settingsSheet(){
   <div class="sub" style="font-size:12px;margin-top:8px;line-height:1.45">The PIN keeps people out of the app. Your phone's passcode is still the main protection for the data. Encryption can be added later.</div>
 
   <div class="eyebrow" style="margin-top:24px">Extras</div>
-  <label class="row" style="display:flex;margin-top:8px"><div class="rmain"><div class="rname">Monthly fees tracker</div><div class="rmeta">Optional. Adds a Fees tab for who's paid each month, with reminder messages.</div></div><input type="checkbox" id="setFeesOn" ${feesOn()?'checked':''} style="width:22px;height:22px;margin:0 0 0 12px;accent-color:var(--ember,#ff6a2b)"></label>
+  <label class="row" style="display:flex;margin-top:8px"><div class="rmain"><div class="rname">Accounts</div><div class="rmeta">Optional. Adds an Accounts tab: monthly fees, other income, expenses like hall hire, and gross & net profit.</div></div><input type="checkbox" id="setFeesOn" ${feesOn()?'checked':''} style="width:22px;height:22px;margin:0 0 0 12px;accent-color:var(--ember,#ff6a2b)"></label>
   ${feesOn()?`  <div class="eyebrow" style="margin-top:24px">Payments</div>
   <div class="sub" style="font-size:12px;margin-top:6px">Monthly price for each option. Family prices are per family.</div>
   <div class="grid2" style="margin-top:8px">${PLANS.map(([k,l])=>`<label>${l} £<input type="number" class="setPlan" data-k="${k}" min="0" step="0.5" value="${planPrice(k)||''}"></label>`).join('')}</div>
@@ -1964,7 +2422,7 @@ function settingsSheet(){
 }
 function openSettings(){openSheet(settingsSheet());
   $('#autoLock')?.addEventListener('change',e=>{state.settings.autoLockMin=Number(e.target.value);save();toast('Saved')});
-  $('#setFeesOn')?.addEventListener('change',e=>{state.settings.feesOn=e.target.checked;save();renderNav();render();openSettings();toast(e.target.checked?'Fees tab added':'Fees tab hidden – your records are kept')});
+  $('#setFeesOn')?.addEventListener('change',e=>{state.settings.feesOn=e.target.checked;save();renderNav();render();openSettings();toast(e.target.checked?'Accounts tab added':'Accounts hidden – your records are kept')});
   document.querySelectorAll('.setPlan').forEach(t=>t.addEventListener('change',e=>{state.settings.planPrices={...(state.settings.planPrices||{}),[t.dataset.k]:Number(e.target.value)||0};save();toast('Saved');render()}));
   [['#setDue','payDueDay'],['#setLen','o2oLen']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings[k]=Number(e.target.value)||0;save();toast('Saved');render()}));
   [['#setP1','single'],['#setP4','block4'],['#setP10','block10']].forEach(([sel,k])=>$(sel)?.addEventListener('change',e=>{state.settings.o2oPrices={...(state.settings.o2oPrices||{}),[k]:Number(e.target.value)||0};save();toast('Saved')}));
@@ -2166,6 +2624,51 @@ document.addEventListener('click',async e=>{
     case 'new-class':openClass(null);break;
     case 'money-tab':ui.money.tab=el.dataset.v;render();break;
     case 'pay-month':ui.money.month=ymShift(ui.money.month||ym(),Number(el.dataset.n));render();break;
+    case 'mk-tab':ui.mk.tab=el.dataset.v;render();break;
+    case 'mk-show':ui.mk.show=el.dataset.v;render();break;
+    case 'mk-rp':ui.mk.rp=el.dataset.v;render();break;
+    case 'lead-new':openLead(null);break;
+    case 'lead-open':openLead(id);break;
+    case 'lead-from-mag':openLead(null,id);break;
+    case 'lead-del':if(confirm('Delete this lead?')){mkt().leads=mkt().leads.filter(x=>x.id!==id);save();closeSheet();render()}break;
+    case 'lead-trial':leadToTrial(id);break;
+    case 'mag-new':openMag(null,el.dataset.v);break;
+    case 'mk-tpl':{const t=MK_TEMPLATES[el.dataset.k].find(x=>x.name===el.dataset.v);if(t){const m={id:uid('mag'),kind:el.dataset.k,status:'idea',date:'',end:'',repeat:'',cost:'',notes:'',where:'',...t};mkt().magnets.push(m);save();render();openMag(m.id);toast('Added – change anything you like')}break}
+    case 'sch-new':openSchool(null);break;
+    case 'sch-open':openSchool(id);break;
+    case 'sch-del':if(confirm('Delete this school?')){mkt().schools=mkt().schools.filter(x=>x.id!==id);save();closeSheet();render()}break;
+    case 'mk-sshow':ui.mk.sshow=el.dataset.v;render();break;
+    case 'sch-cal':{const s=mkt().schools.find(x=>x.id===id);if(s&&s.nextDate)shareIcs([schEvent(s)],'Coaching-OS-school-follow-up.ics',s.name);break}
+    case 'mag-open':openMag(id);break;
+    case 'mag-del':if(confirm('Delete this lead magnet? Its leads are kept.')){mkt().magnets=mkt().magnets.filter(x=>x.id!==id);mkt().leads.forEach(l=>{if(l.magnetId===id){l.source=magById(id)?.name||l.source;l.magnetId=''}});save();closeSheet();render()}break;
+    case 'mag-cal':{const m=magById(id);if(m)shareIcs([magEvent(m)],`Coaching-OS-${m.name.replace(/[^\w]+/g,'-')}.ics`,m.name);break}
+    case 'task-new':openTask(null,el.dataset.d);break;
+    case 'task-open':openTask(id);break;
+    case 'task-done':toggleTask(id);break;
+    case 'task-del':if(confirm('Delete this task?')){state.tasks=tasks().filter(x=>x.id!==id);save();closeSheet();render()}break;
+    case 'task-show':ui.tk.show=el.dataset.v;render();break;
+    case 'task-cat':{const S=ui.tk.cats;S.has(el.dataset.v)?S.delete(el.dataset.v):S.add(el.dataset.v);render();break}
+    case 'task-cal':{const t=tasks().find(x=>x.id===id);if(t&&t.date)shareIcs([taskEvent(t)],'Coaching-OS-task.ics',t.title);break}
+    case 'task-cal-week':{const we=iso(addDays(weekStart(),6)),l=tasks().filter(t=>!t.done&&t.date&&t.date<=we&&t.date>=iso());if(l.length)shareIcs(l.map(taskEvent),`Coaching-OS-tasks-${iso()}.ics`,'Tasks');else toast('No dated tasks left this week');break}
+    case 'drawer-open':openDrawer();break;
+    case 'drawer-close':closeDrawer();break;
+    case 'drawer-settings':closeDrawer();$('#settingsBtn').click();break;
+    case 'drawer-lock':closeDrawer();$('#lockBtn').click();break;
+    case 'pp':ui.money.pp=el.dataset.v;render();break;
+    case 'ty-shift':ui.money.ty=(ui.money.ty||taxYearStart())+Number(el.dataset.n);render();break;
+    case 'exp-new':openExp(null);break;
+    case 'exp-open':openExp(id);break;
+    case 'exp-del':if(confirm('Delete this expense'+(acct().expenses.find(x=>x.id===id)?.repeat!=='none'?' (every repeat)':'')+'?')){acct().expenses=acct().expenses.filter(x=>x.id!==id);save();closeSheet();render()}break;
+    case 'inc-new':openInc(null);break;
+    case 'inc-open':openInc(id);break;
+    case 'inc-del':if(confirm('Delete this income?')){acct().income=acct().income.filter(x=>x.id!==id);save();closeSheet();render()}break;
+    case 'medal-pick':openMedalPick();break;
+    case 'medal-give':giveMedal(id);break;
+    case 'medal-back':{const a=medals().awards.find(x=>x.id===id);if(a){a.returned=true;a.returnedDate=iso();save();render();toast('Medal back ✓')}break}
+    case 'medal-undo':{const M=medals(),a=M.awards.find(x=>x.id===id);if(a&&confirm('Undo this medal?')){if(a.kept)M.rounds[a.classId]=Math.max(0,(M.rounds[a.classId]||1)-1);M.awards=M.awards.filter(x=>x!==a);
+      const prev=M.awards.filter(x=>x.classId===a.classId&&x.returnedDate===a.date&&x.returned).sort((p,q)=>q.date.localeCompare(p.date))[0];if(prev){prev.returned=false;prev.returnedDate=null}save();render()}break}
+    case 'reg-trial':openSheet(studentForm(null));{const f=$('#stuForm');f.dataset.markSession=ui.reg.session;f.dataset.markDate=ui.reg.date;const vid=sessionVenue(ui.reg.session);f.querySelectorAll('input[name=venue]').forEach(i=>i.checked=i.value===vid);f.querySelector('input[name=trial]').checked=true;if(classById(ui.reg.session)?.level==='ninjas')f.querySelector('input[name=ninja]').checked=true}bindStudentForm();break;
+    case 'trial-join':{const s=studentById(id);if(s){s.trial=false;s.joined=iso();(state.marketing?.leads||[]).forEach(l=>{if(l.studentId===s.id)l.stage='joined'});save();closeSheet();render();toast(s.name.split(' ')[0]+' is now a member 🎉')}break}
     case 'pay-show':ui.money.show=el.dataset.v;render();break;
     case 'pay-venue':ui.money.venue=el.dataset.v;render();break;
     case 'pay-filter':{const S=ui.money[el.dataset.g];S.has(el.dataset.v)?S.delete(el.dataset.v):S.add(el.dataset.v);ui.money.fOpen=true;render();break}
