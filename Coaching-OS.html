@@ -386,6 +386,43 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 }
 
 /* Payments */
+.home-top{display:grid;gap:10px;margin-bottom:14px}
+.ht-greet{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px}
+.ht-greet>div span{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}.ht-greet>div b{display:block;font-family:var(--cond);font-size:26px;font-weight:900;line-height:1.05;margin-top:2px}
+.ht-save{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;border:1px solid rgba(94,242,164,.4);background:rgba(94,242,164,.07);color:#fff;font:inherit;cursor:pointer;text-align:left;flex:none}
+.ht-save .ic{width:20px;height:20px;color:var(--ok)}.ht-save b{display:block;font-size:13px}.ht-save small{display:block;font-size:10px;color:var(--muted);white-space:nowrap}
+.ht-cal{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:22px;border:0;cursor:pointer;font:inherit;text-align:left;color:#1a0c04;
+  background:linear-gradient(135deg,#ff8a3d,#ff5b1f);box-shadow:0 18px 40px -18px rgba(255,107,44,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.ht-cal:active{transform:scale(.99)}.ht-ic{width:46px;height:46px;border-radius:14px;background:rgba(26,12,4,.16);display:grid;place-items:center;flex:none}.ht-ic .ic{width:26px;height:26px;color:#1a0c04}
+.ht-tx{flex:1;min-width:0}.ht-tx b{display:block;font-family:var(--cond);font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1}.ht-tx small{display:block;font-size:12px;font-weight:700;opacity:.75;margin-top:4px}
+.ht-go{font-size:30px;font-weight:300;opacity:.7}
+.head-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.calbtn{white-space:nowrap}
+@media(max-width:480px){.calbtn .ct{display:none}.calbtn{padding:8px 11px!important;font-size:16px}}
+.stats{grid-template-columns:repeat(3,1fr)!important}@media(max-width:480px){.stats .stat-k{font-size:9px}.stats .stat-v{font-size:28px}}
+.classrow{flex-wrap:wrap}
+@media(max-width:480px){.hero .classrow{display:grid!important;grid-template-columns:auto 1fr auto;column-gap:10px;row-gap:10px;align-items:center}.hero .classrow .ctime{grid-row:span 2;align-self:start}.hero .classrow .cmain{grid-column:2/4}.hero .classrow>.btn:first-of-type,.hero .classrow>button:nth-last-child(2){justify-self:end}.hero .classrow .cmain span{display:block}}
+.quick-plan{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:12px}
+.qp-head b{display:block;color:#fff;font-size:15px}.qp-head span{font-size:12px;color:var(--muted)}
+.qp-btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.qp-btns button{border:1px solid color-mix(in srgb,var(--pc) 50%,transparent);background:color-mix(in srgb,var(--pc) 12%,transparent);color:#fff;border-radius:12px;padding:10px 6px;font:inherit;cursor:pointer;text-align:center}
+.qp-btns b{display:block;font-size:12px;line-height:1.15}.qp-btns small{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+@media(max-width:620px){.qp-btns{grid-template-columns:repeat(2,minmax(0,1fr))}.qp-btns button:last-child{grid-column:span 2}}
+
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.home-actions .qs-home{margin:0;flex-direction:column;align-items:flex-start;gap:4px}.home-actions .qs-home b{font-size:15px;line-height:1.15}.home-actions .qs-home span{margin-left:0}
+.qs-home.send{border-color:rgba(255,107,44,.5);background:linear-gradient(135deg,rgba(255,107,44,.14),rgba(255,107,44,.03))}.qs-home.send .ic,.qs-row.send .ic{color:var(--acc)}
+.qs-row.send{border-color:rgba(255,107,44,.45);background:rgba(255,107,44,.08)}
+.qs-home{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:12px 16px;border-radius:16px;border:1px solid rgba(94,242,164,.45);background:linear-gradient(135deg,rgba(94,242,164,.12),rgba(94,242,164,.03));color:#fff;font:inherit;cursor:pointer;text-align:left}
+.qs-home .ic{width:22px;height:22px;color:var(--ok);flex:none}.qs-home b{font-size:16px;font-weight:900;letter-spacing:.02em}.qs-home span{margin-left:auto;font-size:12px;color:var(--muted)}
+.qs-home:active{transform:scale(.99)}
+.qs-row{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:11px 12px;border-radius:14px;border:1px solid rgba(94,242,164,.45);background:rgba(94,242,164,.08);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.qs-row .ic{width:22px;height:22px;color:var(--ok);flex:none}.qs-row b{display:block;font-size:15px}.qs-row small{font-size:11px;color:var(--muted)}
+.qsbtn .ic{color:var(--ok)}
+.demo-tog{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px;border:1px dashed rgba(255,178,61,.4);border-radius:14px;cursor:pointer}
+.demo-tog span{flex:1}.demo-tog b{display:block;font-size:14px;color:#fff}.demo-tog small{font-size:11px;color:var(--muted)}
+.demo-tog input{position:absolute;opacity:0;width:0;height:0}.demo-tog i{width:42px;height:24px;border-radius:12px;background:rgba(255,255,255,.12);position:relative;flex:none;transition:background .2s}
+.demo-tog i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.demo-tog input:checked+i{background:var(--warn,#ffb23d)}.demo-tog input:checked+i::after{transform:translateX(18px)}
+
 .tcats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
 .tcats button{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:12px;padding:8px 4px;color:#fff;font:inherit;cursor:pointer;text-align:center}
 .tcats b{display:block;font-family:var(--cond);font-size:22px;font-weight:900}.tcats span{display:block;font-size:10px;font-weight:800;line-height:1.15}.tcats small{display:block;font-size:9px;color:var(--muted);margin-top:2px;line-height:1.15}
@@ -620,7 +657,7 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
       <button type="button" class="live-pill" id="livePill" data-act="open-live" style="display:none"></button>
       <button type="button" class="hclock" id="hClock" data-act="open-live" title="Live clock · tap for class & round timer">--:--</button>
       <button type="button" class="iconbtn" id="lockBtn" aria-label="Lock" title="Lock now"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-      <button type="button" class="iconbtn" id="settingsBtn" aria-label="Settings" title="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+            <button type="button" class="iconbtn" id="settingsBtn" aria-label="Settings" title="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </div>
   <div class="nav" id="nav"></div>
@@ -632,6 +669,9 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
   <aside class="drawer-panel">
     <div class="drawer-head"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0c04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 10 8l4 6 3-4 4 10z"/><path d="M8.5 10.5 10 8l1.6 2.4"/></svg></div><div class="brand">COACHING OS</div><button type="button" class="iconbtn drawer-x" data-act="drawer-close" aria-label="Close menu">✕</button></div>
     <nav id="drawerNav"></nav>
+    <button type="button" class="qs-row send" data-act="send-open"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span><b>Send to Calendar</b><small>Everything coming up</small></span></button>
+    <button type="button" class="qs-row" data-act="quick-save"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span><b>Quick save</b><small id="qsLast">Back up everything now</small></span></button>
+    <label class="demo-tog"><span><b>Demo data</b><small>Made-up students to try things out</small></span><input type="checkbox" id="demoTog"><i></i></label>
     <div class="drawer-foot"><button type="button" data-act="drawer-settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Settings</span></button><button type="button" data-act="drawer-lock"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>
   </aside>
 </div>
@@ -834,12 +874,14 @@ function navBadge(k){try{if(k==='register'){const t=todaysClasses();return t.len
 function drawerHtml(){const T=Object.fromEntries(TABS.map(t=>[t[0],t]));
   return NAV_GROUPS.map(([g,ks])=>{const items=ks.filter(k=>T[k]&&(k!=='money'||feesOn()));if(!items.length)return '';
     return `${g?`<div class="dg">${g}</div>`:''}${items.map(k=>{const [,l,p]=T[k],b=navBadge(k);return `<button type="button" data-tab="${k}" class="${ui.tab===k?'active':''}"><svg class="ic" viewBox="0 0 24 24">${p}</svg><span>${l}</span>${b?`<em>${b}</em>`:''}</button>`}).join('')}`}).join('')}
-function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml();$('#drawerNav').innerHTML=drawerHtml()}
+function renderNav(){$('#nav').innerHTML=navHtml();$('#bottomNav').innerHTML=navHtml();$('#drawerNav').innerHTML=drawerHtml();const t=$('#demoTog');if(t)t.checked=hasDemo()}
 function openDrawer(){$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false')}
 function closeDrawer(){$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true')}
 function go(tab){closeDrawer();ui.tab=tab;if(tab!=='grading'){ui.grade.select=false;ui.grade.sel.clear()}render();window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)go(t.dataset.tab)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('open'))closeDrawer()});
+$('#demoTog').addEventListener('change',e=>{if(e.target.checked){if(!confirm('Add demo data?\n\nThis adds about 100 made-up students, classes, leads and tasks alongside your own. Switch it off again to remove all of it – your real data stays.')){e.target.checked=false;return}loadDemo();save();renderNav();render();toast('Demo data on')}
+  else{if(!confirm('Remove all demo data? Your own students and records stay.')){e.target.checked=true;return}clearDemo();renderNav();render();toast('Demo data removed')}});
 {let sx=null,sy=0,open=false;document.addEventListener('touchstart',e=>{const t=e.touches[0];open=$('#drawer').classList.contains('open');sx=(open||t.clientX<24)&&!$('#sheet').classList.contains('open')?t.clientX:null;sy=t.clientY},{passive:true});
  document.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);if(dy<60){if(!open&&dx>50)openDrawer();if(open&&dx<-50)closeDrawer()}sx=null},{passive:true})}
 function render(){
@@ -897,6 +939,11 @@ function viewHome(){
     :`<div class="sub" style="margin-top:8px">${state.classes.length?`No classes today.${nc?` Next: <b style="color:#fff">${esc(nc.c.name)}</b>, ${nc.d.toLocaleDateString('en-GB',{weekday:'long'})} at ${esc(nc.c.time)} (${esc(venueName(nc.c.venueId))}).`:''}`:'Add your weekly classes on the Classes page and today\'s classes will show here.'}</div>
       ${state.classes.length?'':'<div class="btns"><button type="button" class="btn" data-act="goto-classes">Set up classes</button></div>'}`;
   return `${hasDemo()?'<div class="demo-banner"><span><b>Demo mode</b> · made-up students for trying things out</span><button type="button" class="linkbtn" data-act="clear-demo">Clear</button></div>':''}
+  <div class="home-top">
+    <div class="ht-greet"><div><span>${(()=>{const hr=new Date().getHours();return hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'})()}</span><b>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</b></div>
+      <button type="button" class="ht-save" data-act="quick-save" title="Quick save"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span><b>Quick save</b><small id="qsHome">${lastSavedText()}</small></span></button></div>
+    <button type="button" class="ht-cal" data-act="send-open"><span class="ht-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5 12 18l2.5-2.5"/></svg></span><span class="ht-tx"><b>Add all to Calendar</b><small>Classes, 1-1s, tasks, events & follow-ups${state.calSentAt?' · last sent '+fmt(state.calSentAt.slice(0,10)):''}</small></span><span class="ht-go">›</span></button>
+  </div>
   <div class="hero">
     <div class="eyebrow">Today · ${new Date().toLocaleDateString('en-GB',{weekday:'long'})}</div>
     <div class="hero-title">${cls.length?`${cls.length} class${cls.length>1?'es':''}`:o2oOn(today).length?'':'No classes'}${o2oOn(today).length?`${cls.length?' · ':''}${o2oOn(today).length} 1-1${o2oOn(today).length>1?'s':''}`:''}</div>
@@ -906,7 +953,6 @@ function viewHome(){
   <div class="stats">
     <button type="button" class="stat" data-tab="students"><div class="stat-v">${active.length}</div><div class="stat-k">Active students</div></button>
     <div class="stat"><div class="stat-v">${weekMarks}</div><div class="stat-k">Attendances this week</div></div>
-    <button type="button" class="stat" data-tab="grading"><div class="stat-v" style="color:${ready.length?'var(--ok)':'#fff'}">${ready.length}</div><div class="stat-k">Ready to grade</div></button>
     <button type="button" class="stat" data-tab="merch"><div class="stat-v">${openOrders}</div><div class="stat-k">Merch to hand out</div></button>
   </div>
   ${(()=>{if(!feesOn())return '';const u=unpaidNow();if(!u.length||!pricesSet())return '';const amt=u.reduce((a,x)=>a+x.fee,0);
@@ -925,7 +971,7 @@ function viewHome(){
     <div class="list">${ls.slice(0,5).map(leadRow).join('')}${ss.slice(0,3).map(s=>`<button type="button" class="row lead-row" data-act="sch-open" data-id="${s.id}" style="--pc:${schStage(s.stage)[2]}"><div class="rmain"><div class="rname">🏫 ${esc(s.name)}</div><div class="rmeta"><span class="stage-tag">${schStage(s.stage)[1]}</span>${s.next?`<span>${esc(s.next)}</span>`:''}</div></div></button>`).join('')}</div></div>`:''})()}
   ${(()=>{const t=state.students.filter(s=>s.active&&s.trial);return t.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Free trials</div><h3 style="margin-top:4px">${t.length} on trial</h3></div></div>
     <div class="list">${t.map(s=>studentRow(s,`${trialSessions(s)} session${trialSessions(s)===1?'':'s'}`)).join('')}</div></div>`:''})()}
-  ${ready.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Grading</div><h3 style="margin-top:4px">Ready to grade</h3></div><button type="button" class="linkbtn" data-tab="grading">See all ›</button></div>
+  ${false&&ready.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Grading</div><h3 style="margin-top:4px">Ready to grade</h3></div><button type="button" class="linkbtn" data-tab="grading">See all ›</button></div>
     <div class="list">${ready.slice(0,5).map(s=>studentRow(s)).join('')}</div></div>`:''}
   ${away.length?`<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Check in</div><h3 style="margin-top:4px">Not seen for ${state.settings.readyDays}+ days</h3></div><span class="badge away">${away.length}</span></div>
     <div class="list">${away.sort((a,b)=>lastAttended(a).localeCompare(lastAttended(b))).slice(0,6).map(s=>studentRow(s,`Last seen ${fmt(lastAttended(s))}`)).join('')}</div></div>`:''}
@@ -1286,7 +1332,7 @@ function viewClasses(){
         <div class="rmeta" style="margin-top:5px">${plan?`<span class="badge ready" style="background:rgba(94,242,164,.15);color:var(--ok)">Planned</span>`:'<span class="badge inactive">No plan yet</span>'}</div></div>
       <div class="cc-stats"><div><b>${st}</b><span>students</span></div><div><b>${avg??'—'}</b><span>avg</span></div></div></button>`};
   return `<div class="card">
-    <div class="head"><div><div class="eyebrow">${state.classes.length} a week · ${totalStu} students</div><h2 style="margin-top:4px">Classes</h2></div><button type="button" class="btn" data-act="new-class">+ Add</button></div>
+    <div class="head"><div><div class="eyebrow">${state.classes.length} a week · ${totalStu} students</div><h2 style="margin-top:4px">Classes</h2></div><div class="head-btns"><button type="button" class="btn ghost sm calbtn" data-act="send-scope" data-v="classes" title="Add to Calendar"><span>📅</span><span class="ct"> Add to Calendar</span></button><button type="button" class="btn" data-act="new-class">+ Add</button></div></div>
     <div class="btns" style="margin-top:10px"><button type="button" class="btn secondary sm" data-act="cal-export">📅 Add classes to calendar</button></div>
     <div class="chips" style="margin-top:12px">${[['all','All venues'],...state.venues.map(v=>[v.id,v.name])].map(([k,l])=>`<button type="button" class="chip ${V===k?'on':''}" data-act="cls-venue" data-v="${k}">${esc(l)}</button>`).join('')}</div>
     ${days.length?days.map(([d,i,l])=>`<div class="sect">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]}${i===todayD?' · today':''}<span>${l.length}</span></div><div class="list">${l.map(card).join('')}</div>`).join('')
@@ -1630,12 +1676,12 @@ function o2oView(tabs){
   const slotChips=o2oSlots().map(t=>{const b=booked.find(o=>toMin(o.time)<=toMin(t)&&toMin(o.end)>toMin(t));const near=!b&&o2oAt(sat,t);return b?`<button type="button" class="slot taken" data-act="o2o-open" data-id="${b.id}"><b>${t}</b><span>${b.time===t?esc(o2oWho(b).split(' ')[0]):'↳ '+esc(o2oWho(b).split(' ')[0])}</span></button>`:near?`<button type="button" class="slot short" data-act="o2o-slot" data-d="${sat}" data-t="${t}"><b>${t}</b><span>Until ${near.time}</span></button>`:`<button type="button" class="slot" data-act="o2o-slot" data-d="${sat}" data-t="${t}"><b>${t}</b><span>Free</span></button>`}).join('');
   const extra=booked.filter(o=>!o2oSlots().some(t=>toMin(o.time)<=toMin(t)&&toMin(o.end)>toMin(t))).map(o=>`<button type="button" class="slot taken" data-act="o2o-open" data-id="${o.id}"><b>${o.time}</b><span>${esc(o2oWho(o).split(' ')[0])}</span></button>`).join('');
   return `<div class="card">
-    <div class="head"><div><div class="eyebrow">Saturdays</div><h2 style="margin-top:4px">1-1s</h2></div><button type="button" class="btn" data-act="o2o-new">+ Book 1-1</button></div>
+    <div class="head"><div><div class="eyebrow">Saturdays</div><h2 style="margin-top:4px">1-1s</h2></div><div class="head-btns"><button type="button" class="btn ghost sm calbtn" data-act="send-scope" data-v="o2o" title="Add to Calendar"><span>📅</span><span class="ct"> Add to Calendar</span></button><button type="button" class="btn" data-act="o2o-new">+ Book 1-1</button></div></div>
     ${tabs}
     <div class="sat-box"><div class="head" style="margin:0"><div><div class="eyebrow">Saturday slots</div><h3 style="margin-top:4px">${satLabel(sat,true)}</h3></div><div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="o2o-sat" data-n="-7" ${sat<=snapSat(today)?'disabled style="opacity:.4"':''}>‹</button><button type="button" class="btn ghost sm" data-act="o2o-sat" data-n="7">›</button></div></div>
       <div class="slots">${slotChips}${extra}</div></div>
     ${!feesOn()?`<div class="pay-stats"><div><b>${state.oneToOnes.filter(o=>o.date.startsWith(mk)).length}</b><span>this month</span></div><div><b>${up.length}</b><span>coming up</span></div><div><b>${actB.length}</b><span>active blocks</span></div></div>`:`<div class="pay-stats"><div><b>${state.oneToOnes.filter(o=>o.date.startsWith(mk)).length}</b><span>this month</span></div><div><b>${gbp(o2oIncomeIn(mk))}</b><span>paid this month</span></div><div><b style="color:${owed?'var(--warn)':'#fff'}">${gbp(owed)}</b><span>${unS.length+unB.length} unpaid</span></div></div>`}
-    ${up.length?`<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="o2o-cal-all">📅 Add upcoming 1-1s to Calendar</button><button type="button" class="btn ghost sm" data-act="o2o-cal-all" data-m="share">Share</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-1-1s')}</div>`:''}
+
     ${feesOn()&&(unS.length||unB.length)?`<div class="sect">Waiting for payment<span>${unS.length+unB.length}</span></div><button type="button" class="btn secondary sm" style="margin-bottom:8px" data-act="remind-all" data-v="o2o">💬 Message outstanding 1-1 payments</button><div class="list">${unB.map(brow).join('')}${unS.sort((a,b)=>a.date.localeCompare(b.date)).map(row).join('')}</div>`:''}
     <div class="sect">Coming up<span>${up.length}</span></div><div class="list">${up.length?up.map(row).join(''):'<div class="empty" style="padding:14px">No 1-1s booked. Tap a free Saturday slot or <b>+ Book 1-1</b>.</div>'}</div>
     ${(()=>{const ab=feesOn()?actB.filter(b=>b.paid):actB;return ab.length?`<div class="sect">Active blocks<span>${ab.length}</span></div><div class="list">${ab.map(brow).join('')}</div>`:''})()}
@@ -1903,7 +1949,8 @@ function magById(id){return mkt().magnets.find(m=>m.id===id)}
 function leadsFor(mid){return mkt().leads.filter(l=>l.magnetId===mid)}
 function viewMarketing(){const U=ui.mk=ui.mk||{tab:'leads',show:'open',q:''};
   const tabs=`<div class="chips seg">${[['leads','Leads'],['gen','Generating leads'],['magnets','Lead magnets'],['schools','School clubs'],['results','Results']].map(([k,l])=>`<button type="button" class="chip ${U.tab===k?'on':''}" data-act="mk-tab" data-v="${k}">${l}</button>`).join('')}</div>`;
-  return U.tab==='magnets'?magnetsView(tabs,'magnet'):U.tab==='gen'?magnetsView(tabs,'gen'):U.tab==='schools'?schoolsView(tabs):U.tab==='results'?resultsView(tabs):leadsView(tabs)}
+  const tabsX=tabs+`<div class="btns" style="margin-top:10px"><button type="button" class="btn ghost sm calbtn" data-act="send-scope" data-v="marketing" title="Add to Calendar"><span>📅</span><span class="ct"> Add to Calendar</span></button></div>`;
+  return U.tab==='magnets'?magnetsView(tabsX,'magnet'):U.tab==='gen'?magnetsView(tabsX,'gen'):U.tab==='schools'?schoolsView(tabsX):U.tab==='results'?resultsView(tabsX):leadsView(tabsX)}
 function leadsView(tabs){const U=ui.mk,L=mkt().leads,today=iso(),q=U.q.trim().toLowerCase();
   const open=L.filter(l=>!['joined','lost'].includes(l.stage)),due=open.filter(l=>l.follow&&l.follow<=today);
   let list=U.show==='open'?open:U.show==='due'?due:U.show==='all'?L:L.filter(l=>l.stage===U.show);
@@ -2061,16 +2108,34 @@ function viewAdmin(){const U=ui.tk=ui.tk||{show:'today',cats:new Set()},T=tasks(
   const doneWk=T.filter(t=>t.doneDate&&t.doneDate>=ws&&t.doneDate<=we).concat((state.taskLog||[]).filter(x=>x.date>=ws&&x.date<=we));
   const bal=TASK_CATS.map(c=>[c,doneWk.filter(t=>t.cat===c[0]).length]),bmax=Math.max(1,...bal.map(b=>b[1]));
   return `<div class="card">
-    <div class="head"><div><div class="eyebrow">Admin</div><h2 style="margin-top:4px">Tasks</h2></div><button type="button" class="btn" data-act="task-new">+ Task</button></div>
+    <div class="head"><div><div class="eyebrow">Admin</div><h2 style="margin-top:4px">Tasks</h2></div><div class="head-btns"><button type="button" class="btn ghost sm calbtn" data-act="send-scope" data-v="admin" title="Add to Calendar"><span>📅</span><span class="ct"> Add to Calendar</span></button><button type="button" class="btn" data-act="task-new">+ Task</button></div></div>
+    <div class="quick-plan"><div class="qp-head"><b>Plan a block</b><span>Pick what kind of work, say what you're doing – straight into your calendar</span></div>
+      <div class="qp-btns">${TASK_CATS.map(([k,l,p,,c])=>`<button type="button" data-act="task-quick" data-v="${k}" style="--pc:${c}"><b>${l}</b><small>${p}</small></button>`).join('')}</div></div>
     <div class="tcats">${TASK_CATS.map(([k,l,p,,c])=>`<button type="button" class="${U.cats.has(k)?'on':''}" data-act="task-cat" data-v="${k}" style="--pc:${c}"><b>${open.filter(t=>t.cat===k).length+(U.cats.size&&!U.cats.has(k)?0:0)}</b><span>${l}</span><small>${p}</small></button>`).join('')}</div>
     <div class="chips" style="margin-top:12px">${[['today',`Today (${lists.today.length})`],['week',`This week (${lists.week.length})`],['later',`Later (${lists.later.length})`],['done','Done']].map(([v,l])=>`<button type="button" class="chip ${U.show===v?'on':''}" data-act="task-show" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="list">${list.length?list.slice(0,U.show==='done'?30:200).map(taskRow).join(''):`<div class="empty" style="padding:14px">${U.show==='today'?'Nothing due today 🎉':'Nothing here.'}</div>`}</div>
-    ${lists.week.filter(t=>t.date).length?`<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="task-cal-week">📅 Add this week's tasks to Calendar</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-tasks')}</div>`:''}
+
     <div class="sect">This week's balance<span>${doneWk.length} done</span></div>
     <div class="tbal">${bal.map(([c,n])=>`<div class="tb-row" style="--pc:${c[4]}"><span>${c[1]}</span><div><i style="width:${n/bmax*100}%"></i></div><b>${n}</b></div>`).join('')}</div>
     <details class="msg-group" style="margin-top:12px"><summary><div><b>What each type means</b><span>Your five types of admin work</span></div></summary>
       <div class="stack" style="margin-top:10px">${TASK_CATS.map(([k,l,p,d,c])=>`<div class="tdef" style="--pc:${c}"><b>${l}</b><em>${p}</em><span>${esc(d)}</span></div>`).join('')}</div></details>
   </div>`}
+
+function openQuickTask(cat){const c=tcat(cat),now=new Date(),m=Math.ceil((now.getHours()*60+now.getMinutes()+5)/15)*15;
+  openSheet(`<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow" style="color:${c[4]}">${c[1]} · ${c[2]}</div><h2 style="font-size:26px">What are you doing?</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="sub" style="font-size:12px">${esc(c[3])}</div>
+  <form id="qtForm" class="stack" style="margin-top:12px">
+    <label>What<input name="title" placeholder="${cat==='business'?'e.g. Facebook ad for starter pack':cat==='system'?'e.g. Build grading letter template':cat==='fun'?'e.g. Design new hoodie':cat==='box'?'e.g. Reply to parent emails':'e.g. Sort hall double booking'}" required autocomplete="off"></label>
+    <div class="grid3"><label>Date<input name="date" type="date" value="${iso()}"></label><label>Start<input name="time" type="time" value="${fromMin(Math.min(m,23*60))}"></label><label>Length<select name="mins">${[15,30,45,60,90,120].map(x=>`<option value="${x}" ${x===60?'selected':''}>${x<60?x+' min':x/60+' h'}</option>`).join('')}</select></label></div>
+    <div class="btns"><button type="submit" class="btn" data-qt="cal">📅 Add to Calendar</button><button type="submit" class="btn ghost" data-qt="save">Just save</button></div>
+  </form>`);
+  setTimeout(()=>$('#qtForm [name=title]')?.focus(),250);
+  let mode='cal';$('#qtForm').addEventListener('click',e=>{const b=e.target.closest('[data-qt]');if(b)mode=b.dataset.qt});
+  $('#qtForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),title=String(fd.get('title')).trim();if(!title)return;
+    const t={id:uid('tk'),title,cat,date:fd.get('date')||iso(),time:fd.get('time')||'',mins:Number(fd.get('mins'))||60,repeat:'none',notes:'',done:false};tasks().push(t);save();
+    if(mode==='cal'){shareIcs([taskEvent(t)],'Coaching-OS-task.ics',title);state.calSent=state.calSent||{};state.calSent[`cos-task-${t.id}@coaching-os`]=fp(taskEvent(t));save()}
+    closeSheet();render();toast(mode==='cal'?'Added – tap Add to Calendar':'Task saved')})}
+
 function taskSheet(t,date){const isNew=!t;t=t||{title:'',cat:ui.tk?.cats?.size===1?[...ui.tk.cats][0]:'box',date:date||iso(),time:'',mins:'',repeat:'none',notes:''};
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Admin</div><h2 style="font-size:26px">${isNew?'New task':esc(t.title)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
   ${!isNew&&t.date?`<div class="btns" style="margin:0 0 12px"><button type="button" class="btn ghost sm" data-act="task-cal" data-id="${t.id}">📅 Add to Calendar</button></div><div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-task')}</div>`:''}
@@ -2094,6 +2159,43 @@ function taskEvent(t){const dd=t.date.replace(/-/g,''),st=o=>dd+'T'+o.replace(':
     ...(rr?['RRULE:'+rr]:[]),`SUMMARY:${icsEsc(t.title)}`,`CATEGORIES:${icsEsc(tcat(t.cat)[1])}`,`DESCRIPTION:${icsEsc(tcat(t.cat)[1]+' – '+tcat(t.cat)[2]+(t.notes?'\n\n'+t.notes:''))}`,
     ...(t.time?['BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT10M',`DESCRIPTION:${icsEsc(t.title)}`,'END:VALARM']:[]),'END:VEVENT']}
 
+/* ---------- SEND TO CALENDAR (one place for everything) ---------- */
+function fp(lines){let s=lines.filter(l=>!l.startsWith('DTSTAMP')).join('|'),h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
+const SEND_SCOPES={classes:['Classes',{cls:true,plans:true}],o2o:['1-1s',{o2o:true}],admin:['Admin tasks',{tasks:true}],calendar:['Gradings, camps & competitions',{events:true}],marketing:['Marketing follow-ups & dates',{follow:true,mags:true}]};
+function sendOpts(scope){if(scope&&SEND_SCOPES[scope]){ui.sendS=ui.sendS||{};return ui.sendS[scope]=ui.sendS[scope]||{weeks:scope==='calendar'?8:2,cls:false,plans:false,o2o:false,tasks:false,events:false,follow:false,mags:false,onlyNew:true,...SEND_SCOPES[scope][1]}}
+  return ui.send=ui.send||{weeks:2,cls:true,plans:true,o2o:true,tasks:true,events:true,follow:true,mags:true,onlyNew:true}}
+function sendItems(o=sendOpts()){const start=iso(),end=iso(addDays(new Date(),o.weeks*7)),out=[];
+  const r=classExportEvents({weeks:o.weeks,venues:[],plans:o.plans,events:o.events,o2o:o.o2o,tasks:o.tasks});
+  r.ev.forEach(lines=>{const u=(lines.find(l=>l.startsWith('UID:'))||'').slice(4),k=u.startsWith('cos-class')?'cls':u.startsWith('cos-event')?'events':u.startsWith('cos-o2o')?'o2o':u.startsWith('cos-task')?'tasks':'other';if(k==='cls'&&!o.cls)return;out.push({k,u,lines})});
+  if(o.follow){const M=state.marketing||{},D=d=>d.replace(/-/g,''),nx=d=>iso(addDays(parseISO(d),1)).replace(/-/g,'');
+    (M.leads||[]).filter(l=>l.follow&&l.follow>=start&&l.follow<end&&!['joined','lost'].includes(l.stage)).forEach(l=>out.push({k:'follow',u:`cos-lead-${l.id}@coaching-os`,lines:['BEGIN:VEVENT',`UID:cos-lead-${l.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${D(l.follow)}`,`DTEND;VALUE=DATE:${nx(l.follow)}`,`SUMMARY:${icsEsc('📞 Follow up: '+l.name)}`,`DESCRIPTION:${icsEsc([stage(l.stage)[1],l.parent&&'Parent: '+l.parent,l.phone&&'Phone: '+l.phone,l.notes].filter(Boolean).join('\n'))}`,'END:VEVENT']}));
+    (M.schools||[]).filter(s=>s.nextDate&&s.nextDate>=start&&s.nextDate<end&&!['running','no'].includes(s.stage)).forEach(s=>{const lines=schEvent(s);out.push({k:'follow',u:(lines.find(l=>l.startsWith('UID:'))||'').slice(4),lines})})}
+  if(o.mags)((state.marketing||{}).magnets||[]).filter(m=>m.date&&m.date>=start&&m.date<end&&m.status!=='done').forEach(m=>out.push({k:'mags',u:`cos-mag-${m.id}@coaching-os`,lines:magEvent(m)}));
+  const sent=state.calSent||{};out.forEach(x=>{x.h=fp(x.lines);x.isNew=!sent[x.u];x.changed=!!sent[x.u]&&sent[x.u]!==x.h});
+  return out}
+function sendSheet(scope){const o=sendOpts(scope),all=sendItems(o),pick=o.onlyNew?all.filter(x=>x.isNew||x.changed):all;
+  const cnt=k=>pick.filter(x=>x.k===k).length,last=state.calSentAt?fmt(state.calSentAt.slice(0,10)):'';
+  const tog=(k,l,n)=>`<label class="tog"><input type="checkbox" data-send="${k}" ${o[k]?'checked':''}><span>${l}${n!=null?` <small class="muted">${n}</small>`:''}</span></label>`;
+  return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Your iPhone calendar</div><h2 style="font-size:26px">${scope?({classes:'Add classes',o2o:'Add 1-1s',admin:'Add tasks',calendar:'Add events',marketing:'Add follow-ups'})[scope]+' to Calendar':'Add all to Calendar'}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="sub" style="font-size:13px;line-height:1.45">${scope?esc(SEND_SCOPES[scope][0])+' only.':'Everything coming up, in one go.'} Tap <b>Add to Calendar</b>, then <b>Add All</b>.${last?` Last sent ${last}.`:''}</div>
+  <div class="flabel" style="margin-top:14px">How far ahead</div><div class="chips">${[[1,'This week'],[2,'2 weeks'],[4,'4 weeks'],[8,'8 weeks']].map(([w,l])=>`<button type="button" class="chip ${o.weeks===w?'on':''}" data-send-w="${w}">${l}</button>`).join('')}</div>
+  <div class="stack" style="margin-top:12px">
+    ${scope?(scope==='classes'?tog('plans','Include class plans in the notes'):scope==='marketing'?tog('follow','Lead & school follow-ups',cnt('follow'))+tog('mags','Lead magnets & marketing dates',cnt('mags')):''):
+    `${tog('cls','Classes',cnt('cls'))}${o.cls?tog('plans','Include class plans in the notes'):''}${tog('o2o','1-1s',cnt('o2o'))}${tog('tasks','Admin tasks',cnt('tasks'))}${tog('events','Gradings, camps & competitions',cnt('events'))}${tog('follow','Lead & school follow-ups',cnt('follow'))}${tog('mags','Lead magnets & marketing dates',cnt('mags'))}`}
+  </div>
+  <label class="tog" style="margin-top:12px;border-color:rgba(94,242,164,.4)"><input type="checkbox" data-send="onlyNew" ${o.onlyNew?'checked':''}><span>Only new & changed <small class="muted">– skips what's already in your calendar</small></span></label>
+  <div class="filter-total" style="margin-top:14px"><div><b>${pick.length}</b> <span>to send${o.onlyNew&&all.length!==pick.length?` · ${all.length-pick.length} already sent`:''}</span>${pick.some(x=>x.changed)?`<div class="ft-parts">${pick.filter(x=>x.changed).length} changed since last time – if one shows twice, delete the older copy</div>`:''}</div></div>
+  <div class="btns" style="margin-top:14px"><button type="button" class="btn" data-act="send-go" data-s="${scope||''}" ${pick.length?'':'disabled style="opacity:.5"'}>📅 Add to Calendar</button><button type="button" class="btn ghost" data-act="send-go" data-s="${scope||''}" data-m="share" ${pick.length?'':'disabled style="opacity:.5"'}>Share</button></div>
+  <div id="ceHelp" class="ics-help">${icsHelpHtml('Coaching-OS-Calendar')}</div>
+  ${state.calSent&&Object.keys(state.calSent).length?`<button type="button" class="linkbtn" style="margin-top:12px" data-act="send-reset">Forget what's been sent (send everything again)</button>`:''}
+  <div class="sub" style="font-size:12px;margin-top:10px">Tip: make a "Coaching" calendar on your iPhone and pick it when adding, so it's easy to clear and resend.</div>`}
+function openSend(scope){openSheet(sendSheet(scope));const sb=$('#sheetBody');sb.onchange=e=>{const k=e.target.dataset.send;if(k){sendOpts(scope)[k]=e.target.checked;const y=sb.scrollTop;openSend(scope);$('#sheetBody').scrollTop=y}};
+  sb.onclick=e=>{const w=e.target.closest('[data-send-w]');if(w){sendOpts(scope).weeks=Number(w.dataset.sendW);const y=sb.scrollTop;openSend(scope);$('#sheetBody').scrollTop=y}}}
+async function sendGo(mode,scope){const o=sendOpts(scope),all=sendItems(o),pick=o.onlyNew?all.filter(x=>x.isNew||x.changed):all;if(!pick.length)return;
+  await shareIcs(pick.map(x=>x.lines),`Coaching-OS-Calendar-${iso()}.ics`,'Coaching OS',mode);
+  state.calSent=state.calSent||{};pick.forEach(x=>state.calSent[x.u]=x.h);state.calSentAt=new Date().toISOString();save();
+  toast(`${pick.length} sent – tap Add All`);const y=$('#sheetBody').scrollTop;openSend(scope);$('#sheetBody').scrollTop=y}
+
 /* ---------- CALENDAR & EVENTS ---------- */
 function eventsOn(date){return state.events.filter(e=>date>=e.date&&date<=(e.endDate||e.date))}
 function eligibleFor(e){const lv=e.levels&&e.levels.length?e.levels:LEVELS.map(l=>l.k);return state.students.filter(s=>s.active&&!s.ninja&&lv.includes(levelOf(s.belt).k))}
@@ -2110,7 +2212,7 @@ function viewCalendar(){
   const sel=ui.cal.sel,sd=parseISO(sel),selEv=eventsOn(sel),selCls=todaysClasses(sd),selPlans=state.plans.filter(p=>p.date===sel);
   const upcoming=state.events.filter(e=>(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,12);
   return `<div class="cal-layout"><div class="card cal-card">
-    <div class="head"><div><div class="eyebrow">Calendar</div><h2 style="margin-top:4px">${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2></div><button type="button" class="btn sm" data-act="new-event" data-d="${sel}">+ Event</button></div>
+    <div class="head"><div><div class="eyebrow">Calendar</div><h2 style="margin-top:4px">${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2></div><div class="head-btns"><button type="button" class="btn ghost sm calbtn" data-act="send-scope" data-v="calendar" title="Add to Calendar"><span>📅</span><span class="ct"> Add to Calendar</span></button><button type="button" class="btn sm" data-act="new-event" data-d="${sel}">+ Event</button></div></div>
     <div class="cal-nav"><button type="button" class="btn ghost sm" id="calPrev">‹ Prev</button><button type="button" class="btn ghost sm" data-act="cal-today">Today</button><button type="button" class="btn ghost sm" id="calNext">Next ›</button></div>
     <div class="cgrid">${['M','T','W','T','F','S','S'].map(d=>`<div class="cdow">${d}</div>`).join('')}${cells.join('')}</div>
     <div class="cal-legend">${Object.values(EVENT_TYPES).map(t=>`<span><i style="background:${t.c}"></i>${t.n}</span>`).join('')}<span><i style="background:#c9b8ff"></i>1-1s</span><span><i style="background:#6fb8ff;border-radius:2px"></i>Tasks</span><span><i class="cl"></i>Classes</span></div>
@@ -2440,9 +2542,17 @@ function openSettings(){openSheet(settingsSheet());
 function exportBackup(){
   const payload={format:'Coaching OS Backup',version:1,exportedAt:new Date().toISOString(),appData:state};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=`Coaching-OS-Backup-${iso()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  a.href=url;a.download='Coaching-OS-Backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   localStorage.setItem(BACKUP_META_KEY,JSON.stringify({lastBackup:new Date().toISOString()}));toast('Backup exported');openSettings();
 }
+function lastSavedText(){let m={};try{m=JSON.parse(localStorage.getItem(BACKUP_META_KEY)||'{}')||{}}catch(e){}if(!m.lastBackup)return 'Not saved yet';
+  const mins=Math.round((Date.now()-new Date(m.lastBackup))/60000);return 'Last saved '+(mins<1?'just now':mins<60?mins+' min ago':mins<1440?Math.round(mins/60)+' h ago':Math.round(mins/1440)+' days ago')}
+async function quickSave(){
+  const d=new Date(),stamp=`${iso()}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;
+  const json=JSON.stringify({format:'Coaching OS Backup',version:1,exportedAt:d.toISOString(),appData:state}),name='Coaching-OS-Backup.json';
+  const file=new File([json],name,{type:'application/json'}),iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const done=()=>{localStorage.setItem(BACKUP_META_KEY,JSON.stringify({lastBackup:new Date().toISOString()}));const ls=$('#qsLast');if(ls)ls.textContent=lastSavedText();const lh=$('#qsHome');if(lh)lh.textContent=lastSavedText();toast('Saved ✓ '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))};
+  const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);done()}
 function restoreBackup(file){
   const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p?.format!=='Coaching OS Backup'||!p.appData)throw 0;
     if(!confirm('Restore this backup? Everything currently in Coaching OS on this device will be replaced.'))return;
@@ -2452,12 +2562,13 @@ function restoreBackup(file){
 
 /* ---------- DEMO DATA (made-up people, tagged demo:true so it can be cleared) ---------- */
 function loadDemo(){
+  if(!state.demoBackup)state.demoBackup={settings:JSON.parse(JSON.stringify({monthlyFee:state.settings.monthlyFee,oneToOneFee:state.settings.oneToOneFee,planPrices:state.settings.planPrices,o2oPrices:state.settings.o2oPrices}))};
   let seed=20261202;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
   const pick=a=>a[Math.floor(rnd()*a.length)];
   const first=['Oliver','Amelia','Noah','Isla','Leo','Ava','Arthur','Mia','Muhammad','Ivy','Harry','Freya','Oscar','Lily','George','Florence','Theo','Willow','Jack','Grace','Freddie','Sophia','Archie','Ella','Henry','Evie','Alfie','Aria','Charlie','Daisy','Jacob','Sienna','Ethan','Poppy','Zayn','Hannah','Rohan','Priya','Kai','Amara','Lucas','Zara','Mason','Layla','Reuben','Nia','Tobi','Maya','Ibrahim','Chloe','Dylan','Ruby','Finley','Aisha','Sami','Elsie','Jude','Matilda','Ezra','Ayla'];
   const last=['Smith','Jones','Taylor','Brown','Williams','Wilson','Johnson','Davies','Patel','Robinson','Wright','Thompson','Evans','Walker','White','Roberts','Green','Hall','Wood','Jackson','Clarke','Khan','Ali','Hughes','Edwards','Turner','Martin','Cooper','Hill','Ward','Morris','Moore','Clark','Lee','King','Baker','Harrison','Morgan','Allen','James','Scott','Phillips','Watson','Davis','Parker','Price','Bennett','Young','Griffiths','Mitchell','Kelly','Cook','Carter','Richardson','Bailey','Collins','Bell','Shah','Begum','Murphy'];
   const vids=['v_np','v_sj','v_gh'],vn={v_np:'Newbury Park',v_sj:'St Johns',v_gh:'Gants Hill'};
-  vids.forEach(id=>{if(!state.venues.find(v=>v.id===id))state.venues.push({id,name:vn[id]})});
+  vids.forEach(id=>{if(!state.venues.find(v=>v.id===id))state.venues.push({id,name:vn[id],demo:true})});
   const classes=[
     ['beginner','v_np',0,'16:30',45],['intermediate','v_np',0,'17:20',60],['advanced','v_np',0,'18:30',75],
     ['beginner','v_sj',2,'16:00',45],['intermediate','v_sj',2,'16:50',60],
@@ -2529,6 +2640,18 @@ function loadDemo(){
     .map(([name,sizes],i)=>({id:'m_demo'+i,name,stock:Object.fromEntries(sizes.map(s=>[s,Math.floor(rnd()*7)])),demo:true}));
   state.merch.items.push(...items);
   for(let i=0;i<10;i++){const it=pick(items),s=pick(students);state.merch.orders.push({id:uid('o'),studentId:s.id,itemId:it.id,size:pick(Object.keys(it.stock)),qty:1,status:i<6?'ordered':'given',date:iso(addDays(today,-Math.floor(rnd()*20))),demo:true})}
+  // newer features
+  {const D=x=>iso(addDays(today,x)),M=mkt(),A=acct(),Md=medals();
+   const ma=[['Starter pack – £120 for £90','magnet','Starter pack / big offer','active'],['Bring a friend week','magnet','Bring a friend','planned'],['Instagram reels','gen','Instagram','active'],['Leaflets – school gates','gen','Leaflets','active'],['Facebook – local groups','gen','Facebook','active']]
+     .map(([name,kind,type,status],i)=>{const m={id:'mag_demo'+i,kind,name,type,status,what:'',where:'',date:i===1?D(10):'',end:'',repeat:'',how:'',cost:i===0?'':i===3?'40':'',notes:'',demo:true};M.magnets.push(m);return m});
+   const fn=['Leo','Maya','Ruby','Kai','Zara','Finn','Nora','Sami','Elsie','Reggie'],stg=['new','contacted','trial','trialled','joined','joined','lost','new','contacted','trial'];
+   fn.forEach((n,i)=>M.leads.push({id:'lead_demo'+i,name:n+' '+pick(last),age:String(5+i%7),parent:'',phone:'',magnetId:ma[[0,2,3,4,0,2,3,4,1,0][i]].id,source:'',date:D(-i*4),venueId:pick(vids),stage:stg[i],follow:['joined','lost'].includes(stg[i])?'':D(i%3-1),notes:'',demo:true}));
+   [['St Johns Primary','contacted','Call office',-1],['Oakwood Junior','meeting','Meet PE lead',3],['Valentines High','todo','Email head',0],['Gearies Primary','running','',0]].forEach(([name,stage,next,o],i)=>M.schools.push({id:'sch_demo'+i,name,area:'Ilford',contact:'',role:'',phone:'',email:'',stage,next,nextDate:next?D(o):'',when:stage==='running'?'Wednesdays 3:30pm':'',where:'',what:'',how:'',notes:'',log:[{date:D(-10),text:'Added'}],demo:true}));
+   [['Set up WhatsApp welcome template','system',0,'10:00','none'],['Post Instagram reel','business',0,'','weekly'],['Plan new kata game','fun',1,'',''],['Reply to parent emails','box',0,'09:00','weekdays'],['Sort double-booked hall','fire',0,'',''],['Write grading letter','box',2,'','']].forEach(([title,cat,o,time,repeat],i)=>tasks().push({id:'tk_demo'+i,title,cat,date:D(o),time,mins:30,repeat:repeat||'none',notes:'',done:false,demo:true}));
+   A.expenses.push({id:'exp_demo0',cat:'hall',amount:40,date:D(-60),repeat:'weekly',venueId:'v_np',until:'',note:'Tuesday hall',demo:true},{id:'exp_demo1',cat:'insurance',amount:25,date:D(-60),repeat:'monthly',venueId:'',until:'',note:'',demo:true});
+   A.income.push({id:'inc_demo0',cat:'grading',amount:540,date:D(-20),note:'Grading – 18 students',demo:true});
+   const dc=state.classes.filter(c=>c.demo)[0];if(dc){const ss=students.filter(s=>s.belt>=2).slice(0,3);Md.awards.push({id:'md_demo0',classId:dc.id,round:0,date:D(-7),studentId:ss[0].id,returned:false,kept:false,demo:true},{id:'md_demo1',classId:dc.id,round:0,date:D(-14),studentId:ss[1].id,returned:true,returnedDate:D(-7),kept:false,demo:true})}
+   const tr=students[students.length-1];if(tr){tr.trial=true}}
   state.settings.demoVersion=5;
   save();
 }
@@ -2539,6 +2662,12 @@ function clearDemo(){state.settings.demoVersion=0;
     state.attendance[k]=state.attendance[k].filter(id=>!sids.has(id));if(!state.attendance[k].length)delete state.attendance[k]}
   state.gradings=state.gradings.filter(g=>!g.demo&&!sids.has(g.studentId));state.plans=state.plans.filter(p=>!p.demo);state.oneToOnes=state.oneToOnes.filter(o=>!o.demo&&!sids.has(o.studentId));state.o2oBlocks=state.o2oBlocks.filter(b=>!b.demo&&!sids.has(b.studentId));for(const k of Object.keys(state.payments)){for(const id of Object.keys(state.payments[k]))if(sids.has(id)||state.payments[k][id]?.demo)delete state.payments[k][id]}state.events=state.events.filter(e=>!e.demo);
   state.merch.items=state.merch.items.filter(i=>!i.demo);state.merch.orders=state.merch.orders.filter(o=>!o.demo&&!sids.has(o.studentId));
+  {const M=state.marketing;if(M){M.magnets=M.magnets.filter(x=>!x.demo);M.leads=M.leads.filter(x=>!x.demo);M.schools=(M.schools||[]).filter(x=>!x.demo)}
+   if(state.tasks)state.tasks=state.tasks.filter(x=>!x.demo);if(state.taskLog)state.taskLog=state.taskLog.filter(x=>!String(x.id).startsWith('tk_demo'));
+   if(state.accounts){state.accounts.expenses=state.accounts.expenses.filter(x=>!x.demo);state.accounts.income=state.accounts.income.filter(x=>!x.demo)}
+   if(state.medals){state.medals.awards=state.medals.awards.filter(a=>!a.demo&&!sids.has(a.studentId)&&!cids.has(a.classId));for(const c of cids)delete state.medals.rounds[c]}
+   const used=new Set([...state.students.flatMap(s=>s.venueIds||[]),...state.classes.map(c=>c.venueId)]);state.venues=state.venues.filter(v=>!v.demo||used.has(v.id));
+   if(state.demoBackup){const B=state.demoBackup.settings||{};['monthlyFee','oneToOneFee','planPrices','o2oPrices'].forEach(k=>{if(B[k]===undefined)delete state.settings[k];else state.settings[k]=B[k]});delete state.demoBackup}}
   state.settings.demoDismissed=true;
   save();
 }
@@ -2650,7 +2779,13 @@ document.addEventListener('click',async e=>{
     case 'task-cat':{const S=ui.tk.cats;S.has(el.dataset.v)?S.delete(el.dataset.v):S.add(el.dataset.v);render();break}
     case 'task-cal':{const t=tasks().find(x=>x.id===id);if(t&&t.date)shareIcs([taskEvent(t)],'Coaching-OS-task.ics',t.title);break}
     case 'task-cal-week':{const we=iso(addDays(weekStart(),6)),l=tasks().filter(t=>!t.done&&t.date&&t.date<=we&&t.date>=iso());if(l.length)shareIcs(l.map(taskEvent),`Coaching-OS-tasks-${iso()}.ics`,'Tasks');else toast('No dated tasks left this week');break}
-    case 'drawer-open':openDrawer();break;
+    case 'quick-save':quickSave();break;
+    case 'send-open':closeDrawer();openSend();break;
+    case 'send-go':sendGo(el.dataset.m,el.dataset.s||null);break;
+    case 'send-scope':openSend(el.dataset.v);break;
+    case 'task-quick':openQuickTask(el.dataset.v);break;
+    case 'send-reset':if(confirm('Forget what has been sent? Next time everything will be sent again.')){state.calSent={};state.calSentAt=null;save();openSend()}break;
+    case 'drawer-open':openDrawer();const ls=$('#qsLast');if(ls)ls.textContent=lastSavedText();break;
     case 'drawer-close':closeDrawer();break;
     case 'drawer-settings':closeDrawer();$('#settingsBtn').click();break;
     case 'drawer-lock':closeDrawer();$('#lockBtn').click();break;
