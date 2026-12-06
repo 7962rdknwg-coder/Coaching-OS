@@ -386,6 +386,25 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 }
 
 /* Payments */
+.tt{margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:14px}
+.tt-head{display:flex;align-items:center;gap:8px}.tt-head .btn.sm{padding:6px 10px}.tt-head>div:first-child{flex:1}.tt-head>div:first-child>span{font-size:12px;color:var(--muted);white-space:nowrap}.tt-head h3{white-space:nowrap}
+.tt-tot{text-align:right}.tt-tot b{display:block;font-family:var(--cond);font-size:22px;font-weight:900;line-height:1;white-space:nowrap}.tt-tot span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.tt-split{display:flex;height:10px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.05);margin-top:12px}.tt-split i{display:block;height:100%;transition:width .15s}
+.tt-rows{display:grid;gap:12px;margin-top:14px}
+.tt-row{display:grid;grid-template-columns:1fr 86px;gap:4px 12px;align-items:center;border-left:3px solid var(--pc);padding-left:10px}
+.tt-lab b{display:block;font-size:14px;color:#fff}.tt-lab small{font-size:11px;color:var(--pc)}
+.tt-val{grid-row:1/3;grid-column:2;text-align:right}.tt-val b{display:block;font-family:var(--cond);font-size:21px;font-weight:900;white-space:nowrap}.tt-val span{font-size:11px;color:var(--muted)}
+.tslider{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;grid-column:1}
+.tslider::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--pc) var(--p),rgba(255,255,255,.08) var(--p))}
+.tslider::-moz-range-track{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--pc) var(--p),rgba(255,255,255,.08) var(--p))}
+.tslider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--pc);margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tslider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--pc)}
+.tt-q{grid-column:1/3;display:flex;gap:6px}.tt-q button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e9e0d8;border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.tt-hist{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:130px}
+.tt-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;background:none;border:0;padding:0;cursor:pointer;color:var(--muted);font:inherit}
+.tt-bar{display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;min-height:3px;background:rgba(255,255,255,.06)}.tt-bar i{display:block;min-height:2px}
+.tt-col b{font-size:9px;color:#fff;margin-top:3px;min-height:12px;text-align:center;white-space:nowrap}.tt-col span{font-size:9px;text-align:center}.tt-col.on span{color:var(--acc);font-weight:900}
+
 .home-top{display:grid;gap:10px;margin-bottom:14px}
 .ht-greet{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px}
 .ht-greet>div span{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}.ht-greet>div b{display:block;font-family:var(--cond);font-size:26px;font-weight:900;line-height:1.05;margin-top:2px}
@@ -2115,8 +2134,7 @@ function viewAdmin(){const U=ui.tk=ui.tk||{show:'today',cats:new Set()},T=tasks(
     <div class="chips" style="margin-top:12px">${[['today',`Today (${lists.today.length})`],['week',`This week (${lists.week.length})`],['later',`Later (${lists.later.length})`],['done','Done']].map(([v,l])=>`<button type="button" class="chip ${U.show===v?'on':''}" data-act="task-show" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="list">${list.length?list.slice(0,U.show==='done'?30:200).map(taskRow).join(''):`<div class="empty" style="padding:14px">${U.show==='today'?'Nothing due today 🎉':'Nothing here.'}</div>`}</div>
 
-    <div class="sect">This week's balance<span>${doneWk.length} done</span></div>
-    <div class="tbal">${bal.map(([c,n])=>`<div class="tb-row" style="--pc:${c[4]}"><span>${c[1]}</span><div><i style="width:${n/bmax*100}%"></i></div><b>${n}</b></div>`).join('')}</div>
+    ${timeTracker()}
     <details class="msg-group" style="margin-top:12px"><summary><div><b>What each type means</b><span>Your five types of admin work</span></div></summary>
       <div class="stack" style="margin-top:10px">${TASK_CATS.map(([k,l,p,d,c])=>`<div class="tdef" style="--pc:${c}"><b>${l}</b><em>${p}</em><span>${esc(d)}</span></div>`).join('')}</div></details>
   </div>`}
@@ -2135,6 +2153,36 @@ function openQuickTask(cat){const c=tcat(cat),now=new Date(),m=Math.ceil((now.ge
     const t={id:uid('tk'),title,cat,date:fd.get('date')||iso(),time:fd.get('time')||'',mins:Number(fd.get('mins'))||60,repeat:'none',notes:'',done:false};tasks().push(t);save();
     if(mode==='cal'){shareIcs([taskEvent(t)],'Coaching-OS-task.ics',title);state.calSent=state.calSent||{};state.calSent[`cos-task-${t.id}@coaching-os`]=fp(taskEvent(t));save()}
     closeSheet();render();toast(mode==='cal'?'Added – tap Add to Calendar':'Task saved')})}
+
+
+/* weekly time tracker (per admin type) */
+function timeLog(){state.timeLog=state.timeLog||{};return state.timeLog}
+function hrs(n){const m=Math.round(n*60),H=Math.floor(m/60),M=m%60;return H&&M?`${H}h ${M}m`:H?H+'h':M?M+'m':'0h'}
+function timeTracker(){const U=ui.tk;U.wk=U.wk||0;const ws=iso(addDays(weekStart(),U.wk*7)),we=addDays(parseISO(ws),6),L=timeLog()[ws]||{};
+  const tot=TASK_CATS.reduce((a,c)=>a+(Number(L[c[0]])||0),0);
+  const label=U.wk===0?'This week':U.wk===-1?'Last week':`w/c ${parseISO(ws).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;
+  const hist=[...Array(8)].map((_,i)=>{const k=iso(addDays(weekStart(),(i-7)*7)),l=timeLog()[k]||{};return [k,TASK_CATS.map(c=>Number(l[c[0]])||0)]}),hmax=Math.max(1,...hist.map(([,v])=>v.reduce((a,b)=>a+b,0)));
+  return `<div class="tt">
+    <div class="tt-head"><div><div class="eyebrow">Time spent</div><h3 style="margin-top:4px">${label}</h3><span>${parseISO(ws).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${we.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
+      <div class="tt-tot"><b id="ttTot">${hrs(tot)}</b><span>total</span></div>
+      <div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="tt-wk" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="tt-wk" data-n="1" ${U.wk>=0?'disabled style="opacity:.4"':''}>›</button></div></div>
+    <div class="tt-split" id="ttSplit">${TASK_CATS.map(c=>`<i style="background:${c[4]};width:${tot?(Number(L[c[0]])||0)/tot*100:0}%"></i>`).join('')}</div>
+    <div class="tt-rows">${TASK_CATS.map(([k,l,p,,c])=>{const v=Number(L[k])||0;return `<div class="tt-row" style="--pc:${c}">
+      <div class="tt-lab"><b>${l}</b><small>${p}</small></div>
+      <input type="range" class="tslider" min="0" max="20" step="0.25" value="${v}" data-k="${k}" data-w="${ws}" style="--p:${Math.min(v,20)/20*100}%">
+      <div class="tt-val"><b>${hrs(v)}</b><span>${tot?Math.round(v/tot*100)+'%':''}</span></div>
+      <div class="tt-q"><button type="button" data-act="tt-add" data-k="${k}" data-w="${ws}" data-n="-0.25">−15m</button><button type="button" data-act="tt-add" data-k="${k}" data-w="${ws}" data-n="0.25">+15m</button><button type="button" data-act="tt-add" data-k="${k}" data-w="${ws}" data-n="1">+1h</button></div>
+    </div>`}).join('')}</div>
+    <div class="sect">Last 8 weeks</div>
+    <div class="tt-hist">${hist.map(([k,v])=>{const t=v.reduce((a,b)=>a+b,0);return `<button type="button" class="tt-col ${k===ws?'on':''}" data-act="tt-go" data-w="${k}"><div class="tt-bar" style="height:${t/hmax*100}%">${v.map((x,i)=>x?`<i style="flex:${x};background:${TASK_CATS[i][4]}"></i>`:'').join('')}</div><b>${t?hrs(t):''}</b><span>${parseISO(k).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></button>`}).join('')}</div>
+  </div>`}
+function ttSet(ws,k,v,live){v=Math.max(0,Math.min(30,Math.round(v*4)/4));const L=timeLog()[ws]=timeLog()[ws]||{};L[k]=v;
+  if(live){const row=document.querySelector(`.tslider[data-k="${k}"]`)?.closest('.tt-row');if(row){row.querySelector('.tt-val b').textContent=hrs(v);row.querySelector('.tslider').style.setProperty('--p',Math.min(v,20)/20*100+'%')}
+    const tot=TASK_CATS.reduce((a,c)=>a+(Number(L[c[0]])||0),0);$('#ttTot').textContent=hrs(tot);
+    document.querySelectorAll('.tt-row').forEach((r,i)=>{const x=Number(L[TASK_CATS[i][0]])||0;r.querySelector('.tt-val span').textContent=tot?Math.round(x/tot*100)+'%':''});
+    $('#ttSplit').innerHTML=TASK_CATS.map(c=>`<i style="background:${c[4]};width:${tot?(Number(L[c[0]])||0)/tot*100:0}%"></i>`).join('')}}
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('tslider'))ttSet(t.dataset.w,t.dataset.k,Number(t.value),true)});
+document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('tslider')){ttSet(t.dataset.w,t.dataset.k,Number(t.value),false);save();render()}});
 
 function taskSheet(t,date){const isNew=!t;t=t||{title:'',cat:ui.tk?.cats?.size===1?[...ui.tk.cats][0]:'box',date:date||iso(),time:'',mins:'',repeat:'none',notes:''};
   return `<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Admin</div><h2 style="font-size:26px">${isNew?'New task':esc(t.title)}</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
@@ -2783,6 +2831,9 @@ document.addEventListener('click',async e=>{
     case 'send-open':closeDrawer();openSend();break;
     case 'send-go':sendGo(el.dataset.m,el.dataset.s||null);break;
     case 'send-scope':openSend(el.dataset.v);break;
+    case 'tt-wk':ui.tk.wk=Math.min(0,(ui.tk.wk||0)+Number(el.dataset.n));render();break;
+    case 'tt-go':ui.tk.wk=Math.round((parseISO(el.dataset.w)-weekStart())/(7*864e5));render();break;
+    case 'tt-add':{const L=timeLog()[el.dataset.w]||{};ttSet(el.dataset.w,el.dataset.k,(Number(L[el.dataset.k])||0)+Number(el.dataset.n),false);save();render();break}
     case 'task-quick':openQuickTask(el.dataset.v);break;
     case 'send-reset':if(confirm('Forget what has been sent? Next time everything will be sent again.')){state.calSent={};state.calSentAt=null;save();openSend()}break;
     case 'drawer-open':openDrawer();const ls=$('#qsLast');if(ls)ls.textContent=lastSavedText();break;
