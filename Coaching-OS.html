@@ -391,12 +391,13 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .an-cats button.on{background:color-mix(in srgb,var(--pc) 20%,transparent);border-color:var(--pc);color:#fff}
 .an-vs{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:800}.an-vs>span:nth-child(2){color:var(--muted);font-weight:600}
 .an-vs{flex-wrap:wrap}.an-vs select{flex:1 1 100%;min-width:0;margin:0;padding:8px 10px;font-size:13px}
-.an-svg{width:100%;height:auto;margin-top:8px;display:block}.an-ax{font-size:9px;fill:var(--muted);font-family:inherit}.an-v{font-size:11px;fill:#fff;font-weight:800;font-family:inherit}
+.an-svg{width:100%;max-width:520px;max-height:170px;height:auto;margin:8px auto 0;display:block}.an-ax{font-size:9px;fill:var(--muted);font-family:inherit}.an-v{font-size:11px;fill:#fff;font-weight:800;font-family:inherit}
 .an-key{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:4px}.an-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.an-key i.ln{height:2px;background:#fff;vertical-align:3px}
 .an-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.an-stats div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px}
-.an-stats b{display:block;font-family:var(--cond);font-size:20px;font-weight:900}.an-stats span{font-size:10px;color:var(--muted);line-height:1.2;display:block}
+.an-stats b{display:block;font-family:var(--cond);font-size:17px;font-weight:900}.an-stats span{font-size:10px;color:var(--muted);line-height:1.2;display:block}
+.an-sum{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.an-sum::-webkit-details-marker{display:none}.an-sum i{font-style:normal;color:var(--muted);transition:transform .2s}.an:not([open]) .an-sum i{transform:rotate(-90deg)}
 .an-why{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
-.an-ins{margin-top:10px;font-size:13px;line-height:1.45;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.3);border-radius:12px;padding:10px 12px;color:#f3e6c8}
+.an-ins{margin-top:10px;font-size:12px;line-height:1.45;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.3);border-radius:12px;padding:10px 12px;color:#f3e6c8}
 
 .acc-lines>div.two{display:grid;grid-template-columns:1fr 84px 74px;gap:8px;align-items:baseline}.acc-lines>div.two b{text-align:right}.acc-lines>div.two em{font-style:normal;text-align:right;color:var(--muted);font-size:13px;white-space:nowrap}
 .acc-lines>div.colh b,.acc-lines>div.colh em{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}.acc-lines>div.colh{border-top:0;padding-bottom:0}
@@ -2218,7 +2219,7 @@ function corr(xs,ys){const n=xs.length;if(n<3)return null;const mx=xs.reduce((a,
 function adminAnalytics(){const U=ui.tk;U.an=U.an||'business';U.anM=U.anM||{};const cat=tcat(U.an),mk=U.anM[U.an]||AN_DEFAULT[U.an],ml=AN_METRICS.find(m=>m[0]===mk)[1],money=mk==='income';
   const W=[...Array(12)].map((_,i)=>iso(addDays(weekStart(),(i-11)*7))),H=W.map(w=>Number((timeLog()[w]||{})[U.an])||0),V=W.map(w=>weekMetric(w,mk));
   const logged=H.filter(x=>x>0).length,hmax=Math.max(1,...H),vmin=Math.min(...V),vmax=Math.max(...V),vr=vmax-vmin||1,lo=vmin-(AN_CUMUL.has(mk)?vr*.3:0),hi=vmax+vr*.1;
-  const w=320,ht=150,pad=24,bw=(w-pad)/12;
+  const w=360,ht=110,pad=24,bw=(w-pad)/12;
   const yv=v=>ht-8-((v-(AN_CUMUL.has(mk)?lo:0))/((AN_CUMUL.has(mk)?hi-lo:Math.max(1,hi))||1))*(ht-28);
   const pts=V.map((v,i)=>[pad+bw*i+bw/2,yv(v)]);
   // summary
@@ -2231,8 +2232,8 @@ function adminAnalytics(){const U=ui.tk;U.an=U.an||'business';U.anM=U.anM||{};co
   else{const what=AN_CUMUL.has(mk)?`${ml.toLowerCase()} changed by ${fmtv(mean(hiW))} a week`:`${ml.toLowerCase()} averaged ${fmtv(mean(hiW))}`,other=AN_CUMUL.has(mk)?`${fmtv(mean(loW))} a week`:fmtv(mean(loW));
     insight=hiW.length&&loW.length?`In weeks with ${hrs(Math.max(1,avg))}+ of ${cat[1].toLowerCase()}, ${what} – vs ${other} in lighter weeks.`:'';
     if(c!=null)insight+=` ${(()=>{const cc=lower?-c:c;return Math.abs(cc)<.2?'No clear link yet.':cc>0?(cc>.5?'Strong link: more hours, better results.':'Some link: more hours tends to go with better results.'):'More hours isn’t lining up with better results yet.'})()}`}
-  return `<div class="tt an">
-    <div class="tt-subhead"><b>Analytics</b><span>Time spent vs results, last 12 weeks</span></div>
+  return `<details class="tt an" id="anBox" ${U.anOpen===false?'':'open'}>
+    <summary class="tt-subhead an-sum"><div><b>Analytics</b><span>Time spent vs results, last 12 weeks</span></div><i>▾</i></summary>
     <div class="an-cats">${TASK_CATS.map(([k,l,,,c])=>`<button type="button" class="${U.an===k?'on':''}" data-act="an-cat" data-v="${k}" style="--pc:${c}">${l.replace(' building','')}</button>`).join('')}</div>
     <div class="an-vs"><span style="color:${cat[4]}">■ ${cat[1]} hours</span><span>vs</span><select id="anMetric">${AN_METRICS.filter(m=>m[0]!=='income'||feesOn()).map(([k,l])=>`<option value="${k}" ${k===mk?'selected':''}>${l}</option>`).join('')}</select></div>
     <svg viewBox="0 0 ${w} ${ht+18}" class="an-svg">
@@ -2248,7 +2249,7 @@ function adminAnalytics(){const U=ui.tk;U.an=U.an||'business';U.anM=U.anM||{};co
     <div class="an-why">${AN_WHY[U.an]}</div>
     <div class="an-stats"><div><b>${hrs(tot)}</b><span>${cat[1].toLowerCase()} · 12 wks</span></div><div><b>${hrs(avg)}</b><span>a week on average</span></div><div><b style="color:${(lower?-change:change)>0?'var(--ok)':(lower?-change:change)<0?'var(--warn)':'#fff'}">${change>0?'+':change<0&&mk==='chores'?'−':''}${money?gbp(change):mk==='chores'?hrs(Math.abs(change)):Math.round(change*100)/100}</b><span>${ml.toLowerCase()} ${AN_CUMUL.has(mk)?'change':'(last vs first wk)'}</span></div></div>
     ${insight?`<div class="an-ins">💡 ${insight}</div>`:''}
-  </div>`}
+  </details>`}
 
 function ttGraph(ws,we,L,tot,label,hist,hmax){const U=ui.tk;
   return `
@@ -2272,6 +2273,7 @@ function ttSet(ws,k,v,live){v=Math.max(0,Math.min(30,Math.round(v*4)/4));const L
     const tot=TASK_CATS.reduce((a,c)=>a+(Number(L[c[0]])||0),0);$('#ttTot').textContent=hrs(tot);
     document.querySelectorAll('.tt-row').forEach((r,i)=>{const x=Number(L[TASK_CATS[i][0]])||0;r.querySelector('.tt-val span').textContent=tot?Math.round(x/tot*100)+'%':''});
     $('#ttSplit').innerHTML=TASK_CATS.map(c=>`<i style="background:${c[4]};width:${tot?(Number(L[c[0]])||0)/tot*100:0}%"></i>`).join('')}}
+document.addEventListener('toggle',e=>{if(e.target.id==='anBox')ui.tk.anOpen=e.target.open},true);
 document.addEventListener('change',e=>{if(e.target.id==='anMetric'){ui.tk.anM=ui.tk.anM||{};ui.tk.anM[ui.tk.an]=e.target.value;render()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('tslider'))ttSet(t.dataset.w,t.dataset.k,Number(t.value),true)});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('tslider')){ttSet(t.dataset.w,t.dataset.k,Number(t.value),false);save();render()}});
