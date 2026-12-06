@@ -386,6 +386,10 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 }
 
 /* Payments */
+.tt-sl{margin-top:12px}.tt-subhead b{display:block;color:#fff;font-size:15px}.tt-subhead span{font-size:12px;color:var(--muted)}.tt-sl .tt-rows{margin-top:12px}
+.tt-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:11px;color:var(--muted)}.tt-key i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.adm-cal{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+
 .tt{margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:14px}
 .tt-head{display:flex;align-items:center;gap:8px}.tt-head .btn.sm{padding:6px 10px}.tt-head>div:first-child{flex:1}.tt-head>div:first-child>span{font-size:12px;color:var(--muted);white-space:nowrap}.tt-head h3{white-space:nowrap}
 .tt-tot{text-align:right}.tt-tot b{display:block;font-family:var(--cond);font-size:22px;font-weight:900;line-height:1;white-space:nowrap}.tt-tot span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
@@ -2127,14 +2131,18 @@ function viewAdmin(){const U=ui.tk=ui.tk||{show:'today',cats:new Set()},T=tasks(
   const doneWk=T.filter(t=>t.doneDate&&t.doneDate>=ws&&t.doneDate<=we).concat((state.taskLog||[]).filter(x=>x.date>=ws&&x.date<=we));
   const bal=TASK_CATS.map(c=>[c,doneWk.filter(t=>t.cat===c[0]).length]),bmax=Math.max(1,...bal.map(b=>b[1]));
   return `<div class="card">
-    <div class="head"><div><div class="eyebrow">Admin</div><h2 style="margin-top:4px">Tasks</h2></div><div class="head-btns"><button type="button" class="btn ghost sm calbtn" data-act="send-scope" data-v="admin" title="Add to Calendar"><span>📅</span><span class="ct"> Add to Calendar</span></button><button type="button" class="btn" data-act="task-new">+ Task</button></div></div>
-    <div class="quick-plan"><div class="qp-head"><b>Plan a block</b><span>Pick what kind of work, say what you're doing – straight into your calendar</span></div>
-      <div class="qp-btns">${TASK_CATS.map(([k,l,p,,c])=>`<button type="button" data-act="task-quick" data-v="${k}" style="--pc:${c}"><b>${l}</b><small>${p}</small></button>`).join('')}</div></div>
+    <div class="head"><div><div class="eyebrow">Your week</div><h2 style="margin-top:4px">Admin</h2></div><button type="button" class="btn" data-act="task-new">+ Task</button></div>
+    ${timeTracker()}
+    <div class="sect" style="margin-top:18px">Tasks</div>
     <div class="tcats">${TASK_CATS.map(([k,l,p,,c])=>`<button type="button" class="${U.cats.has(k)?'on':''}" data-act="task-cat" data-v="${k}" style="--pc:${c}"><b>${open.filter(t=>t.cat===k).length+(U.cats.size&&!U.cats.has(k)?0:0)}</b><span>${l}</span><small>${p}</small></button>`).join('')}</div>
     <div class="chips" style="margin-top:12px">${[['today',`Today (${lists.today.length})`],['week',`This week (${lists.week.length})`],['later',`Later (${lists.later.length})`],['done','Done']].map(([v,l])=>`<button type="button" class="chip ${U.show===v?'on':''}" data-act="task-show" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="list">${list.length?list.slice(0,U.show==='done'?30:200).map(taskRow).join(''):`<div class="empty" style="padding:14px">${U.show==='today'?'Nothing due today 🎉':'Nothing here.'}</div>`}</div>
 
-    ${timeTracker()}
+    <div class="adm-cal"><div class="eyebrow">Add to Calendar</div>
+    <div class="quick-plan" style="margin-top:8px"><div class="qp-head"><b>Plan a block</b><span>Pick what kind of work, say what you're doing – straight into your calendar</span></div>
+      <div class="qp-btns">${TASK_CATS.map(([k,l,p,,c])=>`<button type="button" data-act="task-quick" data-v="${k}" style="--pc:${c}"><b>${l}</b><small>${p}</small></button>`).join('')}</div></div>
+      <button type="button" class="btn" style="width:100%;margin-top:10px" data-act="send-scope" data-v="admin">📅 Add my tasks to Calendar</button>
+    </div>
     <details class="msg-group" style="margin-top:12px"><summary><div><b>What each type means</b><span>Your five types of admin work</span></div></summary>
       <div class="stack" style="margin-top:10px">${TASK_CATS.map(([k,l,p,d,c])=>`<div class="tdef" style="--pc:${c}"><b>${l}</b><em>${p}</em><span>${esc(d)}</span></div>`).join('')}</div></details>
   </div>`}
@@ -2162,20 +2170,24 @@ function timeTracker(){const U=ui.tk;U.wk=U.wk||0;const ws=iso(addDays(weekStart
   const tot=TASK_CATS.reduce((a,c)=>a+(Number(L[c[0]])||0),0);
   const label=U.wk===0?'This week':U.wk===-1?'Last week':`w/c ${parseISO(ws).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;
   const hist=[...Array(8)].map((_,i)=>{const k=iso(addDays(weekStart(),(i-7)*7)),l=timeLog()[k]||{};return [k,TASK_CATS.map(c=>Number(l[c[0]])||0)]}),hmax=Math.max(1,...hist.map(([,v])=>v.reduce((a,b)=>a+b,0)));
-  return `<div class="tt">
+  return `<div class="tt">${ttGraph(ws,we,L,tot,label,hist,hmax)}</div><div class="tt tt-sl"><div class="tt-subhead"><b>Log your time</b><span>Slide across as you spend time on each type</span></div>${ttRows(ws,L,tot)}</div>`}
+function ttGraph(ws,we,L,tot,label,hist,hmax){const U=ui.tk;
+  return `
     <div class="tt-head"><div><div class="eyebrow">Time spent</div><h3 style="margin-top:4px">${label}</h3><span>${parseISO(ws).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${we.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
       <div class="tt-tot"><b id="ttTot">${hrs(tot)}</b><span>total</span></div>
       <div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="tt-wk" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="tt-wk" data-n="1" ${U.wk>=0?'disabled style="opacity:.4"':''}>›</button></div></div>
     <div class="tt-split" id="ttSplit">${TASK_CATS.map(c=>`<i style="background:${c[4]};width:${tot?(Number(L[c[0]])||0)/tot*100:0}%"></i>`).join('')}</div>
+    <div class="sect" style="margin-top:14px">Last 8 weeks</div>
+    <div class="tt-hist">${hist.map(([k,v])=>{const t=v.reduce((a,b)=>a+b,0);return `<button type="button" class="tt-col ${k===ws?'on':''}" data-act="tt-go" data-w="${k}"><div class="tt-bar" style="height:${t/hmax*100}%">${v.map((x,i)=>x?`<i style="flex:${x};background:${TASK_CATS[i][4]}"></i>`:'').join('')}</div><b>${t?hrs(t):''}</b><span>${parseISO(k).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></button>`}).join('')}</div>
+    <div class="tt-key">${TASK_CATS.map(c=>`<span><i style="background:${c[4]}"></i>${c[1]}</span>`).join('')}</div>`}
+function ttRows(ws,L,tot){
+  return `
     <div class="tt-rows">${TASK_CATS.map(([k,l,p,,c])=>{const v=Number(L[k])||0;return `<div class="tt-row" style="--pc:${c}">
       <div class="tt-lab"><b>${l}</b><small>${p}</small></div>
       <input type="range" class="tslider" min="0" max="20" step="0.25" value="${v}" data-k="${k}" data-w="${ws}" style="--p:${Math.min(v,20)/20*100}%">
       <div class="tt-val"><b>${hrs(v)}</b><span>${tot?Math.round(v/tot*100)+'%':''}</span></div>
       <div class="tt-q"><button type="button" data-act="tt-add" data-k="${k}" data-w="${ws}" data-n="-0.25">−15m</button><button type="button" data-act="tt-add" data-k="${k}" data-w="${ws}" data-n="0.25">+15m</button><button type="button" data-act="tt-add" data-k="${k}" data-w="${ws}" data-n="1">+1h</button></div>
-    </div>`}).join('')}</div>
-    <div class="sect">Last 8 weeks</div>
-    <div class="tt-hist">${hist.map(([k,v])=>{const t=v.reduce((a,b)=>a+b,0);return `<button type="button" class="tt-col ${k===ws?'on':''}" data-act="tt-go" data-w="${k}"><div class="tt-bar" style="height:${t/hmax*100}%">${v.map((x,i)=>x?`<i style="flex:${x};background:${TASK_CATS[i][4]}"></i>`:'').join('')}</div><b>${t?hrs(t):''}</b><span>${parseISO(k).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></button>`}).join('')}</div>
-  </div>`}
+    </div>`}).join('')}</div>`}
 function ttSet(ws,k,v,live){v=Math.max(0,Math.min(30,Math.round(v*4)/4));const L=timeLog()[ws]=timeLog()[ws]||{};L[k]=v;
   if(live){const row=document.querySelector(`.tslider[data-k="${k}"]`)?.closest('.tt-row');if(row){row.querySelector('.tt-val b').textContent=hrs(v);row.querySelector('.tslider').style.setProperty('--p',Math.min(v,20)/20*100+'%')}
     const tot=TASK_CATS.reduce((a,c)=>a+(Number(L[c[0]])||0),0);$('#ttTot').textContent=hrs(tot);
