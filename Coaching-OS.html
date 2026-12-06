@@ -386,6 +386,20 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 }
 
 /* Payments */
+.an{margin-top:12px}.an-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
+.an-cats button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e9e0d8;border-radius:10px;padding:7px 2px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.an-cats button.on{background:color-mix(in srgb,var(--pc) 20%,transparent);border-color:var(--pc);color:#fff}
+.an-vs{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:800}.an-vs>span:nth-child(2){color:var(--muted);font-weight:600}
+.an-vs{flex-wrap:wrap}.an-vs select{flex:1 1 100%;min-width:0;margin:0;padding:8px 10px;font-size:13px}
+.an-svg{width:100%;height:auto;margin-top:8px;display:block}.an-ax{font-size:9px;fill:var(--muted);font-family:inherit}.an-v{font-size:11px;fill:#fff;font-weight:800;font-family:inherit}
+.an-key{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:4px}.an-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.an-key i.ln{height:2px;background:#fff;vertical-align:3px}
+.an-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.an-stats div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px}
+.an-stats b{display:block;font-family:var(--cond);font-size:20px;font-weight:900}.an-stats span{font-size:10px;color:var(--muted);line-height:1.2;display:block}
+.an-why{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+.an-ins{margin-top:10px;font-size:13px;line-height:1.45;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.3);border-radius:12px;padding:10px 12px;color:#f3e6c8}
+
+.acc-lines>div.two{display:grid;grid-template-columns:1fr 84px 74px;gap:8px;align-items:baseline}.acc-lines>div.two b{text-align:right}.acc-lines>div.two em{font-style:normal;text-align:right;color:var(--muted);font-size:13px;white-space:nowrap}
+.acc-lines>div.colh b,.acc-lines>div.colh em{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}.acc-lines>div.colh{border-top:0;padding-bottom:0}
 .tt-sl{margin-top:12px}.tt-subhead b{display:block;color:#fff;font-size:15px}.tt-subhead span{font-size:12px;color:var(--muted)}.tt-sl .tt-rows{margin-top:12px}
 .tt-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:11px;color:var(--muted)}.tt-key i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .adm-cal{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
@@ -495,7 +509,7 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .bd-table td:first-child{white-space:normal}.bd-table td small{display:block;color:var(--muted);font-size:11px}
 .bd-table tr.tot td{font-weight:900;color:#fff;border-top:2px solid var(--line)}
 #payList{grid-template-columns:minmax(0,1fr)}#payList .row{min-width:0}.pay-row .rname{overflow-wrap:anywhere}
-.pay-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pay-stats b{font-size:clamp(19px,6vw,26px)!important;white-space:nowrap}
+.pay-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pay-stats b{font-size:clamp(16px,5vw,26px)!important;white-space:nowrap}
 .pay-row{gap:10px}.pay-row .rmain{flex:1;min-width:0}.pay-row>:last-child{flex:none}
 .pay-row .rmeta{flex-wrap:wrap}.pay-row .btn.sm{padding-left:12px;padding-right:12px}
 .fam-av>*{width:36px!important;height:36px!important;min-width:36px!important;font-size:12px!important}.fam-av>*:not(:first-child){margin-left:-18px!important}
@@ -1526,7 +1540,7 @@ function promote(ids,date){
 
 /* ---------- PAYMENTS: monthly fees + 1-1s (records only) ---------- */
 const PAY_METHODS=['Cash','Bank transfer','Card','Other'];
-function gbp(n){n=Number(n)||0;return '£'+(Number.isInteger(n)?n:n.toFixed(2))}
+function gbp(n){n=Number(n)||0;return '£'+(Number.isInteger(n)?n.toLocaleString('en-GB'):n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}))}
 function ym(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
 function ymLabel(k){const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1,12).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
 function ymShift(k,n){const [y,m]=k.split('-').map(Number);return ym(new Date(y,m-1+n,1,12))}
@@ -1827,6 +1841,14 @@ function monthRange(k){return [k+'-01',iso(addDays(parseISO(ymShift(k,1)+'-01'),
 function expOcc(e,from,to,capToday=true){const end=[to,e.until||'9999',capToday?iso():'9999'].sort()[0],out=[];
   if(!e.repeat||e.repeat==='none'){if(e.date>=from&&e.date<=end)out.push(e.date);return out}
   let d=parseISO(e.date),n=0;while(n<600){const s=iso(d);if(s>end)break;if(s>=from)out.push(s);d=e.repeat==='weekly'?addDays(d,7):new Date(d.getFullYear(),d.getMonth()+1,Math.min(parseISO(e.date).getDate(),28),12);n++}return out}
+function sumExpected(from,to){const A=acct();
+  let fees=0,k=from.slice(0,7);const per=units().reduce((a,u)=>a+u.fee,0);while(k<=to.slice(0,7)){const mid=k+'-15';if(mid>=from&&mid<=to)fees+=per;k=ymShift(k,1)}
+  let o2o=0;state.oneToOnes.forEach(o=>{if(!o.blockId&&o.date>=from&&o.date<=to)o2o+=Number(o.price)||0});state.o2oBlocks.forEach(b=>{const d=b.bought||b.paidDate;if(d&&d>=from&&d<=to)o2o+=Number(b.price)||0});
+  const other={};A.income.forEach(i=>{if(i.date>=from&&i.date<=to)other[i.cat]=(other[i.cat]||0)+(Number(i.amount)||0)});
+  const exp={};A.expenses.forEach(e=>{const n=expOcc(e,from,to,false).length;if(n)exp[e.cat]=(exp[e.cat]||0)+n*(Number(e.amount)||0)});
+  const otherT=Object.values(other).reduce((a,b)=>a+b,0),rev=fees+o2o+otherT;
+  const direct=Object.entries(exp).filter(([c])=>expCat(c)[2]==='direct').reduce((a,[,v])=>a+v,0),over=Object.entries(exp).filter(([c])=>expCat(c)[2]!=='direct').reduce((a,[,v])=>a+v,0);
+  return {fees,o2o,other,otherT,rev,exp,direct,over,gross:rev-direct,net:rev-direct-over}}
 function sumRange(from,to){const A=acct();
   let fees=0;for(const k of Object.keys(state.payments))for(const p of Object.values(state.payments[k]||{}))if(p&&p.date>=from&&p.date<=to)fees+=Number(p.amount)||0;
   let o2o=0;state.oneToOnes.forEach(o=>{if(!o.blockId&&o.paid){const d=o.paidDate||o.date;if(d>=from&&d<=to)o2o+=Number(o.price)||0}});
@@ -1838,7 +1860,7 @@ function sumRange(from,to){const A=acct();
   return {fees,o2o,other,otherT,rev,exp,direct,over,gross:rev-direct,net:rev-direct-over}}
 function viewMoney(){const M=ui.money;if(!M.month)M.month=ym();if(!feesOn()){ui.tab='home';return viewHome()}
   if(!['income','expenses','profit'].includes(M.tab))M.tab='income';
-  const tabs=`<div class="chips seg">${[['income','Income'],['expenses','Expenses'],['profit','Profit']].map(([k,l])=>`<button type="button" class="chip ${M.tab===k?'on':''}" data-act="money-tab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="chips seg">${[['income','Income'],['expenses','Expenses'],['profit','Expected profit']].map(([k,l])=>`<button type="button" class="chip ${M.tab===k?'on':''}" data-act="money-tab" data-v="${k}">${l}</button>`).join('')}</div>`;
   return M.tab==='expenses'?expensesView(tabs):M.tab==='profit'?profitView(tabs):monthlyView(tabs)+otherIncomeCard()}
 function otherIncomeCard(){const k=ui.money.month,[f,t]=monthRange(k),r=sumRange(f,t),list=acct().income.filter(i=>i.date>=f&&i.date<=t).sort((a,b)=>b.date.localeCompare(a.date));
   return `<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">${ymLabel(k)}</div><h3 style="margin-top:4px">Other income</h3></div><button type="button" class="btn sm" data-act="inc-new">+ Add</button></div>
@@ -1891,28 +1913,32 @@ function profitView(tabs){const M=ui.money;M.pp=M.pp||'month';let from,to,label;
   if(M.pp==='month'){[from,to]=monthRange(M.month);label=ymLabel(M.month)}
   else if(M.pp==='year'){const y=Number(M.month.slice(0,4));from=y+'-01-01';to=y+'-12-31';label=String(y)}
   else{const y=M.ty||taxYearStart();M.ty=y;from=y+'-04-06';to=(y+1)+'-04-05';label=`Tax year ${y}/${String(y+1).slice(2)}`}
-  const r=sumRange(from,to),pct=x=>r.rev?Math.round(x/r.rev*100)+'%':'–';
-  const months=[];if(M.pp!=='month'){let k=from.slice(0,7);while(k<=to.slice(0,7)&&k<=ym()){const [a,b]=monthRange(k),x=sumRange(a<from?from:a,b>to?to:b);months.push([k,x]);k=ymShift(k,1)}}
+  const r=sumExpected(from,to),a=sumRange(from,to),pct=x=>r.rev?Math.round(x/r.rev*100)+'%':'–',past=to<iso(),future=from>iso();
+  const months=[];if(M.pp!=='month'){let k=from.slice(0,7);while(k<=to.slice(0,7)){const [x1,x2]=monthRange(k),f=x1<from?from:x1,t=x2>to?to:x2;if(f<=t&&k+'-15'>=from&&k+'-15'<=to)months.push([k,sumExpected(f,t),sumRange(f,t)]);k=ymShift(k,1)}}
   const mx=Math.max(1,...months.map(([,x])=>Math.max(x.rev,x.direct+x.over)));
-  const line=(l,v,cls='',sub='')=>`<div class="${cls}"><span>${l}${sub?` <small class="muted">${sub}</small>`:''}</span><b>${v<0?'−'+gbp(-v):gbp(v)}</b></div>`;
+  const m=v=>v<0?'−'+gbp(-v):gbp(v);
+  const line=(l,v,av,cls='',sub='')=>`<div class="${cls} two"><span>${l}${sub?` <small class="muted">${sub}</small>`:''}</span><b>${m(v)}</b><em>${future?'':m(av)}</em></div>`;
+  const ex=(c)=>EXP_CATS.filter(x=>(c==='direct')===(x[2]==='direct')&&(r.exp[x[0]]||a.exp[x[0]])).map(([k,l])=>line(l,-(r.exp[k]||0),-(a.exp[k]||0))).join('')||'<div class="two"><span class="muted">None</span><b></b><em></em></div>';
   return `<div class="card">
-    <div class="head"><div><div class="eyebrow">Profit</div><h2 style="margin-top:4px">${label}</h2></div>${M.pp==='month'?monthNav(M.month):M.pp==='year'?`<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-12">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="12">›</button></div>`:`<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="ty-shift" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="ty-shift" data-n="1">›</button></div>`}</div>
+    <div class="head"><div><div class="eyebrow">Expected profit</div><h2 style="margin-top:4px">${label}</h2></div>${M.pp==='month'?monthNav(M.month):M.pp==='year'?`<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="pay-month" data-n="-12">‹</button><button type="button" class="btn ghost sm" data-act="pay-month" data-n="12">›</button></div>`:`<div style="display:flex;gap:6px"><button type="button" class="btn ghost sm" data-act="ty-shift" data-n="-1">‹</button><button type="button" class="btn ghost sm" data-act="ty-shift" data-n="1">›</button></div>`}</div>
     ${tabs}
     <div class="chips" style="margin-top:10px">${[['month','Month'],['year','Calendar year'],['tax','Tax year']].map(([v,l])=>`<button type="button" class="chip ${M.pp===v?'on':''}" data-act="pp" data-v="${v}">${l}</button>`).join('')}</div>
-    <div class="pay-stats"><div><b>${gbp(r.rev)}</b><span>income</span></div><div><b style="color:${r.gross<0?'var(--warn)':'#fff'}">${r.gross<0?'−'+gbp(-r.gross):gbp(r.gross)}</b><span>gross profit</span></div><div><b style="color:${r.net<0?'var(--warn)':'var(--ok)'}">${r.net<0?'−'+gbp(-r.net):gbp(r.net)}</b><span>net profit</span></div></div>
+    <div class="pay-stats"><div><b>${gbp(r.rev)}</b><span>expected income</span></div><div><b style="color:${r.gross<0?'var(--warn)':'#fff'}">${m(r.gross)}</b><span>expected gross</span></div><div><b style="color:${r.net<0?'var(--warn)':'var(--ok)'}">${m(r.net)}</b><span>expected net</span></div></div>
+    ${future?'':`<div class="sub" style="font-size:12px;margin-top:8px">${past?'Actual':'So far'}: ${gbp(a.rev)} in · <b style="color:${a.net<0?'var(--warn)':'var(--ok)'}">${m(a.net)} net profit</b></div>`}
     <div class="acc-lines" style="margin-top:14px">
+      <div class="two colh"><span></span><b>Expected</b><em>${future?'':past?'Actual':'So far'}</em></div>
       <div class="hd"><span>Income</span></div>
-      ${line('Monthly fees',r.fees)}${line('1-1s',r.o2o)}${INC_CATS.map(([c,l])=>r.other[c]?line(l,r.other[c]):'').join('')}
-      ${line('Total income',r.rev,'tot')}
+      ${line('Monthly fees',r.fees,a.fees,'',units().length?`${units().length} payers`:'')}${line('1-1s',r.o2o,a.o2o,'','booked')}${INC_CATS.map(([c,l])=>r.other[c]||a.other[c]?line(l,r.other[c]||0,a.other[c]||0):'').join('')}
+      ${line('Total income',r.rev,a.rev,'tot')}
       <div class="hd"><span>Class costs</span></div>
-      ${EXP_CATS.filter(c=>c[2]==='direct'&&r.exp[c[0]]).map(([c,l])=>line(l,-r.exp[c])).join('')||'<div><span class="muted">None</span><b></b></div>'}
-      ${line('Gross profit',r.gross,'tot',pct(r.gross)+' of income')}
+      ${ex('direct')}
+      ${line('Gross profit',r.gross,a.gross,'tot',pct(r.gross))}
       <div class="hd"><span>Overheads</span></div>
-      ${EXP_CATS.filter(c=>c[2]!=='direct'&&r.exp[c[0]]).map(([c,l])=>line(l,-r.exp[c])).join('')||'<div><span class="muted">None</span><b></b></div>'}
-      ${line('Net profit',r.net,'tot big',pct(r.net)+' of income')}
+      ${ex('over')}
+      ${line('Net profit',r.net,a.net,'tot big',pct(r.net))}
     </div>
-    ${months.length?`<div class="sect">Month by month</div><div class="pm-chart">${months.map(([k,x])=>`<div class="pm-row"><span>${ymLabel(k).slice(0,3)}</span><div class="pm-bars"><i class="in" style="width:${x.rev/mx*100}%"></i><i class="out" style="width:${(x.direct+x.over)/mx*100}%"></i></div><b style="color:${x.net<0?'var(--warn)':'var(--ok)'}">${x.net<0?'−'+gbp(-x.net):gbp(x.net)}</b></div>`).join('')}</div><div class="pm-key"><span><i class="in"></i>Income</span><span><i class="out"></i>Expenses</span><span>Net profit →</span></div>`:''}
-    <div class="sub" style="font-size:12px;margin-top:14px;line-height:1.45">Gross profit = income minus class costs (hall hire, coaches, grading costs, equipment, merch stock). Net profit = gross profit minus overheads. Repeating expenses count up to today. These are your own records, not tax advice: profit here is before tax.</div>
+    ${months.length?`<div class="sect">Month by month · expected</div><div class="pm-chart">${months.map(([k,x])=>`<div class="pm-row"><span>${ymLabel(k).slice(0,3)}</span><div class="pm-bars"><i class="in" style="width:${x.rev/mx*100}%"></i><i class="out" style="width:${(x.direct+x.over)/mx*100}%"></i></div><b style="color:${x.net<0?'var(--warn)':'var(--ok)'}">${x.net<0?'−'+gbp(-x.net):gbp(x.net)}</b></div>`).join('')}</div><div class="pm-key"><span><i class="in"></i>Income</span><span><i class="out"></i>Expenses</span><span>Net profit →</span></div>`:''}
+    <div class="sub" style="font-size:12px;margin-top:14px;line-height:1.45">Gross profit = income minus class costs (hall hire, coaches, grading costs, equipment, merch stock). Net profit = gross profit minus overheads. Expected = everyone's monthly fee, 1-1s booked, income you've added, and every expense due in the period (repeating ones included). So far / Actual = payments you've marked and expenses up to today. Your own records, not tax advice – profit here is before tax.</div>
   </div>`}
 
 /* ---------- MEDALS (per class; win it 3 times to keep it, then everyone resets) ---------- */
@@ -2170,7 +2196,60 @@ function timeTracker(){const U=ui.tk;U.wk=U.wk||0;const ws=iso(addDays(weekStart
   const tot=TASK_CATS.reduce((a,c)=>a+(Number(L[c[0]])||0),0);
   const label=U.wk===0?'This week':U.wk===-1?'Last week':`w/c ${parseISO(ws).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;
   const hist=[...Array(8)].map((_,i)=>{const k=iso(addDays(weekStart(),(i-7)*7)),l=timeLog()[k]||{};return [k,TASK_CATS.map(c=>Number(l[c[0]])||0)]}),hmax=Math.max(1,...hist.map(([,v])=>v.reduce((a,b)=>a+b,0)));
-  return `<div class="tt">${ttGraph(ws,we,L,tot,label,hist,hmax)}</div><div class="tt tt-sl"><div class="tt-subhead"><b>Log your time</b><span>Slide across as you spend time on each type</span></div>${ttRows(ws,L,tot)}</div>`}
+  return `<div class="tt">${ttGraph(ws,we,L,tot,label,hist,hmax)}</div>${adminAnalytics()}<div class="tt tt-sl"><div class="tt-subhead"><b>Log your time</b><span>Slide across as you spend time on each type</span></div>${ttRows(ws,L,tot)}</div>`}
+/* admin analytics: hours per type vs results */
+const AN_METRICS=[['students','Active students'],['advanced','Advanced students (blue+)'],['chores','Box ticking + firefighting hours'],['attRate','Attendance per student'],['newStu','New students'],['leads','New leads'],['joinedLeads','Leads joined'],['att','Attendances'],['trials','Free trials'],['income','Fees received']];
+const AN_DEFAULT={business:'students',system:'chores',fun:'advanced',box:'attRate',fire:'students'};
+const AN_CUMUL=new Set(['students','advanced']),AN_LOWER=new Set(['chores']);
+const AN_WHY={business:'Business building should grow student numbers.',system:'Good systems should cut the time you lose to box ticking and firefighting – lower is better.',fun:'Fun work (coaching quality, student improvement) should grow your advanced students – blue belt and above.',box:'Looking after parents and students should keep them coming – attendance per student.',fire:'Firefighting is about staying stable – keep an eye that students hold steady when things go wrong.'};
+function beltAt(s,d){const g=state.gradings.filter(x=>x.studentId===s.id&&x.date>d).sort((a,b)=>a.date.localeCompare(b.date));return g.length?(g[0].from|0):(s.belt|0)}
+function weekMetric(ws,k){const we=iso(addDays(parseISO(ws),6)),S=state.students;
+  switch(k){case 'students':return S.filter(s=>s.active&&!s.trial&&(!s.joined||s.joined<=we)).length;
+    case 'newStu':return S.filter(s=>!s.trial&&s.joined&&s.joined>=ws&&s.joined<=we).length;
+    case 'advanced':return S.filter(s=>s.active&&!s.trial&&!s.ninja&&(!s.joined||s.joined<=we)&&beltAt(s,we)>=5).length;
+    case 'chores':{const l=timeLog()[ws]||{};return (Number(l.box)||0)+(Number(l.fire)||0)}
+    case 'attRate':{const a=weekMetric(ws,'att'),n=weekMetric(ws,'students');return n?Math.round(a/n*100)/100:0}
+    case 'trials':return S.filter(s=>s.trial&&s.joined&&s.joined>=ws&&s.joined<=we).length;
+    case 'leads':return ((state.marketing||{}).leads||[]).filter(l=>l.date>=ws&&l.date<=we).length;
+    case 'joinedLeads':return ((state.marketing||{}).leads||[]).filter(l=>l.date>=ws&&l.date<=we&&l.stage==='joined').length;
+    case 'att':return Object.entries(state.attendance).reduce((a,[key,v])=>{const d=key.split('|')[0];return a+(d>=ws&&d<=we?(v||[]).length:0)},0);
+    case 'income':{let t=0;for(const m of Object.values(state.payments||{}))for(const p of Object.values(m||{}))if(p&&p.date>=ws&&p.date<=we)t+=Number(p.amount)||0;return t}}return 0}
+function corr(xs,ys){const n=xs.length;if(n<3)return null;const mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sx+=(xs[i]-mx)**2;sy+=(ys[i]-my)**2}return sx&&sy?sxy/Math.sqrt(sx*sy):null}
+function adminAnalytics(){const U=ui.tk;U.an=U.an||'business';U.anM=U.anM||{};const cat=tcat(U.an),mk=U.anM[U.an]||AN_DEFAULT[U.an],ml=AN_METRICS.find(m=>m[0]===mk)[1],money=mk==='income';
+  const W=[...Array(12)].map((_,i)=>iso(addDays(weekStart(),(i-11)*7))),H=W.map(w=>Number((timeLog()[w]||{})[U.an])||0),V=W.map(w=>weekMetric(w,mk));
+  const logged=H.filter(x=>x>0).length,hmax=Math.max(1,...H),vmin=Math.min(...V),vmax=Math.max(...V),vr=vmax-vmin||1,lo=vmin-(AN_CUMUL.has(mk)?vr*.3:0),hi=vmax+vr*.1;
+  const w=320,ht=150,pad=24,bw=(w-pad)/12;
+  const yv=v=>ht-8-((v-(AN_CUMUL.has(mk)?lo:0))/((AN_CUMUL.has(mk)?hi-lo:Math.max(1,hi))||1))*(ht-28);
+  const pts=V.map((v,i)=>[pad+bw*i+bw/2,yv(v)]);
+  // summary
+  const lower=AN_LOWER.has(mk),tot=H.reduce((a,b)=>a+b,0),avg=tot/12,c=corr(H,AN_CUMUL.has(mk)?V.map((v,i)=>i?v-V[i-1]:0):V);
+  const half=H.map((h,i)=>[h,AN_CUMUL.has(mk)?(i?V[i]-V[i-1]:0):V[i]]),hiW=half.filter(([h])=>h>=Math.max(1,avg)),loW=half.filter(([h])=>h<Math.max(1,avg));
+  const mean=a=>a.length?a.reduce((s,[,v])=>s+v,0)/a.length:0,fmtv=v=>money?gbp(Math.round(v)):mk==='chores'?hrs(v):(Math.round(v*10)/10);
+  const change=V[11]-V[0];
+  let insight='';
+  if(logged<3)insight=`Log your ${cat[1].toLowerCase()} hours for a few weeks and this will show whether more time here goes with more ${ml.toLowerCase()}.`;
+  else{const what=AN_CUMUL.has(mk)?`${ml.toLowerCase()} changed by ${fmtv(mean(hiW))} a week`:`${ml.toLowerCase()} averaged ${fmtv(mean(hiW))}`,other=AN_CUMUL.has(mk)?`${fmtv(mean(loW))} a week`:fmtv(mean(loW));
+    insight=hiW.length&&loW.length?`In weeks with ${hrs(Math.max(1,avg))}+ of ${cat[1].toLowerCase()}, ${what} – vs ${other} in lighter weeks.`:'';
+    if(c!=null)insight+=` ${(()=>{const cc=lower?-c:c;return Math.abs(cc)<.2?'No clear link yet.':cc>0?(cc>.5?'Strong link: more hours, better results.':'Some link: more hours tends to go with better results.'):'More hours isn’t lining up with better results yet.'})()}`}
+  return `<div class="tt an">
+    <div class="tt-subhead"><b>Analytics</b><span>Time spent vs results, last 12 weeks</span></div>
+    <div class="an-cats">${TASK_CATS.map(([k,l,,,c])=>`<button type="button" class="${U.an===k?'on':''}" data-act="an-cat" data-v="${k}" style="--pc:${c}">${l.replace(' building','')}</button>`).join('')}</div>
+    <div class="an-vs"><span style="color:${cat[4]}">■ ${cat[1]} hours</span><span>vs</span><select id="anMetric">${AN_METRICS.filter(m=>m[0]!=='income'||feesOn()).map(([k,l])=>`<option value="${k}" ${k===mk?'selected':''}>${l}</option>`).join('')}</select></div>
+    <svg viewBox="0 0 ${w} ${ht+18}" class="an-svg">
+      ${[0,.5,1].map(f=>`<line x1="${pad}" x2="${w}" y1="${ht-8-f*(ht-28)}" y2="${ht-8-f*(ht-28)}" stroke="rgba(255,255,255,.06)"/>`).join('')}
+      <text x="0" y="${ht-8-(ht-28)+4}" class="an-ax" fill="${cat[4]}">${hrs(hmax)}</text><text x="0" y="${ht-6}" class="an-ax">0</text>
+      ${H.map((h,i)=>`<rect x="${pad+bw*i+bw*.18}" y="${ht-8-h/hmax*(ht-28)}" width="${bw*.64}" height="${Math.max(h?2:0,h/hmax*(ht-28))}" rx="3" fill="${cat[4]}" opacity="${i===11?1:.7}"/>`).join('')}
+      <polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+      ${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===11?4:2.6}" fill="#fff"/>`).join('')}
+      <text x="${pts[11][0]}" y="${pts[11][1]-8}" text-anchor="end" class="an-v">${money?gbp(V[11]):mk==='chores'?hrs(V[11]):V[11]}</text>
+      ${W.map((wk,i)=>i%2===1?`<text x="${pad+bw*i+bw/2}" y="${ht+12}" text-anchor="middle" class="an-ax">${parseISO(wk).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</text>`:'').join('')}
+    </svg>
+    <div class="an-key"><span><i style="background:${cat[4]}"></i>${cat[1]} hours</span><span><i class="ln"></i>${ml}${lower?' (lower is better)':''}</span></div>
+    <div class="an-why">${AN_WHY[U.an]}</div>
+    <div class="an-stats"><div><b>${hrs(tot)}</b><span>${cat[1].toLowerCase()} · 12 wks</span></div><div><b>${hrs(avg)}</b><span>a week on average</span></div><div><b style="color:${(lower?-change:change)>0?'var(--ok)':(lower?-change:change)<0?'var(--warn)':'#fff'}">${change>0?'+':change<0&&mk==='chores'?'−':''}${money?gbp(change):mk==='chores'?hrs(Math.abs(change)):Math.round(change*100)/100}</b><span>${ml.toLowerCase()} ${AN_CUMUL.has(mk)?'change':'(last vs first wk)'}</span></div></div>
+    ${insight?`<div class="an-ins">💡 ${insight}</div>`:''}
+  </div>`}
+
 function ttGraph(ws,we,L,tot,label,hist,hmax){const U=ui.tk;
   return `
     <div class="tt-head"><div><div class="eyebrow">Time spent</div><h3 style="margin-top:4px">${label}</h3><span>${parseISO(ws).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${we.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
@@ -2193,6 +2272,7 @@ function ttSet(ws,k,v,live){v=Math.max(0,Math.min(30,Math.round(v*4)/4));const L
     const tot=TASK_CATS.reduce((a,c)=>a+(Number(L[c[0]])||0),0);$('#ttTot').textContent=hrs(tot);
     document.querySelectorAll('.tt-row').forEach((r,i)=>{const x=Number(L[TASK_CATS[i][0]])||0;r.querySelector('.tt-val span').textContent=tot?Math.round(x/tot*100)+'%':''});
     $('#ttSplit').innerHTML=TASK_CATS.map(c=>`<i style="background:${c[4]};width:${tot?(Number(L[c[0]])||0)/tot*100:0}%"></i>`).join('')}}
+document.addEventListener('change',e=>{if(e.target.id==='anMetric'){ui.tk.anM=ui.tk.anM||{};ui.tk.anM[ui.tk.an]=e.target.value;render()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('tslider'))ttSet(t.dataset.w,t.dataset.k,Number(t.value),true)});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('tslider')){ttSet(t.dataset.w,t.dataset.k,Number(t.value),false);save();render()}});
 
@@ -2843,6 +2923,7 @@ document.addEventListener('click',async e=>{
     case 'send-open':closeDrawer();openSend();break;
     case 'send-go':sendGo(el.dataset.m,el.dataset.s||null);break;
     case 'send-scope':openSend(el.dataset.v);break;
+    case 'an-cat':ui.tk.an=el.dataset.v;render();break;
     case 'tt-wk':ui.tk.wk=Math.min(0,(ui.tk.wk||0)+Number(el.dataset.n));render();break;
     case 'tt-go':ui.tk.wk=Math.round((parseISO(el.dataset.w)-weekStart())/(7*864e5));render();break;
     case 'tt-add':{const L=timeLog()[el.dataset.w]||{};ttSet(el.dataset.w,el.dataset.k,(Number(L[el.dataset.k])||0)+Number(el.dataset.n),false);save();render();break}
