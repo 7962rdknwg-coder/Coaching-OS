@@ -386,6 +386,86 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 }
 
 /* Payments */
+
+/* ===== Marketing game ===== */
+.g-editbtn{float:right;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#ffb38a;border-radius:10px;padding:3px 10px;font:inherit;font-size:11px;font-weight:900;cursor:pointer;text-transform:uppercase}
+.g-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}@media(min-width:620px){.g-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.g-tile{position:relative}
+.g-tap{width:100%;display:grid;grid-template-columns:44px 1fr;column-gap:10px;row-gap:4px;align-items:center;text-align:left;padding:12px;border-radius:18px;border:1px solid rgba(255,107,44,.35);
+  background:linear-gradient(160deg,rgba(255,107,44,.18),rgba(0,0,0,.3));color:#fff;font:inherit;cursor:pointer;transition:transform .08s;min-height:96px}
+.g-tap:active{transform:scale(.96)}.g-tile.done .g-tap{border-color:rgba(94,242,164,.55);background:linear-gradient(160deg,rgba(94,242,164,.14),rgba(0,0,0,.3))}
+.g-ring{position:relative;width:44px;height:44px}.g-ring svg{width:44px;height:44px}.g-ring em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:20px}
+.g-n{font-family:var(--cond);font-size:34px;font-weight:900;line-height:.95}.g-nm{grid-column:1/-1;font-size:13px;font-weight:800;line-height:1.15;margin-top:4px}.g-tap small{grid-column:1/-1;font-size:10px;color:var(--muted);padding-right:28px;line-height:1.3}
+.g-plus{position:absolute;top:8px;right:10px;font-style:normal;font-size:11px;font-weight:900;color:#ffd23f;background:rgba(0,0,0,.35);border-radius:8px;padding:2px 6px}
+.g-minus{position:absolute;bottom:8px;right:8px;width:24px;height:24px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--muted);font-weight:900;cursor:pointer;line-height:1}
+.g-tile.bump .g-n{animation:gbump .35s}@keyframes gbump{40%{transform:scale(1.35);color:#ffd23f}}
+.g-edit{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--panel2)}.g-edit label{font-size:11px;font-weight:800;color:var(--muted)}
+
+.game-page{position:relative}
+.game-page .card{border-color:rgba(255,107,44,.25)}
+.g-hud{position:relative;overflow:hidden;border-radius:26px;padding:16px;margin-bottom:14px;border:1px solid rgba(255,107,44,.45);
+  background:radial-gradient(500px 200px at 100% 0%,rgba(255,107,44,.28),transparent 60%),radial-gradient(400px 200px at 0% 100%,rgba(111,184,255,.18),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),#120b08;
+  box-shadow:0 20px 60px -30px rgba(255,107,44,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.g-top{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.g-who{min-width:0}
+.g-belt{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;background:rgba(0,0,0,.35);border:2px solid var(--bc);box-shadow:0 0 24px -4px var(--bc);position:relative}
+.g-knot{position:relative;width:52px;height:14px;background:var(--bc);border-radius:3px;margin-top:-10px}
+.g-knot i{position:absolute;top:8px;width:9px;height:22px;background:var(--bc);border-radius:2px}.g-knot i:first-child{left:15px;transform:rotate(14deg)}.g-knot i:last-child{right:15px;transform:rotate(-14deg)}
+.g-belt span{position:absolute;bottom:5px;font-family:var(--cond);font-weight:900;font-size:12px;letter-spacing:.08em;color:#fff}
+.g-rank{font-family:var(--cond);font-size:26px;font-weight:900;text-transform:uppercase;line-height:1;color:#fff;text-shadow:0 0 18px rgba(255,107,44,.5)}
+.g-title{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#ffb38a;margin-top:3px}
+.g-xpbar{height:12px;border-radius:7px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.g-xpbar i{display:block;height:100%;border-radius:7px;transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(255,107,44,.8)}
+.g-xptxt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:11px;margin-top:4px}.g-xptxt b,.g-xptxt span{white-space:nowrap}.g-xptxt b{color:#fff}.g-xptxt span{color:var(--muted)}
+.g-flame{filter:grayscale(1);opacity:.6}
+.g-flame.lit{filter:none;opacity:1;border-color:rgba(255,178,61,.5);animation:gpulse 2s infinite}
+.g-flame b{display:block;font-family:var(--cond);font-size:22px;font-weight:900}.g-flame span{font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+@keyframes gpulse{0%,100%{box-shadow:0 0 0 rgba(255,178,61,0)}50%{box-shadow:0 0 18px rgba(255,178,61,.45)}}
+.g-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.g-row3>div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:8px}
+.g-row3 b{display:block;font-family:var(--cond);font-size:20px;font-weight:900;color:#fff}.g-row3 span{font-size:10px;color:var(--muted);font-weight:700}
+.g-sect{margin-top:14px;font-family:var(--cond);font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff}.g-sect small{font-family:inherit;font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:700;margin-left:6px}
+.g-moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.g-moves button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1px solid rgba(255,107,44,.35);background:linear-gradient(180deg,rgba(255,107,44,.16),rgba(255,107,44,.04));color:#fff;font:inherit;cursor:pointer;transition:transform .1s}
+.g-moves button:active{transform:scale(.94)}.g-moves em{font-style:normal;font-size:22px}.g-moves b{font-size:11px;line-height:1.15;text-align:center}.g-moves span{font-size:10px;font-weight:900;color:#ffd23f}
+.g-seg{margin-left:auto;display:inline-flex;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:99px;padding:2px}.g-seg button{border:0;background:none;color:var(--muted);font-weight:800;font-size:12px;font-family:inherit;padding:5px 12px;border-radius:99px}.g-seg button.on{background:#ff6b2c;color:#fff}
+.g-act{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px}
+.g-bars{display:flex;align-items:stretch;gap:5px;height:130px}.g-bars button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:none;padding:0;color:var(--muted);min-width:0}
+.g-trk{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0}.g-bars i{display:block;width:100%;max-width:30px;border-radius:6px 6px 2px 2px;background:rgba(255,107,44,.35)}.g-bars button.sel i{background:linear-gradient(180deg,#ffb36b,#ff6b2c)}.g-bars button.pb i{box-shadow:0 0 0 2px #ffd23f inset}
+.g-bars em{font-style:normal;font-size:9px;font-weight:800;margin-bottom:3px;white-space:nowrap}.g-bars span{font-size:9px;margin-top:4px;white-space:nowrap}.g-bars button.sel span,.g-bars button.sel em{color:#fff}
+.g-acthead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 6px;padding-top:10px;border-top:1px solid var(--line)}.g-acthead b{font-size:15px}.g-acthead small{display:block;font-size:11px;color:var(--muted)}
+.g-pb{background:#ffd23f;color:#1a1200;font-weight:900;font-size:11px;padding:4px 8px;border-radius:99px;white-space:nowrap}.g-pbtxt{font-size:10px;color:var(--muted);text-align:right}.g-pbtxt b{display:block;font-size:12px;color:#fff}
+.g-actrows{display:grid;gap:1px;margin-bottom:8px}.g-actrows div{display:grid;grid-template-columns:1fr auto 64px;gap:8px;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}.g-actrows b{font-size:14px;text-align:right}.g-actrows i{font-style:normal;font-size:10px;text-align:right;color:var(--muted)}.g-actrows i.up{color:#5ef2a4}.g-actrows i.dn{color:#ff8a7a}
+.g-total{text-align:center;padding:4px 0 6px}.g-total small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}.g-total b{display:block;font-family:var(--cond);font-size:58px;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}.g-total span{font-size:11px;color:var(--muted)}
+.g-total{position:relative}.g-total .g-editbtn{display:block;margin:8px auto 0}
+.g-rh{font-size:15px;margin:18px 0 6px}.g-rnote{font-size:12px;color:var(--muted);margin:4px 0 6px}.g-rnote b{color:#fff}
+.g-rl{display:grid;grid-template-columns:1fr 84px 78px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.g-rl b{font-size:12px;text-align:right;color:#ffb36b}
+.g-rc{grid-template-columns:1fr 1fr;row-gap:6px}.g-rc>span:first-child{grid-column:1/-1}.g-rc small{color:var(--muted)}.g-rc b{grid-column:1/-1;text-align:left}
+.g-fx{grid-column:1/-1;display:grid;grid-template-columns:1fr 110px;gap:4px 8px;align-items:center;font-size:12px;font-weight:700;color:#ffb36b}.g-fx small{grid-column:1/-1;font-size:10px;color:var(--muted);font-weight:500}.g-fx input::placeholder{color:#ffb36b;opacity:.8}
+.g-in{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}.g-in input{width:100%;padding:6px 8px;text-align:center}.g-in em{font-style:normal}
+.g-quests{display:grid;gap:6px;margin-top:8px}
+.g-q{position:relative;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.g-q.done{border-color:rgba(94,242,164,.5);background:rgba(94,242,164,.08)}
+.g-qtop{display:flex;justify-content:space-between;gap:8px}.g-qtop b{font-size:13px;color:#fff}.g-qtop span{font-size:11px;font-weight:900;color:#ffd23f;white-space:nowrap}
+.g-q small{font-size:11px;color:var(--muted)}.g-qbar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden;margin-right:40px}.g-qbar i{display:block;height:100%;background:linear-gradient(90deg,#ff6b2c,#ffd23f)}
+.g-q.done .g-qbar i{background:var(--ok)}.g-q em{position:absolute;right:12px;bottom:6px;font-style:normal;font-size:11px;font-weight:900;color:var(--muted)}
+.g-more{margin-top:12px}.g-more summary{cursor:pointer;font-size:12px;font-weight:800;color:#ffb38a;list-style:none}.g-more summary::-webkit-details-marker{display:none}
+.g-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:10px}
+.g-badges>div{text-align:center;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);filter:grayscale(1);opacity:.45}
+.g-badges>div.on{filter:none;opacity:1;border-color:rgba(255,210,63,.55);background:rgba(255,210,63,.08);box-shadow:0 0 14px -6px #ffd23f}
+.g-badges em{display:block;font-style:normal;font-size:24px}.g-badges b{display:block;font-size:11px;color:#fff}.g-badges small{display:block;font-size:9px;color:var(--muted);line-height:1.2}
+.g-table,.g-feed{margin-top:10px;display:grid;gap:4px;font-size:12px}.g-table>div,.g-feed>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.g-table b,.g-feed b{color:#ffd23f;white-space:nowrap}.g-feed small{color:var(--muted);white-space:nowrap}.g-feed span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-float{position:fixed;left:50%;top:38%;transform:translate(-50%,0);z-index:400;font-family:var(--cond);font-size:34px;font-weight:900;color:#ffd23f;text-shadow:0 0 20px rgba(255,107,44,.9),0 2px 0 #000;pointer-events:none;animation:gfloat 1.5s ease-out forwards}
+@keyframes gfloat{0%{opacity:0;transform:translate(-50%,20px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+.g-confetti{position:fixed;inset:0;z-index:390;pointer-events:none;overflow:hidden}.g-confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:gfall linear forwards}
+@keyframes gfall{to{top:110%;transform:rotate(720deg) translateX(40px)}}
+.g-levelup{position:fixed;inset:0;z-index:410;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.g-levelup>div{text-align:center;padding:26px 34px;border-radius:26px;background:#140b07;border:2px solid #ff6b2c;box-shadow:0 0 60px rgba(255,107,44,.6);animation:gpop .5s cubic-bezier(.2,1.6,.4,1)}
+.g-levelup span{display:block;font-family:var(--cond);font-size:16px;font-weight:900;letter-spacing:.3em;color:#ffd23f}.g-levelup i{display:block;width:120px;height:16px;border-radius:4px;margin:14px auto}
+.g-levelup b{display:block;font-family:var(--cond);font-size:34px;font-weight:900;text-transform:uppercase}.g-levelup em{display:block;font-style:normal;color:#ffb38a;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-top:4px}
+@keyframes gpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+
 .an{margin-top:12px}.an-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
 .an-cats button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e9e0d8;border-radius:10px;padding:7px 2px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .an-cats button.on{background:color-mix(in srgb,var(--pc) 20%,transparent);border-color:var(--pc);color:#fff}
@@ -1997,10 +2077,175 @@ function kindOf(m){return m.kind==='gen'?'gen':'magnet'}
 function stage(k){return LEAD_STAGES.find(s=>s[0]===k)||LEAD_STAGES[0]}
 function magById(id){return mkt().magnets.find(m=>m.id===id)}
 function leadsFor(mid){return mkt().leads.filter(l=>l.magnetId===mid)}
+/* ---------- MARKETING GAME: XP, belts, streaks, quests, badges ---------- */
+const G_BELTS=[0,150,400,800,1400,2200,3200,4500,6000,8000];
+const G_RANK=['White belt','Red belt','Yellow belt','Orange belt','Green belt','Blue belt','Brown belt I','Brown belt II','Brown belt III','Black belt'];
+const G_TITLE=['Fresh recruit','Street team','Flyer fighter','Lead hunter','Trial master','Closer','Dojo builder','Growth sensei','Marketing master','Grand master'];
+const LEAD_XP={new:10,contacted:15,trial:25,trialled:25,joined:100};
+const SCH_XP={contacted:20,meeting:40,proposal:60,agreed:500,running:250};
+const G_ONEIN={leaflets:[800,4,'m'],schools:[10,1,'c'],insta:[50,1,'m'],fb:[50,1,'m'],banner:[4,1,'m'],referral:[10,1,'m'],schrel:[100,1,'c']};
+const G_COUNTERS=[{id:'leaflets',em:'📄',name:'Leaflets handed out',step:10,xp:5,period:'week',target:100},{id:'schools',em:'🏫',name:'Schools approached',step:1,xp:20,period:'month',target:4},
+  {id:'insta',em:'📸',name:'Instagram posts',step:1,xp:10,period:'week',target:3},{id:'fb',em:'👍',name:'Facebook posts',step:1,xp:10,period:'week',target:3},
+  {id:'banner',em:'🚩',name:'Banners up',step:1,xp:20,period:'month',target:2},{id:'referral',em:'🗣️',name:'Referrals asked',step:1,xp:5,period:'week',target:5},{id:'schrel',em:'🤝',name:'School check-ins',step:1,xp:5,period:'month',target:4}];
+function gRates(){const G=game();G.rates=G.rates||{fee:35,months:6,club:2000,lead:{new:20,contacted:30,trial:50,trialled:60,joined:100},sch:{contacted:5,meeting:20,proposal:40,agreed:100,running:100}};return G.rates}
+function gMemberVal(){const R=gRates();return Math.round((+R.fee||0)*(+R.months||0))}
+function gTapInit(c){if(c.pct==null){const d=G_ONEIN[c.id];if(d){c.pct=+((c.step||1)*d[1]/d[0]*100).toFixed(2);c.of=d[2]}else if(c.per){c.pct=+((c.step||1)*(c.gets||0)/c.per*100).toFixed(2)}else c.pct=5;c.of=c.of||'m'}return c}
+function gTapRev(c){gTapInit(c);return c.rev!=null&&c.rev!==''?+c.rev||0:(c.of==='c'?(+gRates().club||0):gMemberVal())}
+function gTapXp(c){gTapInit(c);return Math.max(0,Math.round(gTapRev(c)*(+c.pct||0)/100))}
+function gStageXp(kind,st){const R=gRates(),P=kind==='lead'?R.lead:R.sch,order=kind==='lead'?['new','contacted','trial','trialled','joined']:['contacted','meeting','proposal','agreed','running'],i=order.indexOf(st);if(i<0)return 0;
+  const prev=i?Math.max(...order.slice(0,i).map(s=>+P[s]||0)):0,cur=Math.max(prev,+P[st]||0),v=kind==='lead'?gMemberVal():(+R.club||0);return Math.round((cur-prev)/100*v)}
+function gXp(k){const p=k.split(':');if(p[0]==='lead')return gStageXp('lead',p[2]);if(p[0]==='sch')return gStageXp('sch',p[2]);if(p[0]==='tally'){const c=gCounters().find(x=>x.id===p[1]);return c?gTapXp(c):null}if(p[0]==='quest'||p[0]==='target'||p[0]==='mag')return 0;return null}
+function gRescore(){const G=game();G.log.forEach(e=>{const x=gXp(e.k||'');if(x!==null)e.xp=x})}
+function gCounters(){const G=game();if(!G.counters)G.counters=structuredClone(G_COUNTERS);if(!G.v2){G.v2=1;if(!G.counters.some(c=>c.id==='schrel'))G.counters.push(structuredClone(G_COUNTERS.find(c=>c.id==='schrel')))}G.tally=G.tally||{};return G.counters}
+function gPeriodKey(p,d=new Date()){return p==='month'?ym(d):iso(weekStart(d))}
+function gCount(c,period){const T=game().tally[c.id]||{};const from=period==='all'?'0000':period==='month'?ym()+'-01':iso(weekStart());return Object.entries(T).filter(([d])=>d>=from).reduce((a,[,n])=>a+n,0)}
+function gTap(id,dir){const c=gCounters().find(x=>x.id===id);if(!c)return;const G=game(),T=G.tally[id]=G.tally[id]||{},d=iso();
+  if(dir<0){if(!(T[d]>0)){toast('Nothing to undo today');return}T[d]=Math.max(0,T[d]-c.step);let i=-1;G.log.forEach((e,j)=>{if(e.k.startsWith(`tally:${id}:${d}:`))i=j});if(i>=0){delete G.keys[G.log[i].k];G.log.splice(i,1)}save();render();toast('Undone');return}
+  T[d]=(T[d]||0)+c.step;const n=G.log.filter(e=>e.k.startsWith(`tally:${id}:${d}:`)).length,todayXp=n*c.xp;
+  gAward(`tally:${id}:${d}:${n}:${Date.now()}`,0,`${c.em} ${c.name} +${c.step}`);
+  const pk=gPeriodKey(c.period);if(c.target&&gCount(c,c.period)>=c.target&&!G.keys[`target:${id}:${pk}`])setTimeout(()=>{gAward(`target:${id}:${pk}`,0,`🎯 ${c.name}: ${c.period==='month'?'monthly':'weekly'} target hit`);gConfetti();save();render()},600);
+  save();render();setTimeout(()=>{const el=document.querySelector(`.g-tile[data-id="${id}"]`);if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}},0)}
+
+function gRateTable(){const R=gRates(),mv=gMemberVal(),L=[['new','New lead'],['contacted','Contacted'],['trial','Trial booked'],['trialled','Trial done'],['joined','Joined 🏆']],S=[['contacted','School contacted'],['meeting','Meeting'],['proposal','Proposal sent'],['agreed','Club secured 🏫'],['running','Club running']];
+  return `<div class="g-table"><div><span><b>A member is worth</b></span><b>${mv.toLocaleString('en-GB')} XP</b></div><div><span><b>A school club is worth</b></span><b>${(+R.club||0).toLocaleString('en-GB')} XP</b></div>
+  ${L.map(([k,n])=>`<div><span>${n}</span><b>+${gStageXp('lead',k).toLocaleString('en-GB')}</b></div>`).join('')}${S.map(([k,n])=>`<div><span>${n}</span><b>+${gStageXp('sch',k).toLocaleString('en-GB')}</b></div>`).join('')}
+  ${gCounters().map(c=>`<div><span>${c.em} ${esc(c.name)} (per +${c.step})</span><b>+${gTapXp(c)}</b></div>`).join('')}<div><span>Quests and targets</span><b>🎯 no XP – just goals</b></div></div>`}
+function gRatesSheet(){const R=gRates(),C=gCounters();C.forEach(gTapInit);
+  const pct=(o,k,n)=>`<label class="g-rl"><span>${n}</span><span class="g-in"><input type="number" min="0" max="100" data-gr="${o}" data-k="${k}" value="${R[o][k]}"><em>%</em></span><b data-xp="${o}:${k}"></b></label>`;
+  openSheet(`<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Marketing game</div><h2 style="font-size:26px">Set XP rates</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="sub" style="font-size:13px">XP is your best guess at the £ each action is worth. Put in your own numbers and every XP total updates – including the past.</div>
+  <h3 class="g-rh">What's a new member worth?</h3>
+  <div class="grid2"><label>Monthly fee £<input type="number" min="0" data-gr="fee" value="${R.fee}"></label><label>Months they stay<input type="number" min="0" data-gr="months" value="${R.months}"></label></div>
+  <div class="g-rnote">= <b id="grMv"></b> XP per member</div>
+  <h3 class="g-rh">What's a school club worth?</h3>
+  <label>Club value £ (e.g. kids × fee × terms)<input type="number" min="0" data-gr="club" value="${R.club}"></label>
+  <h3 class="g-rh">Leads – % who end up joining</h3><div class="g-rnote">XP for each step = the jump in chance × member value</div>
+  ${pct('lead','new','New lead')}${pct('lead','contacted','Contacted')}${pct('lead','trial','Trial booked')}${pct('lead','trialled','Trial done')}${pct('lead','joined','Joined')}
+  <h3 class="g-rh">Schools – % chance of a club</h3>
+  ${pct('sch','contacted','Contacted')}${pct('sch','meeting','Meeting')}${pct('sch','proposal','Proposal sent')}${pct('sch','agreed','Club secured')}
+  <h3 class="g-rh">Tally counters</h3><div class="g-rnote"><b>Revenue if it works</b> × <b>% chance it works</b> = expected £ (XP) per tap. Leave £ blank to use your member or club value. E.g. 10 leaflets: £210 × 5% = £11.</div>
+  ${C.map((c,i)=>`<div class="g-rl g-rc"><span>${c.em} ${esc(c.name)} <small>(1 tap = ${c.step})</small></span><label class="g-in">£<input type="number" min="0" data-gc2="rev" data-i="${i}" value="${c.rev??''}" placeholder="${c.of==='c'?gRates().club:gMemberVal()}"></label><label class="g-in">×<input type="number" min="0" max="100" step="0.1" data-gc2="pct" data-i="${i}" value="${c.pct}"><em>%</em></label><b data-cx="${i}"></b></div>`).join('')}
+  <button type="button" class="btn ghost sm" style="margin-top:12px" data-act="g-rates-reset">Reset to suggested numbers</button>`);
+  const upd=()=>{$('#grMv').textContent=gMemberVal().toLocaleString('en-GB');document.querySelectorAll('[data-xp]').forEach(b=>{const[o,k]=b.dataset.xp.split(':');b.textContent='+'+gStageXp(o,k).toLocaleString('en-GB')+' XP'});document.querySelectorAll('[data-cx]').forEach(b=>{const c=C[+b.dataset.cx];b.textContent='= £'+gTapXp(c).toLocaleString('en-GB')+' per tap';const r=document.querySelector(`[data-gc2=rev][data-i="${b.dataset.cx}"]`);if(r)r.placeholder=c.of==='c'?gRates().club:gMemberVal()})};upd();
+  $('#sheetBody').oninput=e=>{const t=e.target;if(t.dataset.gr){const o=t.dataset.gr,v=Math.max(0,Number(t.value)||0);if(t.dataset.k)R[o][t.dataset.k]=Math.min(100,v);else R[o]=v}else if(t.dataset.gc2){const c=C[+t.dataset.i];const k=t.dataset.gc2;c[k]=t.value===''?(k==='rev'?null:0):Math.max(0,Number(t.value)||0);if(k==='pct')c.pct=Math.min(100,c.pct)}else return;save();upd()};
+  $('#sheetBody').onchange=$('#sheetBody').oninput}
+function gCounterSheet(){const C=gCounters();openSheet(`<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Marketing game</div><h2 style="font-size:26px">Edit tally counters</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="sub" style="font-size:13px">Each counter has a weekly or monthly target. "Per tap" is how much one tap adds – e.g. leaflets in tens.</div>
+  <div class="stack" style="margin-top:12px">${C.map((c,i)=>`<div class="g-edit"><div class="grid2" style="grid-template-columns:64px 1fr"><input data-gc="em" data-i="${i}" value="${esc(c.em)}" style="text-align:center;font-size:20px"><input data-gc="name" data-i="${i}" value="${esc(c.name)}"></div>
+    <div class="grid3" style="margin-top:6px"><label>Target<input type="number" min="0" data-gc="target" data-i="${i}" value="${c.target||''}"></label><label>Per<select data-gc="period" data-i="${i}"><option value="week" ${c.period==='week'?'selected':''}>week</option><option value="month" ${c.period==='month'?'selected':''}>month</option></select></label><label>Per tap<input type="number" min="1" data-gc="step" data-i="${i}" value="${c.step}"></label></div>
+    <button type="button" class="btn danger sm" style="margin-top:6px" data-act="gc-del" data-i="${i}">Remove</button></div>`).join('')}</div>
+  <button type="button" class="btn" style="width:100%;margin-top:12px" data-act="gc-add">+ Add counter</button>`);
+  $('#sheetBody').oninput=e=>{const t=e.target,k=t.dataset.gc;if(!k)return;const c=gCounters()[+t.dataset.i];c[k]=['target','step'].includes(k)?Math.max(k==='step'?1:0,Number(t.value)||0):t.value;save()};
+  $('#sheetBody').onchange=$('#sheetBody').oninput}
+const MOVES=[['insta','📸','Instagram post',10],['fb','👍','Facebook post',10],['leaflets','📄','Leaflets out',15],['banner','🚩','Banner up',20],['referral','🗣️','Asked for a referral',10],['wom','💬','Word of mouth chat',5]];
+const G_BADGES=[
+  ['first','🥋','First lead','Add your first lead',g=>g.count('lead:new')>=1],
+  ['ten','🔟','Ten leads','10 leads in the book',g=>g.count('lead:new')>=10],
+  ['fifty','🏟️','Packed dojo','50 leads',g=>g.count('lead:new')>=50],
+  ['join','🏆','First sign-up','A lead joins',g=>g.count('lead:joined')>=1],
+  ['five','🖐️','Five joins','5 leads join',g=>g.count('lead:joined')>=5],
+  ['school','🏫','School\'s in','A school club agreed',g=>g.count('sch:agreed')>=1],
+  ['magnet','🧲','Magnet maker','3 lead magnets or sources',g=>g.count('mag')>=3],
+  ['streak7','🔥','On fire','7-day streak',g=>g.best>=7],
+  ['streak30','☄️','Unstoppable','30-day streak',g=>g.best>=30],
+  ['quests','🎯','Quest master','Finish all your weekly quests',g=>g.count('quest:all')>=1],
+  ['xp5k','⭐','5,000 club','Earn 5,000 XP',g=>g.xp>=5000]];
+function game(){const M=mkt();M.game=M.game||{log:[],keys:{}};return M.game}
+function gAward(key,xp,label,quiet){const G=game();if(key&&G.keys[key])return 0;if(key)G.keys[key]=1;const gx=gXp(key||'');if(gx!==null)xp=gx;const before=gStats().xp;G.log.push({k:key||'',d:iso(),t:Date.now(),xp,label});
+  const after=before+xp,lvB=gLevel(before),lvA=gLevel(after);if(!quiet&&xp){gFloat(`+${xp.toLocaleString('en-GB')} XP`);}
+  gCheckQuests(quiet);return xp}
+function gLevel(xp){let l=0;G_BELTS.forEach((t,i)=>{if(xp>=t)l=i});return l}
+function gStats(){const G=game(),xp=G.log.reduce((a,e)=>a+e.xp,0),days=new Set(G.log.filter(e=>!e.s&&!e.k.startsWith('quest')).map(e=>e.d));
+  let cur=0,dd=new Date();if(!days.has(iso(dd)))dd=addDays(dd,-1);while(days.has(iso(dd))){cur++;dd=addDays(dd,-1)}
+  let best=0,run=0;[...days].sort().forEach((d,i,a)=>{run=i&&iso(addDays(parseISO(a[i-1]),1))===d?run+1:1;best=Math.max(best,run)});
+  const count=p=>G.log.filter(e=>e.k===p||e.k.startsWith(p+':')||(p.includes(':')&&e.k.startsWith(p.split(':')[0]+':')&&e.k.endsWith(':'+p.split(':')[1]))).length;
+  return {xp,cur,best,days,count,today:G.log.filter(e=>e.d===iso()&&!e.s).reduce((a,e)=>a+e.xp,0)}}
+const Q_TYPES=[['taps','Tally taps (any counter)'],['xp','XP earned'],['newleads','New leads added'],['contact','Leads contacted'],['trial','Free trials booked'],['joined','Leads who join'],['school','School actions (steps or check-ins)']];
+const Q_DEFAULT=[{id:'moves',t:'Log 10 tally taps',type:'taps',goal:10,per:'week'},{id:'newleads',t:'Add 3 new leads',type:'newleads',goal:3,per:'week'},{id:'contact',t:'Contact 3 leads',type:'contact',goal:3,per:'week'},{id:'trial',t:'Book a free trial',type:'trial',goal:1,per:'week'},{id:'school',t:'Look after a school',type:'school',goal:1,per:'week'}];
+function gQuestList(){const G=game();if(!G.quests)G.quests=structuredClone(Q_DEFAULT);return G.quests}
+function gQTypeName(t){if(t.startsWith('c:')){const c=gCounters().find(x=>x.id===t.slice(2));return c?`${c.em} ${c.name}`:'Removed counter'}return (Q_TYPES.find(x=>x[0]===t)||['',''])[1]}
+function gQuests(){const G=game();return gQuestList().map(q=>{const M=q.per==='month',a=M?ym()+'-01':iso(weekStart()),b=M?iso(new Date(new Date().getFullYear(),new Date().getMonth()+1,0)):iso(addDays(weekStart(),6)),pk=M?ym():iso(weekStart());
+  const L=G.log.filter(e=>e.d>=a&&e.d<=b&&!e.s),c=f=>L.filter(f).length,t=q.type;let n=0;
+  if(t==='taps')n=c(e=>e.k.startsWith('tally:'));else if(t==='xp')n=L.reduce((s,e)=>s+e.xp,0);else if(t==='newleads')n=c(e=>/^lead:.*:new$/.test(e.k));else if(t==='contact')n=c(e=>/^lead:.*:contacted$/.test(e.k));
+  else if(t==='trial')n=c(e=>/^lead:.*:trial$/.test(e.k));else if(t==='joined')n=c(e=>/^lead:.*:joined$/.test(e.k));else if(t==='school')n=c(e=>e.k.startsWith('sch:')||e.k.startsWith('tally:schrel:'));
+  else if(t.startsWith('c:')){const T=G.tally[t.slice(2)]||{};n=Object.entries(T).reduce((s,[d,v])=>d>=a&&d<=b?s+v:s,0)}
+  const goal=Math.max(1,+q.goal||1);return {id:q.id,t:q.t||`${goal} × ${gQTypeName(t)}`,s:`${gQTypeName(t)} · ${M?'this month':'this week'}`,n:Math.min(n,goal),goal,done:n>=goal,per:q.per,key:`quest:${pk}:${q.id}`}})}
+function gQuestSheet(){const Q=gQuestList(),opts=[...Q_TYPES,...gCounters().map(c=>['c:'+c.id,`${c.em} ${c.name}`])];
+  openSheet(`<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Marketing game</div><h2 style="font-size:26px">Edit quests</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
+  <div class="sub" style="font-size:13px">Pick what each quest counts, the goal, and whether it resets weekly (Monday) or monthly.</div>
+  <div class="stack" style="margin-top:12px">${Q.map((q,i)=>`<div class="g-edit"><input data-gq="t" data-i="${i}" value="${esc(q.t||'')}" placeholder="Quest name">
+    <label style="margin-top:6px">Counts<select data-gq="type" data-i="${i}">${opts.map(([v,n])=>`<option value="${v}" ${q.type===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+    <div class="grid2" style="margin-top:6px"><label>Goal<input type="number" min="1" data-gq="goal" data-i="${i}" value="${q.goal}"></label><label>Resets<select data-gq="per" data-i="${i}"><option value="week" ${q.per!=='month'?'selected':''}>weekly</option><option value="month" ${q.per==='month'?'selected':''}>monthly</option></select></label></div>
+    <button type="button" class="btn danger sm" style="margin-top:6px" data-act="gq-del" data-i="${i}">Remove</button></div>`).join('')}</div>
+  <button type="button" class="btn" style="width:100%;margin-top:12px" data-act="gq-add">+ Add quest</button>
+  <button type="button" class="btn ghost sm" style="margin-top:8px" data-act="gq-reset">Reset to suggested quests</button>`);
+  $('#sheetBody').oninput=e=>{const t=e.target,k=t.dataset.gq;if(!k)return;const q=gQuestList()[+t.dataset.i];q[k]=k==='goal'?Math.max(1,Number(t.value)||1):t.value;save()};
+  $('#sheetBody').onchange=$('#sheetBody').oninput}
+function gCheckQuests(quiet){const G=game(),Q=gQuests();Q.forEach(q=>{if(q.done&&!G.keys[q.key]){G.keys[q.key]=1;G.log.push({k:q.key,d:iso(),t:Date.now(),xp:0,label:'Quest done: '+q.t});if(!quiet)setTimeout(()=>gFloat('🎯 Quest done'),700)}});
+  const W=Q.filter(q=>q.per!=='month'),ak=`quest:all:${iso(weekStart())}`;if(W.length&&W.every(q=>q.done)&&!G.keys[ak]){G.keys[ak]=1;G.log.push({k:ak,d:iso(),t:Date.now(),xp:0,label:'All weekly quests!'});if(!quiet)setTimeout(()=>{gFloat('🏅 All quests done');gConfetti()},1300)}}
+function gLead(l,quiet){if(!l)return;const order=['new','contacted','trial','trialled','joined'];if(l.stage==='lost'){gAward(`lead:${l.id}:new`,LEAD_XP.new,'New lead: '+l.name,quiet);return}
+  const upto=order.indexOf(l.stage);order.slice(0,upto+1).forEach(s=>gAward(`lead:${l.id}:${s}`,LEAD_XP[s],(s==='new'?'New lead: ':s==='joined'?'🏆 Joined: ':stage(s)[1]+': ')+l.name,quiet));
+  if(l.stage==='joined'&&!quiet)setTimeout(gConfetti,300)}
+function gSchool(s,quiet){if(!s)return;const order=['contacted','meeting','proposal','agreed','running'],i=order.indexOf(s.stage);if(i<0)return;
+  order.slice(0,i+1).forEach(st=>gAward(`sch:${s.id}:${st}`,SCH_XP[st],`🏫 ${s.name}: ${schStage(st)[1]}`,quiet));if((s.stage==='agreed'||s.stage==='running')&&!quiet)setTimeout(gConfetti,300)}
+function gSeed(){const G=game();if(G.seeded)return;G.seeded=true;const M=mkt();M.leads.forEach(l=>gLead(l,true));(M.schools||[]).forEach(s=>gSchool(s,true));M.magnets.forEach(m=>gAward(`mag:${m.id}`,20,'Lead magnet: '+m.name,true));
+  const LD=Object.fromEntries(M.leads.map(l=>[l.id,l.date])),SD=Object.fromEntries((M.schools||[]).map(s=>[s.id,(s.log&&s.log[0]&&s.log[0].date)||iso()])),MD=Object.fromEntries(M.magnets.map(m=>[m.id,m.date||iso()]));
+  G.log.forEach(e=>{const p=e.k.split(':');e.s=1;if(p[0]==='lead'&&LD[p[1]])e.d=[LD[p[1]],iso()].sort()[0];if(p[0]==='sch'&&SD[p[1]])e.d=SD[p[1]];if(p[0]==='mag'&&MD[p[1]])e.d=[MD[p[1]],iso()].sort()[0]})}
+function gMove(id){const m=MOVES.find(x=>x[0]===id);if(!m)return;const G=game(),n=G.log.filter(e=>e.k.startsWith(`move:${id}:${iso()}`)).length;
+  if(n>=3){toast('That one’s maxed for today – try another move');return}gAward(`move:${id}:${iso()}:${n}`,m[3],`${m[1]} ${m[2]}`);save();render()}
+function gFloat(t){const el=document.createElement('div');el.className='g-float';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1500)}
+function gConfetti(){const box=document.createElement('div');box.className='g-confetti';const cols=['#ff6b2c','#ffd23f','#5ef2a4','#6fb8ff','#ff7ad9','#fff'];
+  for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*.4+'s';p.style.animationDuration=1.6+Math.random()*1.2+'s';p.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(p)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3200)}
+function gLevelUp(lv){gConfetti();const b=BELTS[Math.min(lv,9)];const el=document.createElement('div');el.className='g-levelup';el.innerHTML=`<div><span>LEVEL UP</span><i style="background:${b.c}"></i><b>${G_RANK[lv]}</b><em>${G_TITLE[lv]}</em></div>`;el.onclick=()=>el.remove();document.body.appendChild(el);setTimeout(()=>el.remove(),3500)}
+
+function gPeriods(per,n){const out=[];for(let i=0;i<n;i++){let s,e,lab;if(per==='day'){s=addDays(new Date(),-i);e=s;lab=s.toLocaleString('en-GB',{weekday:'short'})}else if(per==='week'){s=addDays(weekStart(),-7*i);e=addDays(s,6);lab=s.getDate()+' '+s.toLocaleString('en-GB',{month:'short'})}
+  else{const t=new Date();s=new Date(t.getFullYear(),t.getMonth()-i,1,12);e=new Date(s.getFullYear(),s.getMonth()+1,0,12);lab=s.toLocaleString('en-GB',{month:'short'})}out.push({i,a:iso(s),b:iso(e),lab,s})}return out}
+function gPeriodData(p){const G=game(),L=G.log.filter(e=>e.d>=p.a&&e.d<=p.b),c=re=>L.filter(e=>re.test(e.k)).length;
+  const tal={};gCounters().forEach(k=>{const T=G.tally[k.id]||{};tal[k.id]=Object.entries(T).reduce((a,[d,v])=>d>=p.a&&d<=p.b?a+v:a,0)});
+  return {xp:L.reduce((a,e)=>a+e.xp,0),days:new Set(L.filter(e=>!e.k.startsWith('quest')).map(e=>e.d)).size,tal,
+    leads:c(/^lead:.*:new$/),trials:c(/^lead:.*:trial$/),joins:c(/^lead:.*:joined$/),schools:c(/^sch:/),quests:c(/^quest:\d/)}}
+function gActivity(){const U=ui.gAct=ui.gAct||{per:'week',sel:0},DY=U.per==='day',W=U.per==='week',N=DY?7:W?8:6,P=gPeriods(U.per,DY?90:W?52:24),UNIT=DY?'day':W?'week':'month',D=P.map(gPeriodData);
+  const first=game().log.reduce((m,e)=>e.d<m?e.d:m,iso()),live=P.filter(p=>p.b>=first),pbI=live.reduce((bi,p)=>D[p.i].xp>D[bi].xp?p.i:bi,0);
+  const sel=Math.min(U.sel,N-1),cur=D[sel],prev=D[sel+1],max=Math.max(1,...D.slice(0,N).map(d=>d.xp));
+  const name=DY?(sel===0?'Today':sel===1?'Yesterday':P[sel].s.toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'short'})):sel===0?(W?'This week':'This month'):sel===1?(W?'Last week':'Last month'):(W?'Week of '+P[sel].lab:P[sel].s.toLocaleString('en-GB',{month:'long',year:'numeric'}));
+  const diff=(a,b)=>b===undefined?'':a>b?`<i class="up">▲ ${(a-b).toLocaleString('en-GB')}</i>`:a<b?`<i class="dn">▼ ${(b-a).toLocaleString('en-GB')}</i>`:'<i>=</i>';
+  const row=(em,n,a,b)=>`<div><span>${em} ${esc(n)}</span><b>${a.toLocaleString('en-GB')}</b>${diff(a,b)}</div>`;
+  const rows=gCounters().map(k=>row(k.em,k.name,cur.tal[k.id],prev.tal[k.id])).join('')+row('🙋','New leads',cur.leads,prev.leads)+row('🥋','Trials booked',cur.trials,prev.trials)+row('🏆','Joined',cur.joins,prev.joins)+row('🏫','School steps',cur.schools,prev.schools);
+  return `<div class="g-sect">📈 Activity log <span class="g-seg">${['week','month'].map(k=>`<button type="button" class="${U.per===k?'on':''}" data-act="ga-per" data-v="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</span></div>
+  <div class="g-act">
+    <div class="g-bars">${P.slice(0,N).reverse().map(p=>{const d=D[p.i];return `<button type="button" class="${p.i===sel?'sel':''} ${p.i===pbI&&d.xp?'pb':''}" data-act="ga-sel" data-v="${p.i}"><em>${d.xp?d.xp.toLocaleString('en-GB'):''}</em><div class="g-trk"><i style="height:${Math.max(3,d.xp/max*100)}%"></i></div><span>${p.lab}</span></button>`}).join('')}</div>
+    <div class="g-acthead"><div><b>${name}</b><small>${cur.xp.toLocaleString('en-GB')} XP${DY?'':` · ${cur.days} active day${cur.days===1?'':'s'}`}${cur.quests?` · ${cur.quests} quest${cur.quests>1?'s':''}`:''}</small></div>${sel===pbI&&cur.xp?'<span class="g-pb">🏅 PB</span>':`<span class="g-pbtxt">Best ${UNIT}<b>${D[pbI].xp.toLocaleString('en-GB')} XP</b></span>`}</div>
+    <div class="g-actrows">${rows}</div>
+    <small class="muted">Compared with the ${UNIT} before. Tap a bar to look back.</small>
+  </div>`}
+function gHud(){gSeed();gRescore();const S=gStats(),lv=gLevel(S.xp),nx=G_BELTS[lv+1],cur=G_BELTS[lv],pct=nx?(S.xp-cur)/(nx-cur)*100:100,b=BELTS[Math.min(lv,9)],Q=gQuests(),G=game();
+  const wk=G.log.filter(e=>e.d>=iso(weekStart())).reduce((a,e)=>a+e.xp,0),lw=G.log.filter(e=>e.d>=iso(addDays(weekStart(),-7))&&e.d<iso(weekStart())).reduce((a,e)=>a+e.xp,0);
+  const badges=G_BADGES.map(([id,em,n,d,f])=>({id,em,n,d,on:!!f({...S,count:S.count})}));
+  return `<div class="g-hud">
+    <div class="g-total"><small>Marketing XP</small><b>${S.xp.toLocaleString('en-GB')}</b><span>1 XP ≈ £1 of future income you've created</span><button type="button" class="g-editbtn" data-act="g-rates">Set XP rates</button></div>
+    <div class="g-row3"><div class="g-flame ${S.cur?'lit':''}"><b>🔥 ${S.cur}</b><span>day streak${S.best>S.cur?` · best ${S.best}`:''}</span></div><div><b>+${S.today}</b><span>XP today</span></div><div><b>${wk}</b><span>XP this week${lw?` · last ${lw}`:''}</span></div></div>
+    <div class="g-sect">⚡ Tally counters <small>tap to add · targets reset each week / month</small><button type="button" class="g-editbtn" data-act="gc-edit">Edit</button></div>
+    <div class="g-tiles">${gCounters().map(c=>{const n=gCount(c,c.period),all=gCount(c,'all'),p=c.target?Math.min(1,n/c.target):0,r=21,C=2*Math.PI*r,done=c.target&&n>=c.target;
+      return `<div class="g-tile ${done?'done':''}" data-id="${c.id}"><button type="button" class="g-tap" data-act="g-tap" data-v="${c.id}">
+        <span class="g-ring"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="${r}" stroke="rgba(255,255,255,.08)" stroke-width="4" fill="none"/><circle cx="25" cy="25" r="${r}" stroke="${done?'#5ef2a4':'#ff6b2c'}" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 25 25)"/></svg><em>${c.em}</em></span>
+        <b class="g-n">${n.toLocaleString('en-GB')}</b><span class="g-nm">${esc(c.name)}</span>
+        <small>${c.target?`${done?'✅ ':''}${n}/${c.target} this ${c.period}`:`this ${c.period}`} · ${all.toLocaleString('en-GB')} total</small>
+        <i class="g-plus">+${c.step} · ${gTapXp(c)} XP</i></button><button type="button" class="g-minus" data-act="g-untap" data-v="${c.id}" aria-label="Undo">−</button></div>`}).join('')}</div>
+    <div class="g-sect">🎯 Quests <small>${Q.filter(q=>q.done).length}/${Q.length} done</small><button type="button" class="g-editbtn" data-act="gq-edit">Edit</button></div>
+    <div class="g-quests">${Q.map(q=>`<div class="g-q ${q.done?'done':''}"><div class="g-qtop"><b>${q.done?'✅ ':''}${q.t}</b></div><small>${esc(q.s)}</small><div class="g-qbar"><i style="width:${q.n/q.goal*100}%"></i></div><em>${q.n}/${q.goal}</em></div>`).join('')}</div>
+    ${gActivity()}
+    <details class="g-more"><summary>🏅 Badges ${badges.filter(x=>x.on).length}/${badges.length} · XP values · Recent</summary>
+      <div class="g-badges">${badges.map(x=>`<div class="${x.on?'on':''}" title="${esc(x.d)}"><em>${x.em}</em><b>${x.n}</b><small>${x.d}</small></div>`).join('')}</div>
+      ${gRateTable()}
+      <div class="g-feed">${G.log.slice(-8).reverse().map(e=>`<div><span>${esc(e.label)}</span><b>+${e.xp}</b><small>${fmt(e.d)}</small></div>`).join('')||'<div><span class="muted">No XP yet – make a move!</span></div>'}</div>
+    </details>
+  </div>`}
+
 function viewMarketing(){const U=ui.mk=ui.mk||{tab:'leads',show:'open',q:''};
   const tabs=`<div class="chips seg">${[['leads','Leads'],['gen','Generating leads'],['magnets','Lead magnets'],['schools','School clubs'],['results','Results']].map(([k,l])=>`<button type="button" class="chip ${U.tab===k?'on':''}" data-act="mk-tab" data-v="${k}">${l}</button>`).join('')}</div>`;
   const tabsX=tabs+`<div class="btns" style="margin-top:10px"><button type="button" class="btn ghost sm calbtn" data-act="send-scope" data-v="marketing" title="Add to Calendar"><span>📅</span><span class="ct"> Add to Calendar</span></button></div>`;
-  return U.tab==='magnets'?magnetsView(tabsX,'magnet'):U.tab==='gen'?magnetsView(tabsX,'gen'):U.tab==='schools'?schoolsView(tabsX):U.tab==='results'?resultsView(tabsX):leadsView(tabsX)}
+  return `<div class="game-page">${gHud()}${U.tab==='magnets'?magnetsView(tabsX,'magnet'):U.tab==='gen'?magnetsView(tabsX,'gen'):U.tab==='schools'?schoolsView(tabsX):U.tab==='results'?resultsView(tabsX):leadsView(tabsX)}</div>`}
 function leadsView(tabs){const U=ui.mk,L=mkt().leads,today=iso(),q=U.q.trim().toLowerCase();
   const open=L.filter(l=>!['joined','lost'].includes(l.stage)),due=open.filter(l=>l.follow&&l.follow<=today);
   let list=U.show==='open'?open:U.show==='due'?due:U.show==='all'?L:L.filter(l=>l.stage===U.show);
@@ -2036,10 +2281,10 @@ function openLead(id,magnetId){const l=id?mkt().leads.find(x=>x.id===id):null;op
   $('#leadForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),mid=fd.get('magnetId');
     const d={name:String(fd.get('name')).trim(),age:String(fd.get('age')||'').trim(),parent:String(fd.get('parent')||'').trim(),phone:String(fd.get('phone')||'').trim(),magnetId:mid&&mid!=='__other'?mid:'',source:String(fd.get('source')||'').trim(),
       date:fd.get('date')||iso(),venueId:fd.get('venueId')||'',stage:fd.get('stage')||'new',follow:fd.get('follow')||'',notes:String(fd.get('notes')||'').trim()};
-    if(!d.name){toast('Add a name');return}if(l)Object.assign(l,d);else mkt().leads.push({id:uid('lead'),...d});save();closeSheet();render();toast(l?'Saved':'Lead added')})}
+    if(!d.name){toast('Add a name');return}let L2=l;if(l)Object.assign(l,d);else{L2={id:uid('lead'),...d};mkt().leads.push(L2)}gLead(L2);save();closeSheet();render();toast(l?'Saved':'Lead added')})}
 function leadToTrial(id){const l=mkt().leads.find(x=>x.id===id);if(!l)return;
   const s={id:uid('s'),name:l.name,belt:0,venueIds:l.venueId?[l.venueId]:[],guardian:l.parent||'',phone:l.phone||'',notes:l.notes||'',active:true,trial:true,joined:iso(),checks:{},history:[]};
-  state.students.push(s);l.studentId=s.id;if(['new','contacted'].includes(l.stage))l.stage='trial';save();closeSheet();render();toast(l.name.split(' ')[0]+' added as a free trial')}
+  state.students.push(s);l.studentId=s.id;if(['new','contacted'].includes(l.stage))l.stage='trial';gLead(l);save();closeSheet();render();toast(l.name.split(' ')[0]+' added as a free trial')}
 function magnetsView(tabs,kind){const K=KIND[kind],M=mkt().magnets.filter(m=>kindOf(m)===kind),today=iso();
   const groups=[['active','Running'],['planned','Planned'],['idea','Ideas'],['done','Done']];
   const row=m=>{const ls=leadsFor(m.id),j=ls.filter(l=>l.stage==='joined').length;return `<button type="button" class="row mag-row" data-act="mag-open" data-id="${m.id}">
@@ -2071,7 +2316,7 @@ function magSheet(m,kind){const isNew=!m;m=m||{kind,name:'',type:'',status:'plan
   ${ls.length?`<div class="sect">Leads from this<span>${ls.length}</span></div><div class="list">${ls.map(leadRow).join('')}</div>`:''}`}
 function openMag(id,kind){const m=id?magById(id):null;openSheet(magSheet(m,kind||'magnet'));$('#magForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);
   const d={name:String(fd.get('name')).trim(),type:fd.get('type')||'',status:fd.get('status')||'idea',what:String(fd.get('what')||'').trim(),where:String(fd.get('where')||'').trim(),date:fd.get('date')||'',end:fd.get('end')||'',repeat:String(fd.get('repeat')||'').trim(),how:String(fd.get('how')||'').trim(),cost:fd.get('cost')||'',notes:String(fd.get('notes')||'').trim()};
-  if(!d.name){toast('Add a name');return}if(m)Object.assign(m,d);else mkt().magnets.push({id:uid('mag'),kind:kind||'magnet',...d});save();closeSheet();render();toast(m?'Saved':'Added')})}
+  if(!d.name){toast('Add a name');return}if(m)Object.assign(m,d);else{const nm={id:uid('mag'),kind:kind||'magnet',...d};mkt().magnets.push(nm);gAward(`mag:${nm.id}`,20,'Lead magnet: '+nm.name)}save();closeSheet();render();toast(m?'Saved':'Added')})}
 function magEvent(m){const d=x=>x.replace(/-/g,''),end=iso(addDays(parseISO(m.end||m.date),1));
   return ['BEGIN:VEVENT',`UID:cos-mag-${m.id}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${d(m.date)}`,`DTEND;VALUE=DATE:${d(end)}`,`SUMMARY:${icsEsc('📣 '+m.name)}`,...(m.where?[`LOCATION:${icsEsc(m.where)}`]:[]),
     `DESCRIPTION:${icsEsc([m.what&&'WHAT: '+m.what,m.how&&'HOW: '+m.how,m.notes].filter(Boolean).join('\n\n'))}`,'END:VEVENT']}
@@ -2111,7 +2356,7 @@ function openSchool(id){const s=id?mkt().schools.find(x=>x.id===id):null;openShe
   const d={};['name','area','contact','role','phone','email','next','when','where','what','how','notes'].forEach(k=>d[k]=String(fd.get(k)||'').trim());d.stage=fd.get('stage')||'todo';d.nextDate=fd.get('nextDate')||'';
   if(!d.name){toast('Add the school name');return}const lt=String(fd.get('logText')||'').trim();
   let t=s;if(t){if(t.stage!==d.stage)(t.log=t.log||[]).push({date:iso(),text:'Stage → '+schStage(d.stage)[1]});Object.assign(t,d)}else{t={id:uid('sch'),log:[{date:iso(),text:'Added'}],...d};mkt().schools.push(t)}
-  if(lt)(t.log=t.log||[]).push({date:iso(),text:lt});save();closeSheet();render();toast(s?'Saved':'School added')})}
+  if(lt)(t.log=t.log||[]).push({date:iso(),text:lt});gSchool(t);save();closeSheet();render();toast(s?'Saved':'School added')})}
 function schEvent(s){const d=s.nextDate.replace(/-/g,''),e=iso(addDays(parseISO(s.nextDate),1)).replace(/-/g,'');
   return ['BEGIN:VEVENT',`UID:cos-sch-${s.id}-${d}@coaching-os`,`DTSTAMP:${icsStamp()}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${e}`,`SUMMARY:${icsEsc('🏫 '+s.name+(s.next?' – '+s.next:''))}`,
     `DESCRIPTION:${icsEsc([s.contact&&('Contact: '+s.contact+(s.role?' ('+s.role+')':'')),s.phone&&'Phone: '+s.phone,s.email&&'Email: '+s.email,s.notes].filter(Boolean).join('\n'))}`,'END:VEVENT']}
@@ -2819,7 +3064,7 @@ function upgradeDemo(){if(hasDemo()&&(state.settings.demoVersion||0)<5){const di
 
 /* ---------- sheet ---------- */
 function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').classList.add('open');document.body.style.overflow='hidden'}
-function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow=''}
+function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow='';if(ui.tab==='marketing'&&!closeSheet._busy){closeSheet._busy=1;setTimeout(()=>{closeSheet._busy=0;render()},0)}}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 $('#settingsBtn').addEventListener('click',openSettings);
 
@@ -2895,6 +3140,20 @@ document.addEventListener('click',async e=>{
     case 'new-class':openClass(null);break;
     case 'money-tab':ui.money.tab=el.dataset.v;render();break;
     case 'pay-month':ui.money.month=ymShift(ui.money.month||ym(),Number(el.dataset.n));render();break;
+    case 'g-move':gMove(el.dataset.v);break;
+    case 'g-tap':gTap(el.dataset.v,1);break;
+    case 'ga-per':ui.gAct={per:el.dataset.v,sel:0};render();break;
+    case 'ga-sel':(ui.gAct=ui.gAct||{per:'week'}).sel=+el.dataset.v;render();break;
+    case 'g-untap':gTap(el.dataset.v,-1);break;
+    case 'gc-edit':gCounterSheet();break;
+    case 'gq-edit':gQuestSheet();break;
+    case 'gq-add':gQuestList().push({id:'q'+Date.now().toString(36),t:'',type:'taps',goal:5,per:'week'});save();gQuestSheet();break;
+    case 'gq-del':if(confirm('Remove this quest?')){gQuestList().splice(+el.dataset.i,1);save();gQuestSheet()}break;
+    case 'gq-reset':if(confirm('Reset quests to the suggested ones?')){delete game().quests;save();gQuestSheet()}break;
+    case 'g-rates':gRatesSheet();break;
+    case 'g-rates-reset':if(confirm('Reset all XP rates to the suggested numbers?')){const G=game();delete G.rates;gCounters().forEach(c=>{['per','gets','of','fixed','rev','pct'].forEach(k=>delete c[k])});save();gRatesSheet()}break;
+    case 'gc-add':gCounters().push({id:'c'+Date.now().toString(36),em:'⭐',name:'New counter',step:1,pct:5,of:'m',period:'week',target:5});save();gCounterSheet();break;
+    case 'gc-del':if(confirm('Remove this counter? XP you earned stays.')){gCounters().splice(+el.dataset.i,1);save();gCounterSheet()}break;
     case 'mk-tab':ui.mk.tab=el.dataset.v;render();break;
     case 'mk-show':ui.mk.show=el.dataset.v;render();break;
     case 'mk-rp':ui.mk.rp=el.dataset.v;render();break;
@@ -2904,7 +3163,7 @@ document.addEventListener('click',async e=>{
     case 'lead-del':if(confirm('Delete this lead?')){mkt().leads=mkt().leads.filter(x=>x.id!==id);save();closeSheet();render()}break;
     case 'lead-trial':leadToTrial(id);break;
     case 'mag-new':openMag(null,el.dataset.v);break;
-    case 'mk-tpl':{const t=MK_TEMPLATES[el.dataset.k].find(x=>x.name===el.dataset.v);if(t){const m={id:uid('mag'),kind:el.dataset.k,status:'idea',date:'',end:'',repeat:'',cost:'',notes:'',where:'',...t};mkt().magnets.push(m);save();render();openMag(m.id);toast('Added – change anything you like')}break}
+    case 'mk-tpl':{const t=MK_TEMPLATES[el.dataset.k].find(x=>x.name===el.dataset.v);if(t){const m={id:uid('mag'),kind:el.dataset.k,status:'idea',date:'',end:'',repeat:'',cost:'',notes:'',where:'',...t};mkt().magnets.push(m);gAward(`mag:${m.id}`,20,'Lead magnet: '+m.name);save();render();openMag(m.id);toast('Added – change anything you like')}break}
     case 'sch-new':openSchool(null);break;
     case 'sch-open':openSchool(id);break;
     case 'sch-del':if(confirm('Delete this school?')){mkt().schools=mkt().schools.filter(x=>x.id!==id);save();closeSheet();render()}break;
@@ -2949,7 +3208,7 @@ document.addEventListener('click',async e=>{
     case 'medal-undo':{const M=medals(),a=M.awards.find(x=>x.id===id);if(a&&confirm('Undo this medal?')){if(a.kept)M.rounds[a.classId]=Math.max(0,(M.rounds[a.classId]||1)-1);M.awards=M.awards.filter(x=>x!==a);
       const prev=M.awards.filter(x=>x.classId===a.classId&&x.returnedDate===a.date&&x.returned).sort((p,q)=>q.date.localeCompare(p.date))[0];if(prev){prev.returned=false;prev.returnedDate=null}save();render()}break}
     case 'reg-trial':openSheet(studentForm(null));{const f=$('#stuForm');f.dataset.markSession=ui.reg.session;f.dataset.markDate=ui.reg.date;const vid=sessionVenue(ui.reg.session);f.querySelectorAll('input[name=venue]').forEach(i=>i.checked=i.value===vid);f.querySelector('input[name=trial]').checked=true;if(classById(ui.reg.session)?.level==='ninjas')f.querySelector('input[name=ninja]').checked=true}bindStudentForm();break;
-    case 'trial-join':{const s=studentById(id);if(s){s.trial=false;s.joined=iso();(state.marketing?.leads||[]).forEach(l=>{if(l.studentId===s.id)l.stage='joined'});save();closeSheet();render();toast(s.name.split(' ')[0]+' is now a member 🎉')}break}
+    case 'trial-join':{const s=studentById(id);if(s){s.trial=false;s.joined=iso();(state.marketing?.leads||[]).forEach(l=>{if(l.studentId===s.id){l.stage='joined';gLead(l)}});save();closeSheet();render();toast(s.name.split(' ')[0]+' is now a member 🎉')}break}
     case 'pay-show':ui.money.show=el.dataset.v;render();break;
     case 'pay-venue':ui.money.venue=el.dataset.v;render();break;
     case 'pay-filter':{const S=ui.money[el.dataset.g];S.has(el.dataset.v)?S.delete(el.dataset.v):S.add(el.dataset.v);ui.money.fOpen=true;render();break}
