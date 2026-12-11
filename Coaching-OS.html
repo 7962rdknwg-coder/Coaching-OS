@@ -422,7 +422,7 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .g-flame b{display:block;font-family:var(--cond);font-size:22px;font-weight:900}.g-flame span{font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 @keyframes gpulse{0%,100%{box-shadow:0 0 0 rgba(255,178,61,0)}50%{box-shadow:0 0 18px rgba(255,178,61,.45)}}
 .g-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.g-row3>div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:8px}
-.g-row3 b{display:block;font-family:var(--cond);font-size:20px;font-weight:900;color:#fff}.g-row3 span{font-size:10px;color:var(--muted);font-weight:700}
+.g-row3>div{min-width:0}.g-row3 b{display:block;font-family:var(--cond);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;color:#fff}.g-row3 span{font-size:10px;color:var(--muted);font-weight:700}
 .g-sect{margin-top:14px;font-family:var(--cond);font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff}.g-sect small{font-family:inherit;font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:700;margin-left:6px}
 .g-moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .g-moves button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1px solid rgba(255,107,44,.35);background:linear-gradient(180deg,rgba(255,107,44,.16),rgba(255,107,44,.04));color:#fff;font:inherit;cursor:pointer;transition:transform .1s}
@@ -436,7 +436,7 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 .g-pb{background:#ffd23f;color:#1a1200;font-weight:900;font-size:11px;padding:4px 8px;border-radius:99px;white-space:nowrap}.g-pbtxt{font-size:10px;color:var(--muted);text-align:right}.g-pbtxt b{display:block;font-size:12px;color:#fff}
 .g-actrows{display:grid;gap:1px;margin-bottom:8px}.g-actrows div{display:grid;grid-template-columns:1fr auto 64px;gap:8px;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}.g-actrows b{font-size:14px;text-align:right}.g-actrows i{font-style:normal;font-size:10px;text-align:right;color:var(--muted)}.g-actrows i.up{color:#5ef2a4}.g-actrows i.dn{color:#ff8a7a}
 .g-total{text-align:center;padding:4px 0 6px}.g-total small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}.g-total b{display:block;font-family:var(--cond);font-size:58px;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}.g-total span{font-size:11px;color:var(--muted)}
-.g-total{position:relative}.g-total .g-editbtn{display:block;margin:8px auto 0}
+.g-total{position:relative}.g-total .g-editbtn{display:block;float:none;margin:8px auto 0}.g-total:after{content:'';display:block;clear:both}
 .g-rh{font-size:15px;margin:18px 0 6px}.g-rnote{font-size:12px;color:var(--muted);margin:4px 0 6px}.g-rnote b{color:#fff}
 .g-rl{display:grid;grid-template-columns:1fr 84px 78px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.g-rl b{font-size:12px;text-align:right;color:#ffb36b}
 .g-rc{grid-template-columns:1fr 1fr;row-gap:6px}.g-rc>span:first-child{grid-column:1/-1}.g-rc small{color:var(--muted)}.g-rc b{grid-column:1/-1;text-align:left}
@@ -459,6 +459,7 @@ select option:checked{background:#ff6b2c;color:#1a0c04}
 @keyframes gfloat{0%{opacity:0;transform:translate(-50%,20px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
 .g-confetti{position:fixed;inset:0;z-index:390;pointer-events:none;overflow:hidden}.g-confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:gfall linear forwards}
 @keyframes gfall{to{top:110%;transform:rotate(720deg) translateX(40px)}}
+.g-lv{text-align:left;margin:12px 0 2px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--line)}.g-lvtop{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.g-lvtop span{text-align:right}.g-lvtop b{font-family:var(--cond);font-size:20px;font-weight:900;color:#fff}.g-lvtop span{font-size:11px;color:var(--muted);font-weight:800}.g-lvtop small{font-size:10px;color:var(--muted)}.g-lv .g-xpbar{margin:6px 0 5px}.g-lv .g-xpbar i{background:linear-gradient(90deg,#ffb36b,#ff6b2c)}
 .g-levelup{position:fixed;inset:0;z-index:410;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .g-levelup>div{text-align:center;padding:26px 34px;border-radius:26px;background:#140b07;border:2px solid #ff6b2c;box-shadow:0 0 60px rgba(255,107,44,.6);animation:gpop .5s cubic-bezier(.2,1.6,.4,1)}
 .g-levelup span{display:block;font-family:var(--cond);font-size:16px;font-weight:900;letter-spacing:.3em;color:#ffd23f}.g-levelup i{display:block;width:120px;height:16px;border-radius:4px;margin:14px auto}
@@ -2056,7 +2057,7 @@ function trialSessions(s){return attendanceFor(s.id).length}
 const LEAD_STAGES=[['new','New','#9fd8ff'],['contacted','Contacted','#c9b8ff'],['trial','Trial booked','#ffd166'],['trialled','Trial done','#ffb38a'],['joined','Joined','#5ef2a4'],['lost','Not now','#8a7d74']];
 const MAG_STATUS=[['idea','Idea'],['planned','Planned'],['active','Running'],['done','Done']];
 const MAG_TYPES=['Starter pack / big offer','Free trial class','Bring a friend','Holiday camp','Workshop','Free belt / uniform offer','Giveaway','Referral reward','Other'];
-const GEN_TYPES=['Social media','Facebook','Instagram','Leaflets','Banners','Word of mouth','Other'];
+const GEN_TYPES=['Social media','Facebook','Instagram','Meta ads','Leaflets','Banners','Word of mouth','Other'];
 const SCH_STAGES=[['todo','To contact','#9fd8ff'],['contacted','Contacted','#c9b8ff'],['meeting','Meeting set','#ffd166'],['proposal','Proposal sent','#ffb38a'],['agreed','Agreed','#7ee0a8'],['running','Running','#5ef2a4'],['no','Not now','#8a7d74']];
 function schStage(k){return SCH_STAGES.find(s=>s[0]===k)||SCH_STAGES[0]}
 const KIND={gen:{one:'lead source',title:'Generating leads',types:GEN_TYPES,ph:'e.g. Instagram reels – kids class clips',what:'e.g. 2 reels a week showing class highlights',where:'e.g. Instagram, local Facebook groups',how:'e.g. Film on Tuesdays, edit on CapCut, post Thu & Sun 6pm'},
@@ -2083,20 +2084,25 @@ const G_RANK=['White belt','Red belt','Yellow belt','Orange belt','Green belt','
 const G_TITLE=['Fresh recruit','Street team','Flyer fighter','Lead hunter','Trial master','Closer','Dojo builder','Growth sensei','Marketing master','Grand master'];
 const LEAD_XP={new:10,contacted:15,trial:25,trialled:25,joined:100};
 const SCH_XP={contacted:20,meeting:40,proposal:60,agreed:500,running:250};
-const G_ONEIN={leaflets:[800,4,'m'],schools:[10,1,'c'],insta:[50,1,'m'],fb:[50,1,'m'],banner:[4,1,'m'],referral:[10,1,'m'],schrel:[100,1,'c']};
+const G_ONEIN={leaflets:[800,4,'m'],schools:[10,1,'c'],insta:[50,1,'m'],fb:[50,1,'m'],banner:[4,1,'m'],referral:[10,1,'m'],schrel:[100,1,'c'],meta:[100,1,'m']};
 const G_COUNTERS=[{id:'leaflets',em:'📄',name:'Leaflets handed out',step:10,xp:5,period:'week',target:100},{id:'schools',em:'🏫',name:'Schools approached',step:1,xp:20,period:'month',target:4},
   {id:'insta',em:'📸',name:'Instagram posts',step:1,xp:10,period:'week',target:3},{id:'fb',em:'👍',name:'Facebook posts',step:1,xp:10,period:'week',target:3},
-  {id:'banner',em:'🚩',name:'Banners up',step:1,xp:20,period:'month',target:2},{id:'referral',em:'🗣️',name:'Referrals asked',step:1,xp:5,period:'week',target:5},{id:'schrel',em:'🤝',name:'School check-ins',step:1,xp:5,period:'month',target:4}];
+  {id:'banner',em:'🚩',name:'Banners up',step:1,xp:20,period:'month',target:2},{id:'referral',em:'🗣️',name:'Referrals asked',step:1,xp:5,period:'week',target:5},{id:'schrel',em:'🤝',name:'School check-ins',step:1,xp:5,period:'month',target:4},{id:'meta',em:'📣',name:'Meta ads spend (£)',step:10,period:'month',target:100}];
 function gRates(){const G=game();G.rates=G.rates||{fee:35,months:6,club:2000,lead:{new:20,contacted:30,trial:50,trialled:60,joined:100},sch:{contacted:5,meeting:20,proposal:40,agreed:100,running:100}};return G.rates}
+function gXpPer(){const R=gRates();if(R.xpPer==null)R.xpPer=100;return Math.max(0,+R.xpPer||0)}
 function gMemberVal(){const R=gRates();return Math.round((+R.fee||0)*(+R.months||0))}
 function gTapInit(c){if(c.pct==null){const d=G_ONEIN[c.id];if(d){c.pct=+((c.step||1)*d[1]/d[0]*100).toFixed(2);c.of=d[2]}else if(c.per){c.pct=+((c.step||1)*(c.gets||0)/c.per*100).toFixed(2)}else c.pct=5;c.of=c.of||'m'}return c}
 function gTapRev(c){gTapInit(c);return c.rev!=null&&c.rev!==''?+c.rev||0:(c.of==='c'?(+gRates().club||0):gMemberVal())}
-function gTapXp(c){gTapInit(c);return Math.max(0,Math.round(gTapRev(c)*(+c.pct||0)/100))}
+function gTapPounds(c){gTapInit(c);return Math.max(0,gTapRev(c)*(+c.pct||0)/100)}
+function gTapXp(c){return Math.round(gTapPounds(c)*gXpPer())}
 function gStageXp(kind,st){const R=gRates(),P=kind==='lead'?R.lead:R.sch,order=kind==='lead'?['new','contacted','trial','trialled','joined']:['contacted','meeting','proposal','agreed','running'],i=order.indexOf(st);if(i<0)return 0;
-  const prev=i?Math.max(...order.slice(0,i).map(s=>+P[s]||0)):0,cur=Math.max(prev,+P[st]||0),v=kind==='lead'?gMemberVal():(+R.club||0);return Math.round((cur-prev)/100*v)}
+  const prev=i?Math.max(...order.slice(0,i).map(s=>+P[s]||0)):0,cur=Math.max(prev,+P[st]||0),v=kind==='lead'?gMemberVal():(+R.club||0);return Math.round((cur-prev)/100*v*gXpPer())}
 function gXp(k){const p=k.split(':');if(p[0]==='lead')return gStageXp('lead',p[2]);if(p[0]==='sch')return gStageXp('sch',p[2]);if(p[0]==='tally'){const c=gCounters().find(x=>x.id===p[1]);return c?gTapXp(c):null}if(p[0]==='quest'||p[0]==='target'||p[0]==='mag')return 0;return null}
 function gRescore(){const G=game();G.log.forEach(e=>{const x=gXp(e.k||'');if(x!==null)e.xp=x})}
-function gCounters(){const G=game();if(!G.counters)G.counters=structuredClone(G_COUNTERS);if(!G.v2){G.v2=1;if(!G.counters.some(c=>c.id==='schrel'))G.counters.push(structuredClone(G_COUNTERS.find(c=>c.id==='schrel')))}G.tally=G.tally||{};return G.counters}
+function isMetaLead(l){const m=magById(l.magnetId);return (m&&kindOf(m)==='gen'&&m.type==='Meta ads')||(!m&&l.source==='Meta ads')}
+function metaStats(a,b){const T=(game().tally||{}).meta||{},spend=Object.entries(T).reduce((s,[d,v])=>(!a||d>=a)&&(!b||d<=b)?s+v:s,0),L=(mkt().leads||[]).filter(l=>isMetaLead(l)&&(!a||(l.date||'')>=a)&&(!b||(l.date||'')<=b)),j=L.filter(l=>l.stage==='joined').length;
+  return {spend,leads:L.length,joined:j,cpl:L.length?spend/L.length:0,cpa:j?spend/j:0}}
+function gCounters(){const G=game();if(!G.counters)G.counters=structuredClone(G_COUNTERS);if(!G.v2){G.v2=1;if(!G.counters.some(c=>c.id==='schrel'))G.counters.push(structuredClone(G_COUNTERS.find(c=>c.id==='schrel')))}if(!G.v3){G.v3=1;if(!G.counters.some(c=>c.id==='meta'))G.counters.push(structuredClone(G_COUNTERS.find(c=>c.id==='meta')))}G.tally=G.tally||{};return G.counters}
 function gPeriodKey(p,d=new Date()){return p==='month'?ym(d):iso(weekStart(d))}
 function gCount(c,period){const T=game().tally[c.id]||{};const from=period==='all'?'0000':period==='month'?ym()+'-01':iso(weekStart());return Object.entries(T).filter(([d])=>d>=from).reduce((a,[,n])=>a+n,0)}
 function gTap(id,dir){const c=gCounters().find(x=>x.id===id);if(!c)return;const G=game(),T=G.tally[id]=G.tally[id]||{},d=iso();
@@ -2107,27 +2113,31 @@ function gTap(id,dir){const c=gCounters().find(x=>x.id===id);if(!c)return;const 
   save();render();setTimeout(()=>{const el=document.querySelector(`.g-tile[data-id="${id}"]`);if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}},0)}
 
 function gRateTable(){const R=gRates(),mv=gMemberVal(),L=[['new','New lead'],['contacted','Contacted'],['trial','Trial booked'],['trialled','Trial done'],['joined','Joined 🏆']],S=[['contacted','School contacted'],['meeting','Meeting'],['proposal','Proposal sent'],['agreed','Club secured 🏫'],['running','Club running']];
-  return `<div class="g-table"><div><span><b>A member is worth</b></span><b>${mv.toLocaleString('en-GB')} XP</b></div><div><span><b>A school club is worth</b></span><b>${(+R.club||0).toLocaleString('en-GB')} XP</b></div>
+  return `<div class="g-table"><div><span><b>A member is worth</b></span><b>${(mv*gXpPer()).toLocaleString('en-GB')} XP</b></div><div><span><b>A school club is worth</b></span><b>${((+R.club||0)*gXpPer()).toLocaleString('en-GB')} XP</b></div>
   ${L.map(([k,n])=>`<div><span>${n}</span><b>+${gStageXp('lead',k).toLocaleString('en-GB')}</b></div>`).join('')}${S.map(([k,n])=>`<div><span>${n}</span><b>+${gStageXp('sch',k).toLocaleString('en-GB')}</b></div>`).join('')}
-  ${gCounters().map(c=>`<div><span>${c.em} ${esc(c.name)} (per +${c.step})</span><b>+${gTapXp(c)}</b></div>`).join('')}<div><span>Quests and targets</span><b>🎯 no XP – just goals</b></div></div>`}
+  ${gCounters().map(c=>`<div><span>${c.em} ${esc(c.name)} (per +${c.step})</span><b>+${gTapXp(c).toLocaleString('en-GB')}</b></div>`).join('')}<div><span>Quests and targets</span><b>🎯 no XP – just goals</b></div></div>`}
 function gRatesSheet(){const R=gRates(),C=gCounters();C.forEach(gTapInit);
   const pct=(o,k,n)=>`<label class="g-rl"><span>${n}</span><span class="g-in"><input type="number" min="0" max="100" data-gr="${o}" data-k="${k}" value="${R[o][k]}"><em>%</em></span><b data-xp="${o}:${k}"></b></label>`;
   openSheet(`<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Marketing game</div><h2 style="font-size:26px">Set XP rates</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
   <div class="sub" style="font-size:13px">XP is your best guess at the £ each action is worth. Put in your own numbers and every XP total updates – including the past.</div>
+  <label style="margin-top:10px">XP for every £1<input type="number" min="1" data-gr="xpPer" value="${gXpPer()}"></label>
+  <h3 class="g-rh">Levels</h3><div class="g-rnote">Pick what one level should take, e.g. 200 leaflets.</div>
+  <div class="grid2"><label>Amount<input type="number" min="1" data-gr="lvl" value="${(gLvSize(),gRates().lvl)}"></label><label>Of<select data-gr2="lvlBy"><option value="gbp" ${gRates().lvlBy==='gbp'?'selected':''}>£ of value</option>${gCounters().map(c=>`<option value="${c.id}" ${gRates().lvlBy===c.id?'selected':''}>${c.em} ${esc(c.name)}</option>`).join('')}</select></label></div>
+  <div class="g-rnote">= <b id="grLv"></b> XP per level</div>
   <h3 class="g-rh">What's a new member worth?</h3>
   <div class="grid2"><label>Monthly fee £<input type="number" min="0" data-gr="fee" value="${R.fee}"></label><label>Months they stay<input type="number" min="0" data-gr="months" value="${R.months}"></label></div>
-  <div class="g-rnote">= <b id="grMv"></b> XP per member</div>
+  <div class="g-rnote">= <b id="grMv"></b> per member</div>
   <h3 class="g-rh">What's a school club worth?</h3>
   <label>Club value £ (e.g. kids × fee × terms)<input type="number" min="0" data-gr="club" value="${R.club}"></label>
   <h3 class="g-rh">Leads – % who end up joining</h3><div class="g-rnote">XP for each step = the jump in chance × member value</div>
   ${pct('lead','new','New lead')}${pct('lead','contacted','Contacted')}${pct('lead','trial','Trial booked')}${pct('lead','trialled','Trial done')}${pct('lead','joined','Joined')}
   <h3 class="g-rh">Schools – % chance of a club</h3>
   ${pct('sch','contacted','Contacted')}${pct('sch','meeting','Meeting')}${pct('sch','proposal','Proposal sent')}${pct('sch','agreed','Club secured')}
-  <h3 class="g-rh">Tally counters</h3><div class="g-rnote"><b>Revenue if it works</b> × <b>% chance it works</b> = expected £ (XP) per tap. Leave £ blank to use your member or club value. E.g. 10 leaflets: £210 × 5% = £11.</div>
+  <h3 class="g-rh">Tally counters</h3><div class="g-rnote"><b>Revenue if it works</b> × <b>% chance it works</b> = expected £ (XP) per tap. Leave £ blank to use your member or club value. E.g. 10 leaflets: £210 × 5% = £10.50 → 1,050 XP.</div>
   ${C.map((c,i)=>`<div class="g-rl g-rc"><span>${c.em} ${esc(c.name)} <small>(1 tap = ${c.step})</small></span><label class="g-in">£<input type="number" min="0" data-gc2="rev" data-i="${i}" value="${c.rev??''}" placeholder="${c.of==='c'?gRates().club:gMemberVal()}"></label><label class="g-in">×<input type="number" min="0" max="100" step="0.1" data-gc2="pct" data-i="${i}" value="${c.pct}"><em>%</em></label><b data-cx="${i}"></b></div>`).join('')}
   <button type="button" class="btn ghost sm" style="margin-top:12px" data-act="g-rates-reset">Reset to suggested numbers</button>`);
-  const upd=()=>{$('#grMv').textContent=gMemberVal().toLocaleString('en-GB');document.querySelectorAll('[data-xp]').forEach(b=>{const[o,k]=b.dataset.xp.split(':');b.textContent='+'+gStageXp(o,k).toLocaleString('en-GB')+' XP'});document.querySelectorAll('[data-cx]').forEach(b=>{const c=C[+b.dataset.cx];b.textContent='= £'+gTapXp(c).toLocaleString('en-GB')+' per tap';const r=document.querySelector(`[data-gc2=rev][data-i="${b.dataset.cx}"]`);if(r)r.placeholder=c.of==='c'?gRates().club:gMemberVal()})};upd();
-  $('#sheetBody').oninput=e=>{const t=e.target;if(t.dataset.gr){const o=t.dataset.gr,v=Math.max(0,Number(t.value)||0);if(t.dataset.k)R[o][t.dataset.k]=Math.min(100,v);else R[o]=v}else if(t.dataset.gc2){const c=C[+t.dataset.i];const k=t.dataset.gc2;c[k]=t.value===''?(k==='rev'?null:0):Math.max(0,Number(t.value)||0);if(k==='pct')c.pct=Math.min(100,c.pct)}else return;save();upd()};
+  const upd=()=>{const lv=$('#grLv');if(lv)lv.textContent=gLvSize().toLocaleString('en-GB');$('#grMv').textContent='£'+gMemberVal().toLocaleString('en-GB')+' → '+(gMemberVal()*gXpPer()).toLocaleString('en-GB')+' XP';document.querySelectorAll('[data-xp]').forEach(b=>{const[o,k]=b.dataset.xp.split(':');b.textContent='+'+gStageXp(o,k).toLocaleString('en-GB')+' XP'});document.querySelectorAll('[data-cx]').forEach(b=>{const c=C[+b.dataset.cx];b.textContent='= £'+(+gTapPounds(c).toFixed(2)).toLocaleString('en-GB')+' → '+gTapXp(c).toLocaleString('en-GB')+' XP per tap';const r=document.querySelector(`[data-gc2=rev][data-i="${b.dataset.cx}"]`);if(r)r.placeholder=c.of==='c'?gRates().club:gMemberVal()})};upd();
+  $('#sheetBody').oninput=e=>{const t=e.target;if(t.dataset.gr2){R[t.dataset.gr2]=t.value;save();upd();return}if(t.dataset.gr){const o=t.dataset.gr,v=Math.max(0,Number(t.value)||0);if(t.dataset.k)R[o][t.dataset.k]=Math.min(100,v);else R[o]=v}else if(t.dataset.gc2){const c=C[+t.dataset.i];const k=t.dataset.gc2;c[k]=t.value===''?(k==='rev'?null:0):Math.max(0,Number(t.value)||0);if(k==='pct')c.pct=Math.min(100,c.pct)}else return;save();upd()};
   $('#sheetBody').onchange=$('#sheetBody').oninput}
 function gCounterSheet(){const C=gCounters();openSheet(`<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Marketing game</div><h2 style="font-size:26px">Edit tally counters</h2></div><button type="button" class="close" data-act="close-sheet">✕</button></div>
   <div class="sub" style="font-size:13px">Each counter has a weekly or monthly target. "Per tap" is how much one tap adds – e.g. leaflets in tens.</div>
@@ -2149,12 +2159,15 @@ const G_BADGES=[
   ['streak7','🔥','On fire','7-day streak',g=>g.best>=7],
   ['streak30','☄️','Unstoppable','30-day streak',g=>g.best>=30],
   ['quests','🎯','Quest master','Finish all your weekly quests',g=>g.count('quest:all')>=1],
-  ['xp5k','⭐','5,000 club','Earn 5,000 XP',g=>g.xp>=5000]];
+  ['xp5k','⭐','£5k created','£5,000 of value from marketing',g=>g.xp>=5000*gXpPer()]];
 function game(){const M=mkt();M.game=M.game||{log:[],keys:{}};return M.game}
 function gAward(key,xp,label,quiet){const G=game();if(key&&G.keys[key])return 0;if(key)G.keys[key]=1;const gx=gXp(key||'');if(gx!==null)xp=gx;const before=gStats().xp;G.log.push({k:key||'',d:iso(),t:Date.now(),xp,label});
-  const after=before+xp,lvB=gLevel(before),lvA=gLevel(after);if(!quiet&&xp){gFloat(`+${xp.toLocaleString('en-GB')} XP`);}
+  const after=before+xp,lvB=gLevel(before),lvA=gLevel(after);if(!quiet&&xp){gFloat(`+${xp.toLocaleString('en-GB')} XP`);if(lvA>lvB)setTimeout(()=>gLevelUp(lvA),900)}
   gCheckQuests(quiet);return xp}
-function gLevel(xp){let l=0;G_BELTS.forEach((t,i)=>{if(xp>=t)l=i});return l}
+function gLvSize(){const R=gRates();if(R.lvl==null)R.lvl=200;if(!R.lvlBy)R.lvlBy='leaflets';const n=Math.max(1,+R.lvl||1);
+  if(R.lvlBy!=='gbp'){const c=gCounters().find(x=>x.id===R.lvlBy);if(c)return Math.max(1,Math.round(n/(+c.step||1)*gTapXp(c)))}return Math.round(n*gXpPer())}
+function gLvText(){const R=gRates();gLvSize();if(R.lvlBy!=='gbp'){const c=gCounters().find(x=>x.id===R.lvlBy);if(c)return `${(+R.lvl).toLocaleString('en-GB')} ${c.name.replace(/\s*\(£\)/,'').toLowerCase()}`}return `£${(+R.lvl).toLocaleString('en-GB')} of value`}
+function gLevel(xp){return Math.floor(Math.max(0,xp)/gLvSize())+1}
 function gStats(){const G=game(),xp=G.log.reduce((a,e)=>a+e.xp,0),days=new Set(G.log.filter(e=>!e.s&&!e.k.startsWith('quest')).map(e=>e.d));
   let cur=0,dd=new Date();if(!days.has(iso(dd)))dd=addDays(dd,-1);while(days.has(iso(dd))){cur++;dd=addDays(dd,-1)}
   let best=0,run=0;[...days].sort().forEach((d,i,a)=>{run=i&&iso(addDays(parseISO(a[i-1]),1))===d?run+1:1;best=Math.max(best,run)});
@@ -2197,7 +2210,7 @@ function gFloat(t){const el=document.createElement('div');el.className='g-float'
 function gConfetti(){const box=document.createElement('div');box.className='g-confetti';const cols=['#ff6b2c','#ffd23f','#5ef2a4','#6fb8ff','#ff7ad9','#fff'];
   for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*.4+'s';p.style.animationDuration=1.6+Math.random()*1.2+'s';p.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(p)}
   document.body.appendChild(box);setTimeout(()=>box.remove(),3200)}
-function gLevelUp(lv){gConfetti();const b=BELTS[Math.min(lv,9)];const el=document.createElement('div');el.className='g-levelup';el.innerHTML=`<div><span>LEVEL UP</span><i style="background:${b.c}"></i><b>${G_RANK[lv]}</b><em>${G_TITLE[lv]}</em></div>`;el.onclick=()=>el.remove();document.body.appendChild(el);setTimeout(()=>el.remove(),3500)}
+function gLevelUp(lv){gConfetti();const el=document.createElement('div');el.className='g-levelup';el.innerHTML=`<div><span>LEVEL UP</span><b>Level ${lv}</b><em>Next goal: another ${gLvText()}</em></div>`;el.onclick=()=>el.remove();document.body.appendChild(el);setTimeout(()=>el.remove(),3500)}
 
 function gPeriods(per,n){const out=[];for(let i=0;i<n;i++){let s,e,lab;if(per==='day'){s=addDays(new Date(),-i);e=s;lab=s.toLocaleString('en-GB',{weekday:'short'})}else if(per==='week'){s=addDays(weekStart(),-7*i);e=addDays(s,6);lab=s.getDate()+' '+s.toLocaleString('en-GB',{month:'short'})}
   else{const t=new Date();s=new Date(t.getFullYear(),t.getMonth()-i,1,12);e=new Date(s.getFullYear(),s.getMonth()+1,0,12);lab=s.toLocaleString('en-GB',{month:'short'})}out.push({i,a:iso(s),b:iso(e),lab,s})}return out}
@@ -2219,19 +2232,20 @@ function gActivity(){const U=ui.gAct=ui.gAct||{per:'week',sel:0},DY=U.per==='day
     <div class="g-actrows">${rows}</div>
     <small class="muted">Compared with the ${UNIT} before. Tap a bar to look back.</small>
   </div>`}
-function gHud(){gSeed();gRescore();const S=gStats(),lv=gLevel(S.xp),nx=G_BELTS[lv+1],cur=G_BELTS[lv],pct=nx?(S.xp-cur)/(nx-cur)*100:100,b=BELTS[Math.min(lv,9)],Q=gQuests(),G=game();
+function gHud(){gSeed();gRescore();const S=gStats(),lv=gLevel(S.xp),LS=gLvSize(),cur=(lv-1)*LS,nx=lv*LS,pct=(S.xp-cur)/LS*100,Q=gQuests(),G=game();
   const wk=G.log.filter(e=>e.d>=iso(weekStart())).reduce((a,e)=>a+e.xp,0),lw=G.log.filter(e=>e.d>=iso(addDays(weekStart(),-7))&&e.d<iso(weekStart())).reduce((a,e)=>a+e.xp,0);
   const badges=G_BADGES.map(([id,em,n,d,f])=>({id,em,n,d,on:!!f({...S,count:S.count})}));
   return `<div class="g-hud">
-    <div class="g-total"><small>Marketing XP</small><b>${S.xp.toLocaleString('en-GB')}</b><span>1 XP ≈ £1 of future income you've created</span><button type="button" class="g-editbtn" data-act="g-rates">Set XP rates</button></div>
-    <div class="g-row3"><div class="g-flame ${S.cur?'lit':''}"><b>🔥 ${S.cur}</b><span>day streak${S.best>S.cur?` · best ${S.best}`:''}</span></div><div><b>+${S.today}</b><span>XP today</span></div><div><b>${wk}</b><span>XP this week${lw?` · last ${lw}`:''}</span></div></div>
+    <div class="g-total"><small>Marketing XP</small><b>${S.xp.toLocaleString('en-GB')}</b><span>${gXpPer().toLocaleString('en-GB')} XP = £1 of future income you've created · ≈ £${Math.round(S.xp/Math.max(1,gXpPer())).toLocaleString('en-GB')}</span>
+      <div class="g-lv"><div class="g-lvtop"><b>Level ${lv}</b><span>Level ${lv+1} = another ${gLvText()}</span></div><div class="g-xpbar"><i style="width:${pct}%"></i></div><div class="g-lvtop"><small>${(S.xp-cur).toLocaleString('en-GB')} / ${LS.toLocaleString('en-GB')} XP</small><small>${(nx-S.xp).toLocaleString('en-GB')} XP (≈ £${Math.ceil((nx-S.xp)/Math.max(1,gXpPer())).toLocaleString('en-GB')}) to go</small></div></div><button type="button" class="g-editbtn" data-act="g-rates">Set XP rates</button></div>
+    <div class="g-row3"><div class="g-flame ${S.cur?'lit':''}"><b>🔥 ${S.cur}</b><span>day streak${S.best>S.cur?` · best ${S.best}`:''}</span></div><div><b>+${S.today.toLocaleString('en-GB')}</b><span>XP today</span></div><div><b>${wk.toLocaleString('en-GB')}</b><span>XP this week${lw?` · last ${lw.toLocaleString('en-GB')}`:''}</span></div></div>
     <div class="g-sect">⚡ Tally counters <small>tap to add · targets reset each week / month</small><button type="button" class="g-editbtn" data-act="gc-edit">Edit</button></div>
     <div class="g-tiles">${gCounters().map(c=>{const n=gCount(c,c.period),all=gCount(c,'all'),p=c.target?Math.min(1,n/c.target):0,r=21,C=2*Math.PI*r,done=c.target&&n>=c.target;
       return `<div class="g-tile ${done?'done':''}" data-id="${c.id}"><button type="button" class="g-tap" data-act="g-tap" data-v="${c.id}">
         <span class="g-ring"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="${r}" stroke="rgba(255,255,255,.08)" stroke-width="4" fill="none"/><circle cx="25" cy="25" r="${r}" stroke="${done?'#5ef2a4':'#ff6b2c'}" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 25 25)"/></svg><em>${c.em}</em></span>
         <b class="g-n">${n.toLocaleString('en-GB')}</b><span class="g-nm">${esc(c.name)}</span>
-        <small>${c.target?`${done?'✅ ':''}${n}/${c.target} this ${c.period}`:`this ${c.period}`} · ${all.toLocaleString('en-GB')} total</small>
-        <i class="g-plus">+${c.step} · ${gTapXp(c)} XP</i></button><button type="button" class="g-minus" data-act="g-untap" data-v="${c.id}" aria-label="Undo">−</button></div>`}).join('')}</div>
+        <small>${c.target?`${done?'✅ ':''}${n}/${c.target} this ${c.period}`:`this ${c.period}`} · ${all.toLocaleString('en-GB')} total${c.id==='meta'?(()=>{const M=metaStats(ym()+'-01');return ` · ${M.leads} lead${M.leads===1?'':'s'} this month${M.leads?` (£${M.cpl.toFixed(0)}/lead)`:''}`})():''}</small>
+        <i class="g-plus">+${c.step} · ${gTapXp(c).toLocaleString('en-GB')} XP</i></button><button type="button" class="g-minus" data-act="g-untap" data-v="${c.id}" aria-label="Undo">−</button></div>`}).join('')}</div>
     <div class="g-sect">🎯 Quests <small>${Q.filter(q=>q.done).length}/${Q.length} done</small><button type="button" class="g-editbtn" data-act="gq-edit">Edit</button></div>
     <div class="g-quests">${Q.map(q=>`<div class="g-q ${q.done?'done':''}"><div class="g-qtop"><b>${q.done?'✅ ':''}${q.t}</b></div><small>${esc(q.s)}</small><div class="g-qbar"><i style="width:${q.n/q.goal*100}%"></i></div><em>${q.n}/${q.goal}</em></div>`).join('')}</div>
     ${gActivity()}
@@ -2374,7 +2388,7 @@ function resultsView(tabs){const {magnets,leads}=mkt(),U=ui.mk;U.rp=U.rp||'all';
     <div class="chips" style="margin-top:10px">${[['month','This month'],['3m','3 months'],['year','This year'],['all','All time']].map(([v,l])=>`<button type="button" class="chip ${U.rp===v?'on':''}" data-act="mk-rp" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="pay-stats"><div><b>${L.length}</b><span>leads</span></div><div><b>${tr}</b><span>trials · ${pct(tr,L.length)}</span></div><div><b style="color:var(--ok)">${j}</b><span>joined · ${pct(j,L.length)}</span></div></div>
     ${(()=>{const S=mkt().schools;return S.length?`<div class="sect">School clubs</div><div class="acc-lines">${SCH_STAGES.filter(([k])=>S.some(s=>s.stage===k)).map(([k,l])=>`<div><span>${l}</span><b>${S.filter(s=>s.stage===k).length}</b></div>`).join('')}</div>`:''})()}
-    ${(()=>{const by={};L.forEach(l=>{const m=magById(l.magnetId),t=m&&kindOf(m)==='gen'?m.type:(!m&&l.source&&GEN_TYPES.includes(l.source)?l.source:'');if(t){(by[t]=by[t]||[]).push(l)}});const ks=Object.keys(by);return ks.length?`<div class="sect">By advertising type</div><div class="acc-lines">${ks.sort((a,b)=>by[b].length-by[a].length).map(t=>`<div><span>${esc(t)}</span><b>${by[t].length} lead${by[t].length>1?'s':''} · <span style="color:var(--ok)">${by[t].filter(l=>l.stage==='joined').length} joined</span></b></div>`).join('')}</div>`:''})()}
+    ${(()=>{const by={};L.forEach(l=>{const m=magById(l.magnetId),t=m&&kindOf(m)==='gen'?m.type:(!m&&l.source&&GEN_TYPES.includes(l.source)?l.source:'');if(t){(by[t]=by[t]||[]).push(l)}});const ks=Object.keys(by);return ks.length?`<div class="sect">By advertising type</div><div class="acc-lines">${ks.sort((a,b)=>by[b].length-by[a].length).map(t=>`<div><span>${esc(t)}${t==='Meta ads'?(()=>{const M=metaStats();return M.spend?`<small style="display:block;color:var(--muted)">£${M.spend.toLocaleString('en-GB')} spent · £${M.cpl.toFixed(0)} per lead${M.joined?` · £${M.cpa.toFixed(0)} per member`:''}</small>`:''})():''}</span><b>${by[t].length} lead${by[t].length>1?'s':''} · <span style="color:var(--ok)">${by[t].filter(l=>l.stage==='joined').length} joined</span></b></div>`).join('')}</div>`:''})()}
     <div class="sect">Where leads come from</div>
     ${rows.length?`<div class="mk-src">${rows.map(r=>`<div class="mk-r"><div class="mk-top"><b>${esc(r.name)}</b><span>${r.n} lead${r.n===1?'':'s'} · ${r.t} trial${r.t===1?'':'s'} · <em>${r.j} joined</em>${r.cost&&r.j?` · ${gbp(r.cost/r.j)}/member`:''}</span></div><div class="mk-bar"><i style="width:${r.n/mx*100}%"></i><i class="j" style="width:${r.j/mx*100}%"></i></div></div>`).join('')}</div>
       <div class="pm-key"><span><i style="background:#c9b8ff"></i>Leads</span><span><i class="in"></i>Joined</span></div>`:'<div class="empty" style="padding:14px">Results show here once you add leads and say where they came from.</div>'}
